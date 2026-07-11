@@ -1,0 +1,1158 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>115年度住宿式長照機構 評鑑資料管理系統</title>
+<style>
+:root{--navy:#1a4d6e;--navy2:#25628a;--line:#d9e1e7;--green:#2e9e5b;--amber:#c98a00;--red:#c0392b;}
+*{box-sizing:border-box;}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;margin:0;background:#f4f6f8;color:#222;}
+header{background:var(--navy);color:#fff;padding:16px 22px;}
+header h1{margin:0;font-size:20px;}
+header p{margin:4px 0 0;font-size:12.5px;opacity:.85;}
+.wrap{max-width:1200px;margin:0 auto;padding:14px;}
+.bar{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.progwrap{height:20px;background:#eceff2;border-radius:10px;overflow:hidden;margin:8px 0;}
+.prog{height:100%;background:linear-gradient(90deg,#2e9e5b,#37b169);width:0;transition:width .3s;}
+.stats{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;margin-top:6px;}
+.chip{padding:3px 10px;border-radius:14px;background:#eef2f5;}
+.chip b{color:var(--navy);}
+.chip.warn{background:#fdecec;color:#8c2318;}
+.chip.good{background:#e9f7ee;color:#1b5e20;}
+.scorebox{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:8px;}
+.sc{flex:1;min-width:130px;background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;}
+.sc b{font-size:17px;color:var(--navy);display:block;}
+.sc.total{background:#1a4d6e;color:#fff;}
+.sc.total b{color:#fff;font-size:22px;}
+.sc.total span{opacity:.85;}
+.deadline{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.deadline b{color:#8a5b00;}
+.deadline input[type=date]{padding:4px;border:1px solid var(--line);border-radius:6px;font:inherit;}
+.dcount{font-size:18px;font-weight:800;color:var(--red);}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center;}
+.controls button.f{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 13px;cursor:pointer;font-size:13px;}
+.controls button.f.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.controls input[type=search]{flex:1;min-width:160px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;}
+.controls select{padding:6px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:#fff;}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;}
+.toolbar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer;font-size:13px;}
+.toolbar button.primary{background:var(--navy);color:#fff;border-color:var(--navy);}
+#livestate{font-size:12px;color:#666;}
+#livestate.on{color:var(--green);font-weight:700;}
+.admin{background:#eef4f8;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;}
+.admin a{color:var(--navy);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;display:inline-block;}
+.sec{margin:18px 0 8px;font-size:16px;font-weight:800;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.sec small{font-weight:400;color:#667;font-size:12px;align-self:center;}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04);overflow:hidden;}
+.card.s-done{border-left:5px solid var(--green);}
+.card.s-prog{border-left:5px solid var(--amber);}
+.card.s-na{border-left:5px solid #999;opacity:.75;}
+.card.s-todo{border-left:5px solid #c3ccd3;}
+.chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px 4px;}
+.code{font-weight:800;color:#fff;background:var(--navy2);border-radius:6px;padding:2px 8px;font-size:13px;}
+.iname{font-weight:700;font-size:14.5px;flex:1;min-width:200px;}
+.badge{font-size:11px;border-radius:10px;padding:2px 8px;background:#fdecc8;color:#7a5200;font-weight:700;}
+.badge.minus{background:#fde1dd;color:#8c2318;}
+.badge.site{background:#e2f0fb;color:#1a4d6e;}
+.badge.talk{background:#eae4f7;color:#4a3a8a;}
+.chead select{padding:5px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;}
+.gsel{font-weight:700;}
+.gsel.gE,.gsel.gD{color:var(--red);}
+.gsel.gC{color:var(--amber);}
+.gsel.gB{color:#3a7ca5;}
+.gsel.gA{color:var(--green);}
+.exp{border:1px solid var(--line);background:#f7f9fa;border-radius:6px;padding:5px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap;}
+.docs{padding:2px 14px 6px;font-size:12.5px;color:#444;}
+.docs b{color:var(--navy);}
+.dk{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;}
+.dk label{cursor:pointer;display:inline-flex;align-items:flex-start;gap:4px;color:#555;}
+.dk label.ok{color:#1b7a3d;}
+.dk input{margin-top:2px;}
+.meta{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 10px;}
+.meta input{flex:1;min-width:140px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:12.5px;}
+.files{margin:0 14px 10px;border:1px dashed #c6d2da;border-radius:8px;padding:8px 10px;background:#fbfdfe;}
+.ftitle{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.ftitle .fp{color:#789;font-weight:400;}
+.frow{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0;border-top:1px solid #eef2f5;flex-wrap:wrap;}
+.frow:first-of-type{border-top:none;}
+.fname{flex:1;min-width:160px;word-break:break-all;}
+.fmeta{color:#999;font-size:11.5px;white-space:nowrap;}
+.frow a,.fbtn{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff;cursor:pointer;text-decoration:none;color:var(--navy);}
+.fbtn.del{color:var(--red);}
+.nofile{font-size:12px;color:#b06;padding:2px 0;}
+.factions{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;}
+.detail{display:none;background:#f7fafc;border-top:1px solid var(--line);padding:12px 14px;}
+.detail.open{display:block;}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:800px){.dgrid{grid-template-columns:1fr;}}
+.dbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px;}
+.dbox h4{margin:0 0 6px;font-size:12.5px;color:var(--navy);}
+.dbox pre{margin:0;white-space:pre-wrap;font:inherit;font-size:12.5px;line-height:1.65;color:#333;}
+.score pre{color:#1b5e20;}
+.selfeval{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-top:10px;}
+.selfeval h4{margin:0 0 6px;font-size:12.5px;color:var(--navy);}
+.selfeval textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit;font-size:12.5px;min-height:44px;}
+.log{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px;}
+.log h4{margin:0 0 6px;font-size:12.5px;color:var(--navy);}
+.logrow{font-size:12px;color:#444;padding:3px 0;border-top:1px solid #f0f3f5;}
+.logrow time{color:#999;margin-right:8px;}
+.logadd{display:flex;gap:6px;margin-top:6px;}
+.logadd input{flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;font-size:12.5px;}
+.hint{font-size:11.5px;color:#888;}
+.tabsbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);}
+.tabsbar button{border:none;background:none;padding:9px 16px;cursor:pointer;font-size:14.5px;font-weight:700;color:#667;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.tabsbar button.active{color:var(--navy);border-bottom:3px solid var(--navy);}
+.evpanel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.evpanel h3{margin:0 0 8px;font-size:15px;color:var(--navy);}
+.evform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;}
+.evform label{font-size:12px;color:#556;display:flex;flex-direction:column;gap:3px;}
+.evform input,.evform select{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;}
+.evform .full{grid-column:1/-1;}
+table.evt{width:100%;border-collapse:collapse;font-size:12.5px;}
+table.evt th,table.evt td{border:1px solid var(--line);padding:5px 7px;text-align:left;}
+table.evt th{background:#eef4f8;color:var(--navy);white-space:nowrap;}
+table.evt td.num,table.evt th.num{text-align:center;}
+table.evt tr.tot td{background:#e9f0f5;font-weight:800;color:var(--navy);}
+.barrow{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:3px 0;}
+.barrow .bl{width:110px;text-align:right;color:#445;}
+.barrow .bt{flex:1;background:#eef2f5;border-radius:5px;height:18px;overflow:hidden;}
+.barrow .bf{height:100%;background:var(--navy2);border-radius:5px;min-width:2px;}
+.bnum{width:60px;font-weight:700;color:var(--navy);}
+.sev0{color:#1b7a3d}.sev1{color:#c98a00}.sev2{color:#d35400}.sev3{color:#c0392b;font-weight:700}
+.anbox textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:6px;padding:7px;font:inherit;font-size:13px;box-sizing:border-box;}
+.anbox h4{margin:10px 0 4px;font-size:13px;color:var(--navy);}
+#rtbanner{border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;cursor:pointer;display:none;border:1px solid;}
+#rtbanner.warn{background:#fdecec;border-color:#e5b5ae;color:#8c2318;}
+#rtbanner.ok{background:#e9f7ee;border-color:#b7dfc5;color:#1b5e20;}
+.badge.rt{background:#e2f5ec;color:#0b6b45;}
+.rthead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.rtlist label{display:flex;gap:8px;align-items:flex-start;padding:7px 4px;border-top:1px solid #f0f3f5;font-size:13.5px;cursor:pointer;}
+.rtlist label:first-child{border-top:none;}
+.rtlist label.ok{color:#1b7a3d;}
+.rtlist .rc{font-size:11px;background:#e2f0fb;color:#1a4d6e;border-radius:8px;padding:1px 7px;white-space:nowrap;}
+.dotgrid{border-collapse:collapse;font-size:11px;}
+.dotgrid th,.dotgrid td{border:1px solid var(--line);padding:3px 6px;text-align:center;}
+.dotgrid td.name,.dotgrid th.name{text-align:left;white-space:nowrap;}
+.dotgrid td.on{background:#2e9e5b;color:#fff;font-weight:700;}
+.dotgrid td.off{color:#ccc;}
+.pstat{font-size:11px;border-radius:10px;padding:2px 8px;font-weight:700;white-space:nowrap;}
+.pstat.ok{background:#e9f7ee;color:#1b5e20;}.pstat.due{background:#fff3d6;color:#8a5b00;}.pstat.over{background:#fdecec;color:#8c2318;}.pstat.unset{background:#eef2f5;color:#667;}
+.mini{font-size:11px;border-radius:10px;padding:2px 7px;background:#eef2f5;color:#556;white-space:nowrap;}.mini.ok{background:#e9f7ee;color:#1b5e20;}.dd{position:relative;display:inline-block;}.ddm{display:none;position:absolute;top:105%;left:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:60;min-width:260px;padding:4px;}.dd.open .ddm{display:block;}.ddm button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;cursor:pointer;font-size:13px;border-radius:6px;}.ddm button:hover{background:#eef4f8;}.tabsbar{position:sticky;top:0;background:#f4f6f8;z-index:50;padding-top:4px;}details.admin summary{cursor:pointer;}details.admin summary::-webkit-details-marker{color:#1a4d6e;}.fslot .files{margin:0 0 10px;}
+@media print{.controls,.toolbar,.exp,.factions,.logadd,.deadline,.tabsbar,#rtbanner,header p{display:none;}body{background:#fff;}.card{break-inside:avoid;}.detail{display:block;}}
+</style></head><body>
+<header>
+<h1>115年度住宿式長期照顧服務機構 — 評鑑資料管理系統</h1>
+<p>依衛福部115年度住宿式長期照顧服務機構評鑑基準（65項＋加扣分、20項核心指標）與評鑑作業程序｜<b id="orgHead"></b>｜資料自動儲存於本機瀏覽器</p>
+</header>
+<div class="wrap">
+
+<div class="deadline" id="deadline"></div>
+
+<div id="rtbanner" onclick="switchView('rt')"></div>
+
+<div class="tabsbar">
+ <button id="tabA" class="active" onclick="switchView('check')">📋 評鑑指標檢核</button>
+ <button id="tabB" onclick="switchView('ev')">📊 異常事件統計分析</button>
+ <button id="tabC" onclick="switchView('rt')">⏰ 日常紀錄提醒</button>
+ <button id="tabD" onclick="switchView('sv')">😊 滿意度調查</button>
+ <button id="tabE" onclick="switchView('fx')">🛠 缺失改善追蹤</button>
+</div>
+
+<div id="checkview">
+<details class="admin" style="background:#f4faf4;border-color:#cfe3cf">
+<summary><b style="color:#1b5e20">📖 評鑑心法—為什麼說「評鑑不是刁難」？（點我展開，先看這個再開始）</b></summary>
+<div style="margin-top:8px;line-height:1.9"><b>「評鑑不是刁難」這句話要成立，得先講清楚三件事：</b><br><br>
+<b>一、每條指標都是用教訓換來的。</b>要做跌倒統計，是因為曾有長輩摔成骨折，機構卻連檢討都沒有；要留食物檢體，是因為集體食物中毒時查不出原因；約束要有評估和同意書，是因為有人被綁到壓瘡。指標不是委員發明來為難人的，是事故留下來的。所以準備資料時，別問「委員要看什麼」，改問「<b>這件事我們平常怎麼防止它發生在長輩身上</b>」——這個問題的答案，就是佐證資料。<br><br>
+<b>二、委員看任何一條指標，其實只問三個問題：</b>有沒有規定（制度辦法）？有沒有照做（執行紀錄）？出過事有沒有變好（統計檢討與改善）？把這三題答完，該項資料就齊了。每項指標展開後的「💡 為什麼要做這項」與應備資料清單，就是照這個邏輯排的。<br><br>
+<b>三、評鑑資料是平時的副產品，不是評鑑前的作品。</b>評鑑一次看4年，臨時趕工補的紀錄，委員一訪談長輩或人員就對不上。平時用「⏰ 日常紀錄提醒」勾稽、異常事件當天登錄、缺失當下列管——評鑑前剩下的只有「整理」，而不是「生產」。</div>
+</details>
+<details class="admin">
+<summary><b style="color:var(--navy)">🚀 快速上手：兩種使用方式（第一次使用請點我）</b></summary>
+<div style="margin-top:8px;line-height:1.9"><b style="color:#1a4d6e">━ 方式A｜直接用網址（網頁版）</b><br>① 用 <b>Chrome 或 Edge</b> 開啟本網址（手機可瀏覽查看，但登檔管理請用電腦）。<br>② 上方填「機構名稱」與「實地評鑑日期」。<br>③ 在自己電腦新增一個空資料夾（例如「115評鑑資料」）→ 點「<b>🔗 連結資料夾</b>」選它 → 瀏覽器詢問權限時按「檢視檔案／儲存變更」。<br>④ 點「<b>📥 下載範本到資料夾</b>」：系統會自動建立全部條文分類資料夾，並把Word範本放進對應位置（一次完成，之後不用再按）。<br>⑤ 日常使用：在指標卡片勾應備資料、⬆上傳佐證（登檔）、填負責人與紀錄、選自評等第；要修改範本就直接在電腦資料夾裡用Word開啟編輯，回網頁按「🔄 重新掃描」即更新。<br>⑥ 檢核紀錄自動存在<b>這台電腦的這個瀏覽器</b>；換電腦或交接前，用「💾 資料 → 備份全部紀錄」把JSON檔存進資料夾帶走。<br><br><b style="color:#1a4d6e">━ 方式B｜下載整包到自己電腦（離線版）</b><br>① 從入口頁「⬇️ 下載整套系統」取得zip（或由他人傳給您）→ 解壓縮到電腦或隨身碟。<br>② <b>結構不能拆散</b>：本網頁檔與「住宿式評鑑準備資料」資料夾必須保持在同一層。<br>③ 雙擊網頁檔即可使用，<b>免網路</b>；各條文的Word範本點檔名就能直接開啟（已在您電腦裡，不需再下載範本）。<br>④ 想在網頁上直接上傳／刪除佐證檔案：點「🔗 連結資料夾」選「住宿式評鑑準備資料」即可。<br>⑤ 紀錄同樣存在這台電腦的瀏覽器，備份JSON請放進資料夾一起攜帶。<br><br><b style="color:#8a5b00">⚠ 共同注意</b>：「連結資料夾」僅 Chrome／Edge 支援；<b>網頁版與離線版的紀錄是兩份、不會自動同步</b>，搬移請用「備份／還原」JSON。若<b>選錯資料夾</b>，按「✖ 解除資料夾連結」後重新連結正確的即可；系統整個亂掉想從頭開始，用「💾 資料 → 🗑 重置系統」。</div>
+</details>
+<div class="bar">
+ <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+  <strong style="color:var(--navy)">資料準備完成率（65項，不計不適用）</strong>
+  <span id="pct" style="font-size:22px;font-weight:800;color:var(--green)">0%</span>
+ </div>
+ <div class="progwrap"><div class="prog" id="prog"></div></div>
+ <div class="stats" id="stats"></div>
+ <div class="scorebox" id="scorebox"></div>
+ <div class="hint" style="margin-top:6px">＊自評換算依衛福部115年度「住宿式長期照顧服務機構評鑑成績核算原則」：每項A=4、B=3、C=2、D=1、E=0分；構面占比 經營14%／專業45%／安全25%／權益16%；不適用及未自評項目以加權方式排除；加分每項0.5分（上限5分，以總分占比加權）、扣分每案0.5分（上限2分）。合格：總分70以上，且一級核心（C9、C10）均達B以上、二級核心18組至少10組達B以上；優等：90分以上且20項核心至少18項達B以上（B15＋D11合併計為1組，兩者均須達B）。</div>
+</div>
+
+<div class="admin" id="admin"></div>
+
+<div class="toolbar">
+ <button class="primary" id="connectBtn" onclick="connectFolder()">🔗 連結資料夾（即時模式）</button>
+ <button id="rescanBtn" onclick="scanLive()" style="display:none">🔄 重新掃描</button>
+ <button id="disconnectBtn" onclick="disconnectFolder()" style="display:none;color:var(--red)">✖ 解除資料夾連結</button>
+ <button onclick="createAllFolders()">📁 依條文建立資料夾</button>
+ <button onclick="downloadTemplates()">📥 下載範本到資料夾</button>
+ <div class="dd"><button onclick="ddToggle(this)">🖨️ 列印 ▾</button><div class="ddm">
+  <button onclick="printBinder()">🗂️ 卷宗封面／側標／目錄（A4直式）</button>
+  <button onclick="printInterview()">🎤 委員訪談模擬題庫</button>
+  <button onclick="printHandover()">📦 評鑑業務交接手冊（A4直式）</button>
+  <button onclick="window.print()">🖨️ 列印本頁（檢核總表）</button>
+ </div></div>
+ <div class="dd"><button onclick="ddToggle(this)">💾 資料 ▾</button><div class="ddm">
+  <button onclick="exportCSV()">📊 匯出自評與進度CSV</button>
+  <button onclick="exportJSON()">💾 備份全部紀錄（JSON）</button>
+  <button onclick="importJSON()">📥 還原備份</button>
+  <button onclick="resetAll()" style="color:#c0392b">🗑 重置系統（清除本瀏覽器所有紀錄）</button>
+ </div></div>
+ <span id="livestate">未連結：目前為內嵌檔案清單</span>
+</div>
+
+<div class="controls" id="secfilters"></div>
+<div class="controls">
+ <button class="f" onclick="openSet=new Set(DATA.map(x=>x.code));render()">⤵ 全部展開</button>
+ <button class="f" onclick="openSet.clear();render()">⤴ 全部收合</button>
+ <select id="stfilter" onchange="render()">
+  <option value="">全部狀態</option><option>未開始</option><option>進行中</option><option>已完成</option><option>不適用</option>
+ </select>
+ <select id="gfilter" onchange="render()">
+  <option value="">全部自評</option><option value="0">未自評</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+ </select>
+ <input type="search" id="q" placeholder="搜尋代碼、指標、條文、應備資料…" oninput="render()">
+</div>
+
+<div id="list"></div>
+</div>
+
+<div id="evview" style="display:none">
+ <div class="evpanel">
+  <h3>➕ 異常事件登錄 <span class="hint" style="font-weight:400">（對應評鑑指標 B12 跌倒、B13 壓力性損傷、B16 感染、B17 非計畫性住院、B22 緊急送醫、D4 申訴；資料自動儲存於本機瀏覽器）</span></h3>
+  <div class="evform">
+   <label>發生日期<input type="date" id="evDate"></label>
+   <label>事件類型<select id="evType"></select></label>
+   <label>個案（代號）<input id="evCase" placeholder="例：王OO"></label>
+   <label>發生地點<input id="evPlace" placeholder="例：寢室、浴廁、走廊、餐廳"></label>
+   <label>傷害程度<select id="evSev"><option>無傷害</option><option>輕度</option><option>中度</option><option>重度</option></select></label>
+   <label>通報家屬<select id="evFam"><option>是</option><option>否</option></select></label>
+   <label class="full">事件經過與處理<input id="evDesc" placeholder="人、時、地、事、處理過程"></label>
+   <label class="full">檢討／改善措施<input id="evImp" placeholder="例：加強夜間巡視、環境防滑改善、給藥三讀五對再教育、翻身頻率調整"></label>
+  </div>
+  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button class="fbtn" style="background:var(--navy);color:#fff;padding:7px 16px" onclick="addEv()">新增事件</button>
+   <span class="hint" id="evMsg"></span>
+  </div>
+ </div>
+ <div class="evpanel">
+  <h3 style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>📈 年度統計總表（含月分布、半年度小計、與前一年度比較）</span>
+  <span style="font-weight:400;font-size:13px">年度 <select id="evYear" onchange="renderEv()" style="padding:4px;border:1px solid var(--line);border-radius:6px;font:inherit"></select>
+  <button class="fbtn" onclick="printAnnual()">🖨️ 列印年度異常事件分析表</button>
+  <button class="fbtn" onclick="exportEvCSV()">📊 匯出事件CSV</button></span></h3>
+  <div id="evStats"></div>
+ </div>
+ <div class="evpanel anbox">
+  <h3>📝 年度分析檢討、改善計劃與隔年度目標（將帶入列印之分析表）</h3>
+  <div id="evAn"></div>
+ </div>
+ <div class="evpanel">
+  <h3>🗂 事件明細清單 <span class="hint" id="evCount" style="font-weight:400"></span></h3>
+  <div id="evList" style="overflow-x:auto"></div>
+ </div>
+</div>
+
+<div id="rtview" style="display:none">
+ <div class="evpanel">
+  <div class="rthead"><h3 style="margin:0">✅ 今日每日紀錄勾稽 <span id="rtToday" class="hint" style="font-weight:400"></span></h3>
+   <span><button class="fbtn" onclick="rtAll()">全部勾選</button> <button class="fbtn" onclick="notifSetup()">🔔 開啟瀏覽器提醒</button></span></div>
+  <div class="hint" style="margin:4px 0 6px">每日下班前逐項勾稽「當日紙本／系統紀錄已確實完成」。開啟本頁時上方橫幅會自動提醒未完成項目；勾稽紀錄可列印為當月檢核表，作為每日確實執行之佐證。</div>
+  <div class="rtlist" id="rtDaily"></div>
+ </div>
+ <div class="evpanel">
+  <div class="rthead"><h3 style="margin:0">📅 近14天執行情形</h3>
+  <span style="font-size:13px">列印月份 <input type="month" id="rtMonth" style="padding:4px;border:1px solid var(--line);border-radius:6px;font:inherit"> <button class="fbtn" onclick="printRt()">🖨️ 列印當月日常紀錄檢核表</button></span></div>
+  <div style="overflow-x:auto;margin-top:8px" id="rtGrid"></div>
+ </div>
+ <div class="evpanel">
+  <h3>🔁 週期性作業追蹤（每週／每月／每季／每半年／每年）</h3>
+  <div class="hint" style="margin-bottom:6px">填入「上次完成日期」後自動計算下次到期日；逾期或14天內到期會標示並列入上方橫幅提醒。</div>
+  <div style="overflow-x:auto" id="rtPeriodic"></div>
+ </div>
+</div>
+<div id="svview" style="display:none">
+ <div class="evpanel">
+  <h3 style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>😊 年度服務滿意度調查統計分析 <span class="hint" style="font-weight:400">（輸入回收問卷各題人數，自動計算滿意率與平均分；資料自動儲存於本機瀏覽器）</span></span>
+  <span style="font-weight:400;font-size:13px">年度 <select id="svYear" onchange="renderSv()" style="padding:4px;border:1px solid var(--line);border-radius:6px;font:inherit"></select>
+  <button class="fbtn" onclick="printSv()">🖨️ 列印滿意度分析報告</button></span></h3>
+  <div class="hint" style="margin-bottom:8px">評鑑委員常指出滿意度調查「只有數字、沒有分析與改善」。本表自動產出統計，請務必填寫「分析檢討」與「改善措施」，並於次年追蹤成效。題目文字可依機構問卷修改。</div>
+  <div id="svBody"></div>
+ </div>
+</div>
+<div id="fxview" style="display:none">
+ <div class="evpanel">
+  <h3>➕ 登錄查核／評鑑缺失 <span class="hint" style="font-weight:400">（各主管機關督考、消防、建管、勞檢及前次評鑑之缺失，統一列管追蹤）</span></h3>
+  <div class="evform">
+   <label>查核來源<select id="fxSrc"><option>評鑑（前次）</option><option>衛政督考</option><option>社政督考</option><option>消防檢查</option><option>建管公安</option><option>勞動檢查</option><option>食安稽查</option><option>內部稽核</option><option>其他</option></select></label>
+   <label>查核日期<input type="date" id="fxDate"></label>
+   <label>改善期限<input type="date" id="fxDue"></label>
+   <label>負責人<input id="fxWho" placeholder="例：王主任"></label>
+   <label class="full">缺失內容<input id="fxItem" placeholder="例：消防安全設備檢修申報逾期／備藥區未上鎖"></label>
+   <label class="full">改善措施<input id="fxPlan" placeholder="例：已完成檢修申報並建立到期提醒；備藥櫃加鎖並訂定管理規範"></label>
+  </div>
+  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button class="fbtn" style="background:var(--navy);color:#fff;padding:7px 16px" onclick="addFx()">新增缺失</button>
+   <span class="hint" id="fxMsg"></span>
+  </div>
+ </div>
+ <div class="evpanel">
+  <h3 style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>📈 改善情形統計（對應「過去查核缺失及前次評鑑建議改善」指標，以改善完成率計分）</span>
+  <button class="fbtn" onclick="printFx()">🖨️ 列印缺失改善對照表</button></h3>
+  <div id="fxStats"></div>
+  <div id="fxList" style="overflow-x:auto;margin-top:8px"></div>
+ </div>
+</div>
+
+<p class="hint">＊「開啟/下載」範本需將本網頁與「住宿式評鑑準備資料」資料夾放在同一層；「即時模式」需以 Chrome／Edge 開啟並連結該資料夾（可直接上傳、刪除、掃描檔案）。評鑑當日請依評鑑項目順序將資料分四大構面區放置並標示清楚（可用「列印卷宗封面／側標」功能），每位委員安排對應人員。</p>
+</div>
+
+<script>
+const DATA=[{"code":"A1","sec":"一、經營管理效能（9項）","name":"業務計畫及營運(或政策)方針之擬訂與執行情形","new":false,"core":false,"docs":"年度業務計畫（前一年度訂定）、短中長程（3年以上）營運發展目標、計畫執行紀錄與具體績效、定期檢視修正與檢討改善紀錄、董監事會通過紀錄","basis":"1、依機構願景與當年度執行情形之分析與檢討訂定次年度業務計畫，以及短、中長程(3年以上)工作營運發展目標，並具可行性。\n2、各項業務依計畫確實執行，並應有紀錄及具體績效。\n3、定期檢視與修正計畫且有紀錄，並能針對計畫目標達成情形提出檢討改善策略。\n4、年度業務計畫及預決算應經過董監事會議通過。","method":"文件檢閱\n現場訪談\n1、檢視業務執行情形之分析與檢討，訂定年度業務計畫及短、中長程(3年以上)工作營運發展目標。\n2、現場與業務負責人會談。\n3、年度業務計畫應於前1年度訂定，且不得以單一計畫或獎補助計畫替代。\n4、檢視年度計畫是否經過董監事會議通過。\n5、評鑑當日業務負責人未出席，本項逕評核為E。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"公立機構不適用基準說明第4項。","folders":[{"path":"一、經營管理效能/A1_業務計畫及營運(或政策)方針之擬訂與執行情形","files":[{"n":"A1-1_年度業務計畫.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A1_業務計畫及營運(或政策)方針之擬訂與執行情形/A1-1_年度業務計畫.docx","sz":10541,"mt":"2026-07-11"},{"n":"A1-2_計畫執行紀錄與具體績效.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A1_業務計畫及營運(或政策)方針之擬訂與執行情形/A1-2_計畫執行紀錄與具體績效.docx","sz":10112,"mt":"2026-07-11"},{"n":"A1_業務計畫及營運(或政策)方針_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A1_業務計畫及營運(或政策)方針之擬訂與執行情形/A1_業務計畫及營運(或政策)方針_指標說明與檢核.docx","sz":11042,"mt":"2026-07-11"}]}],"why":"為什麼要做：有計畫的經營，服務才不會隨人員異動而飄移；把願景落成每年可檢視的目標與行動。\n對單位的幫助：團隊方向一致、資源投放有依據，評鑑時自然能展現治理能力。\n對長者的幫助：服務品質穩定且持續進步，長輩不因機構管理混亂而受影響。"},{"code":"A2","sec":"一、經營管理效能（9項）","name":"入出機構之管理","new":false,"core":false,"docs":"設立許可證書與收案類型對照、入住評估與入出機構流程文件、服務對象異動紀錄、出機構物品點收紀錄、近4年無違規收住查詢紀錄","basis":"1、入住之服務對象類型符合主管機關許可立案時收案類型。\n2、機構現場入住服務對象人數符合主管機關許可開放床數。\n3、機構將地方主管機關核准之收費公開於機構網站上。\n4、訂有服務對象入出機構辦法，內容至少包含入住流程與收費標準、評估機制、服務計畫、出機構服務對象物品之點收等。\n5、有專人辦理服務對象入出機構之業務並確實依據辦法執行。\n6、最近4年無違規收住紀錄。入住之服務對象關許可立案時收案類型。構則要說明相關條件，並檢視入出機構流程與物品點收。\n4、檢閱出機構服務對象物品之點收紀錄。\n5、向主管機關查詢機構近4年內是否有無違規收住紀錄。","method":"文件檢閱\n現場訪談\n1、檢視現場服務對象人數與入住服務對象類型是否符合主管機關許可立案之機構類型及人數。\n2、「入機構」指入住，包含喘息或短照入住；「出機構」指退住，退住之情形包含：疾病改變、返家、轉介其他機構、往生…等。\n3、服務對象入出機構辦法，除要說明服務對象資格、入住相關規定外，應將入住後機構的評估機制及服務計畫擬定載入辦法，出機","score":"E.完全不符合。\nD.符合第1、2、3項。\nC.符合第1、2、3、4項。\nB.符合第1至5項。\nA.完全符合。","note":"","folders":[{"path":"一、經營管理效能/A2_入出機構之管理","files":[{"n":"A2-1_入住評估與入出機構流程文件.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A2_入出機構之管理/A2-1_入住評估與入出機構流程文件.docx","sz":10674,"mt":"2026-07-11"},{"n":"A2-2_服務對象異動紀錄.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A2_入出機構之管理/A2-2_服務對象異動紀錄.docx","sz":10043,"mt":"2026-07-11"},{"n":"A2_入出機構之管理_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A2_入出機構之管理/A2_入出機構之管理_指標說明與檢核.docx","sz":11125,"mt":"2026-07-11"}]}],"why":"為什麼要做：收案與結案的把關，是確保機構收的每一位，都是自己有能力照顧好的對象。\n對單位的幫助：降低超收、錯收帶來的照顧與法律風險，流程有紀錄可循。\n對長者的幫助：從入住（開案）第一天起，就獲得符合自身需求的照顧安排。"},{"code":"A3","sec":"一、經營管理效能（9項）","name":"工作人員權益相關制度訂定及執行情形","new":false,"core":false,"docs":"工作手冊（組織架構、業務執掌、重要流程）、人事管理制度（申訴、福利、教育訓練、進用、薪資）、勞健保投保資料、性騷擾性侵害及住民保護處理流程、個人資料檔案安全維護計畫","basis":"1、訂定工作手冊，內容應明列機構組織架構、各單位及人員業務執掌、重要工作流程、性騷擾、性侵害及住民保護、緊急或意外事件預防及處理辦法與流程、個人資料檔案安全維護計畫，以及服務對象及家屬防火衛教、針對吸菸及情緒不穩服務對象之防範措施、危險物品保管安全之定期查檢。\n2、訂定工作人員權益相關制度，包括：工作人員差假制度、教育訓練、薪資給付制度、退休撫恤制度、申訴制度、考核獎勵制度、勞健保之辦理及身心健康維護措施等。\n3、確實依據制度執行，並有佐證資料。\n4、至少每年一次審閱或修訂工作手冊及相關表單。","method":"文件檢閱\n現場訪談\n1、檢視最近之工作手冊內容及權益相關制度內容，服務對象及家屬防火衛教之作業規範、吸菸及情緒不穩服務對象之防範措施、機構危險物品之定義及其保管安全之定期查檢規定。\n2、重要工作流程包括入(出)機構、服務對象照顧技巧、緊急或意外事件預防及處理辦法（緊急或意外事件包含照顧意外、自殺/自傷事件、暴力衝突事件、疾病與傳染病事件等）、服務對象權益保障等等。\n3、緊急或意外事件預防及處理辦法應有明確具體處理程序(含聯絡窗口)、措施，且事件發生時依計畫確實執行並有處理過程之紀錄，另每半年應定期對發生之事件檢討有分析報告、檢討改善措施及追蹤紀錄。\n4、請工作人員說明如何執行各項工作、本身之職責、機構中現有之申訴、福利、教育訓練、進用原則及薪資等規定。\n5、工作人員勞保不得以農保等其他保險替代。\n6、評鑑當日業務負責人未出席，本項逕評核為E。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"個人資料檔案安全維護計畫辦法之訂定，應依據「私立長期照顧服務機構個人資料檔案安全維護計畫實施辦法」。","folders":[{"path":"一、經營管理效能/A3_工作人員權益相關制度訂定及執行情形","files":[{"n":"A3-1_工作手冊.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A3_工作人員權益相關制度訂定及執行情形/A3-1_工作手冊.docx","sz":10631,"mt":"2026-07-11"},{"n":"A3-2_工作人員權益相關制度訂定執行紀錄表.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A3_工作人員權益相關制度訂定及執行情形/A3-2_工作人員權益相關制度訂定執行紀錄表.docx","sz":9969,"mt":"2026-07-11"},{"n":"A3_工作人員權益相關制度訂定及執_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A3_工作人員權益相關制度訂定及執行情形/A3_工作人員權益相關制度訂定及執_指標說明與檢核.docx","sz":11473,"mt":"2026-07-11"}]}],"why":"為什麼要做：把員工照顧好，員工才有餘裕把長輩照顧好。\n對單位的幫助：勞動合規、留才穩定、申訴有門。\n對長者的幫助：被一群穩定、被善待的照顧者服務。"},{"code":"A4","sec":"一、經營管理效能（9項）","name":"過去查核缺失及前次評鑑建議事項改善情形","new":false,"core":false,"docs":"主管機關（衛福、消防、建管、勞工）查核紀錄與缺失改善對照表、前次評鑑建議事項改進措施與執行成效","basis":"1、接受主管機關、目的事業主管機關查核缺失改善情形(包含衛福、消防、建管、勞工等主管機關)。\n2、針對前次評鑑之改進事項擬訂具體改進措施，確實執行並有成效或說明無法達成改善目標之原因。","method":"文件檢閱\n現場訪談\n1、接受主管機關及目的事業主管機關查核、輔導之缺失及改善情形。\n2、檢視前次評鑑之缺失及改善情形，若無評鑑紀錄，則基準說明2「不適用」。","score":"E.完全未改善。\nD.改善情形達25%以上，未達50%。\nC.改善情形達50%以上，未達75%。\nB.改善情形達75%以上，未達100%。\nA.改善情形達100%。","note":"1. 本指標為委員共識決。2. 改善情形比例計算公式為，【已改善完成或有顯著改善之缺失項目數/經目的事業主管機關查核列為缺失改善項目數】。","folders":[{"path":"一、經營管理效能/A4_過去查核缺失及前次評鑑建議事項改善情形","files":[{"n":"A4-1_過去查核缺失及前次評鑑建管理規範.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A4_過去查核缺失及前次評鑑建議事項改善情形/A4-1_過去查核缺失及前次評鑑建管理規範.docx","sz":10400,"mt":"2026-07-11"},{"n":"A4-2_主管機關查核紀錄與缺失改善對照表.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A4_過去查核缺失及前次評鑑建議事項改善情形/A4-2_主管機關查核紀錄與缺失改善對照表.docx","sz":10056,"mt":"2026-07-11"},{"n":"A4_過去查核缺失及前次評鑑建議事_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A4_過去查核缺失及前次評鑑建議事項改善情形/A4_過去查核缺失及前次評鑑建議事_指標說明與檢核.docx","sz":10811,"mt":"2026-07-11"}]}],"why":"為什麼要做：查核的目的是幫機構發現自己看不見的盲點，「改善」才是重點。\n對單位的幫助：展現持續改善的能力，讓同樣的問題不再重複發生。\n對長者的幫助：環境與照顧的風險被真正修正，而不是紙上帶過。"},{"code":"A5","sec":"一、經營管理效能（9項）","name":"機構內性騷擾、性侵害及服務對象保護事件防治機制建置情形","new":false,"core":false,"docs":"性騷擾性侵害及服務對象保護事件防治機制、事件處理流程與通報紀錄、相關教育訓練紀錄、宣導資料","basis":"1、訂有性騷擾、性侵害及服務對象保護三類事件處理辦法及流程(含通報流程、轉介)。\n2、訂有性騷擾、性侵害及服務對象保護預防措施並確實執行。\n3、若發生事件均有落實通報並有相關紀錄及檢討改善。\n4、工作人員清楚處理流程。","method":"文件檢閱\n現場訪談\n1、檢視機構性騷擾、性侵害及服務對象保護事件處理辦法及流程(含通報流程、轉介)。\n2、檢視機構性騷擾、性侵害及服務對象保護預防措施。\n3、現場分別與業務負責人及工作人員會談。\n4、性騷擾及性侵害事件的對象包括服務對象之間、工作人員間、工作人員與服務對象間或家屬與工作人員間等等；另如機構聘有外勞，也應有適用該國語言之版本。\n5、評鑑當日業務負責人未出席，本項逕評核為E。","score":"E.完全不符合。\nD.符合第1項，且第 2 項部分符合。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"1. 法規：老人保護通報及處理辦法、身心障礙者保護通報及處理辦理、性騷擾防治法、性別平等工作法及性侵害犯罪防治法等。2. 相關紀錄應注意個資保密。3. 「服務對象保護」須至少包含身體虐待、精神虐待、財務剝削、照顧疏忽、遺棄、失依陷困等六種類型，機構服務對象如遭遇上述情形，機構應有相關通報機制，並建立相關辦法及流程。","folders":[{"path":"一、經營管理效能/A5_機構內性騷擾、性侵害及服務對象保護事件防治機","files":[{"n":"A5-1_性騷擾性侵害及服務對象保護事件防治機制.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A5_機構內性騷擾、性侵害及服務對象保護事件防治機/A5-1_性騷擾性侵害及服務對象保護事件防治機制.docx","sz":10431,"mt":"2026-07-11"},{"n":"A5-2_事件處理流程與通報紀錄.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A5_機構內性騷擾、性侵害及服務對象保護事件防治機/A5-2_事件處理流程與通報紀錄.docx","sz":10088,"mt":"2026-07-11"},{"n":"A5_機構內性騷擾、性侵害及服務對_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A5_機構內性騷擾、性侵害及服務對象保護事件防治機/A5_機構內性騷擾、性侵害及服務對_指標說明與檢核.docx","sz":11179,"mt":"2026-07-11"}]}],"why":"為什麼要做：長輩與工作人員都可能是事件中的弱勢，防線與處理程序必須在事情發生前就建好。\n對單位的幫助：事件發生時能依SOP即時處理與通報，同時保護服務對象、人員與機構。\n對長者的幫助：身心安全與尊嚴獲得制度性的保護，而非仰賴運氣。"},{"code":"A6","sec":"一、經營管理效能（9項）","name":"業務負責人實際參與行政作業與照顧品質管理情形","new":false,"core":true,"docs":"業務負責人參與行政與照顧品質管理紀錄（會議主持、簽核）、出勤紀錄、內部會議紀錄","basis":"1、資格符合相關法規規定且完成登錄。\n2、專任且於機構投保勞健保、提撥勞退金。\n3、實際參與行政與照護品質管理，並留有紀錄或相關佐證資料(親自規劃年度計畫、主持及參與品質管理檢討會議、意外或緊急事件處理檢討會議、家屬說明會、勞資會議等之紀錄)。\n4、業務負責人應每年接受機構行政管理課程(外訓)至少4小時。","method":"文件檢閱\n現場訪談\n1、資格應符合長期照顧服務機構設立標準規定。\n2、檢視業務負責人投保勞健保及提撥勞退金明細資料。\n3、受僱之業務負責人已領取勞保老年給付，或年逾65歲以往無參加勞工保險紀錄，但已領取其他社會保險養老給付之退休人員，再受僱工作，應辦理參加職業災害保險。\n4、機構行政管理課程係指行政管理（含機構營運與制度管理、人事管理及財務管理）、組織管理與領導（如團隊領導、督導技巧、衝突管理）等相關內容；與照護品質或臨床照護相關之課程，均不應列入。相關訓練課程之佐證資料應以正本呈現。\n5、與業務負責人現場訪談\n，評鑑當日業務負責人未出席，本項逕評核為E。","score":"E.全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"一、經營管理效能/A6_業務負責人實際參與行政作業與照顧品質管理情形","files":[{"n":"A6-1_業務負責人實際參與行政作管理規範.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A6_業務負責人實際參與行政作業與照顧品質管理情形/A6-1_業務負責人實際參與行政作管理規範.docx","sz":10510,"mt":"2026-07-11"},{"n":"A6-2_業務負責人參與行政與照顧品質管理紀錄.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A6_業務負責人實際參與行政作業與照顧品質管理情形/A6-2_業務負責人參與行政與照顧品質管理紀錄.docx","sz":10041,"mt":"2026-07-11"},{"n":"A6_業務負責人實際參與行政作業與_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A6_業務負責人實際參與行政作業與照顧品質管理情形/A6_業務負責人實際參與行政作業與_指標說明與檢核.docx","sz":11160,"mt":"2026-07-11"}]}],"why":"為什麼要做：把做事的方法白紙黑字寫下來，服務才不會因人而異。\n對單位的幫助：新人有依循、品質可稽核、職務交接不斷層。\n對長者的幫助：不論當班的是誰，長輩得到的服務水準都一致。"},{"code":"A7","sec":"一、經營管理效能（9項）","name":"聘用工作人員設置情形","new":false,"core":true,"docs":"工作人員名冊與資格證明、專業證照與執業登錄、排班表與出勤紀錄、人力比核算資料（護理1:20／臥床重癱1:15）、報備支援核准文件","basis":"1、應依相關法規確實聘用機構內工作人員，包含護理人員、照顧服務員及社會工作人員等應置人力，且人員之資格、執照與職責皆須符合相關法令要求，及報備支援人力符合規範並已核准申請。\n2、現場護理人員及照顧服務員之總數與服務對象人數符合比例(不得低於1:20；收住管路造廔口、長期臥床/重癱者，不得低於1:15)。\n3、實地評鑑之資料審查區間，機構聘僱之專任、兼任及報備支援人員於受聘期間未有違反人力配置、人員資格、教育訓練或長照人員管理等長服法相關規定之紀錄。","method":"文件檢閱\n現場訪談\n1、檢視工作人員名冊、資格證明、專業證照與執業或登錄資料，確認長照人員及醫事人員均符合法規要求。\n2、查核排班表、出勤紀錄與護理人員、照顧服務員、社工及專業人員之服務紀錄，確認實際到班人力與名冊一致。\n3、依當日實際住民人數，核算護理人員與照顧服務員是否符合現場人力比例。\n4、檢視主管機關提供之無預警查核紀錄及違規處分紀錄，包含違反設立許可標準紀錄及長照人員違反長期照顧服務法相關紀錄。","score":"E.完全不符合。\nC.符合1項。\nB.符合2項。\nA.完全符合。","note":"1. 由地方主管機關說明機構是否採分區(類型)照顧並清點現場住民人數。2. 現場以開放床數核計各類應置人力(數)，混合收住一般失能者及管路、造廔口、植物人、長期臥床/重癱者，應採較高之標準辦理。3. 違反法規紀錄不含限期改善。","folders":[{"path":"一、經營管理效能/A7_聘用工作人員設置情形","files":[{"n":"A7-1_聘用工作人員設置情形管理規範.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A7_聘用工作人員設置情形/A7-1_聘用工作人員設置情形管理規範.docx","sz":10582,"mt":"2026-07-11"},{"n":"A7-2_排班表與出勤紀錄.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A7_聘用工作人員設置情形/A7-2_排班表與出勤紀錄.docx","sz":10015,"mt":"2026-07-11"},{"n":"A7_聘用工作人員設置情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A7_聘用工作人員設置情形/A7_聘用工作人員設置情形_指標說明與檢核.docx","sz":11328,"mt":"2026-07-11"}]}],"why":"為什麼要做：足夠且合格的人力，是照顧品質不可退讓的底線。\n對單位的幫助：符合法規人力比、降低人員過勞與流動，避免違規處分。\n對長者的幫助：有足夠的人及時回應需求，照顧不打折。"},{"code":"A8","sec":"一、經營管理效能（9項）","name":"工作人員教育訓練計畫訂定及辦理情形","new":false,"core":false,"docs":"年度教育訓練計畫、課程簽到與課後評值紀錄、長照人員繼續教育積分統計、新進人員職前訓練紀錄","basis":"1、新進工作人員應於到職後1個月內至少完成16小時新進人員訓練，訓練內容應包括整體環境介紹、防災概論、勞工安全衛生教育(至少3小時)、感染管制(至少4小時)、個案權益保障(至少2小時)、緊急事件處理及實地操作等，對於新進人員訓練有效益評量，包含機構適任性考核與受訓人員意見調查或回饋表。\n2、依機構發展方向與服務內涵訂定員工教育訓練計畫(包括機構內部訓練及機構外部訓練辦法)，訓練的內容必須包括：專業服務、服務對象安全、服務對象權益、急救、意外傷害、性別議題、性侵害或性騷擾防治、服務對象保護、感染管制及危機管理、緊急事件處理、原住民族、多元文化或多元性別等議題，依服務對象及工作人員需求安排相關課程，並有長照積分採認且有評值。\n3、每位工作人員均每年至少接受在職教育20積分，其中感染管制至少4積分、原住民族族群文化敏感度及能力至少1積分、多元族群文化敏感度及能力至少1積分。\n4、感染管制專責人員每年應接受至少8小時感染管制課程。\n5、收住未滿45歲之失能且領有身心障礙證明者，照顧服務員應取得身心障礙服務相關訓練證明。(無此類服務對象，本項視為符合)\n6、護理人員及照顧服務員，具有於效期內之急救相關訓練完訓證明。\n7、定期辦理勞工安全相關在職訓練(例如：作業安全衛生有關法規概要、職業安全衛生概念及安全衛生工作守則等)。","method":"文件檢閱\n1、工作人員係指業務負責人、社工、護理人員、照顧服務員及其他機構自聘專任醫事人員。\n2、檢閱辦理新進工作人員訓練及在職教育訓練之項目、內容及紀錄，相關訓練證明請以正本呈現，除職業安全衛生教育及感染控制外，皆應以實體課程為原則。\n3、依機構發展方向與服務內涵訂定員工教育訓練計畫之「評值」，係指機構應對整體教育訓練計畫進行成效評估，包括年度訓練規劃之完成度、課程與服務需求之連結、受訓人員學習成效、與訓後在實務中的應用情形。\n4、檢閱機構新進人員之適任性考核資料。\n5、任職滿1年者至少接受長照在職訓練20積分；未滿1年者按任職月數比例計算。\n6、急救相關訓練(含外籍看護工)包含CPR或ACLS，新進人員應於到職3個月內完成，其時數包含於在職教育訓練時數中；每兩年(以年度來看)參加複訓。\n7、本次評鑑對員工受訓資料之檢視以評鑑當日仍在職之員工為準。\n8、勞工衛生安全教育課程項目包括：(1)作業安全衛生有關法規概要。(2)職業安全衛生概念及安全衛生工作守則。(3)作業前、中、後之自動檢查。(4)標準作業程序。(5)緊急事故應變處理。(6)消防及急救常識暨演練。(7)其他與勞工作業有關之安全衛生知識。","score":"E.符合未達 4項。\nD.符合其中 4項。\nC.符合其中 5項。\nB.符合其中 6項。\nA.完全符合。","note":"1. 依長期照護矯正機關(構)與場所執行感染管制措施及查核辦法第5條第2項規定，機關(構)及場所新進員工應於到職後一個月內接受至少四小時感染管制課程；在職員工每 1 年應接受至少四小時感染管制課程，專責人員每年應接受至少八小時感染管制課程。2. 建議要呈現各個員工教育訓練完訓時數、訓練型態等彙整表，以利有效率管理。3. 鼓勵照顧服務員參與相關特殊訓練：如(1)失智症照顧服務20小時訓練課程(2)身心障礙支持服務核心課程訓練。4. 急救相關訓練之參加證明、完訓證明或合格證書，應有明確時間可辨識。","folders":[{"path":"一、經營管理效能/A8_工作人員教育訓練計畫訂定及辦理情形","files":[{"n":"A8-1_年度教育訓練計畫.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A8_工作人員教育訓練計畫訂定及辦理情形/A8-1_年度教育訓練計畫.docx","sz":11118,"mt":"2026-07-11"},{"n":"A8-2_課程簽到與課後評值紀錄.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A8_工作人員教育訓練計畫訂定及辦理情形/A8-2_課程簽到與課後評值紀錄.docx","sz":10047,"mt":"2026-07-11"},{"n":"A8_工作人員教育訓練計畫訂定及辦_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A8_工作人員教育訓練計畫訂定及辦理情形/A8_工作人員教育訓練計畫訂定及辦_指標說明與檢核.docx","sz":12289,"mt":"2026-07-11"}]}],"why":"為什麼要做：照顧知識不斷更新，訓練讓個人經驗變成團隊專業。\n對單位的幫助：人員能力與信心提升，留任意願提高，繼續教育積分平時就累積。\n對長者的幫助：獲得正確、安全、與時俱進的照顧。"},{"code":"A9","sec":"一、經營管理效能（9項）","name":"健全的財務管理制度","new":true,"core":false,"docs":"會計制度與帳冊、年度預決算（董監事會通過）、收費標準核備文件、財務稽核或會計師查核紀錄","basis":"1. 有獨立的會計制度。2. 有報稅資料。3. 機構有獨立帳冊、帳目清楚，且未與法人或集團其他機構混用。4. 年度收入總額在新臺幣三千萬元以上者，應有會計師之財務簽證文件。(機構若屬法人所附設，得以法人已簽證之財務報告替代)","method":"文件檢閱\n現場訪談\n1. 檢視機構之會計制度，內容應包含總說明、帳簿組織系統圖、會計項目、會計憑證、會計帳簿及財務報表(包含資產負債表、綜合損益表及現金流量表等)。2. 檢視機構報稅資料。3. 檢視會計師財務簽證文件(年度收入未達新臺幣三千萬者不適用)。4. 綜合式機構，請依住宿式、社區式或居家式等不同服務類型分別呈現收支狀況。","score":"E.完全不符合\nD.符合第1項\nC.符合第 1、2項\nB.符合第1、2、3項符合\nA.完全符合","note":"本項公立機構不適用。1. 獨立的會計制度係依長期照顧服務機構設立及管理辦法第29條第1項「法人設立之長照機構，其財務及會計帳務，均應獨立。」及30條第 1.3 項「私立長照機構應依公認之會計處理準則建立會計制度，會計基礎採權責發生制，會計年度為曆年制，並應設置帳簿，詳細記錄有關會計事項。」「第一項長照機構年度收入總額在新臺幣三千萬元以上者，應由會計師辦理財務簽證。」2. 機構應建置獨立會計帳簿及財務報表，且帳目清楚。","folders":[{"path":"一、經營管理效能/A9_健全的財務管理制度","files":[{"n":"A9-1_會計制度與帳冊.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A9_健全的財務管理制度/A9-1_會計制度與帳冊.docx","sz":10398,"mt":"2026-07-11"},{"n":"A9-2_財務稽核或會計師查核紀錄.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A9_健全的財務管理制度/A9-2_財務稽核或會計師查核紀錄.docx","sz":9988,"mt":"2026-07-11"},{"n":"A9_健全的財務管理制度_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/一、經營管理效能/A9_健全的財務管理制度/A9_健全的財務管理制度_指標說明與檢核.docx","sz":11176,"mt":"2026-07-11"}]}],"why":"為什麼要做：財務透明是永續經營與外界信任的基礎。\n對單位的幫助：收支有據、通過查核，申請補助與招募更有底氣。\n對長者的幫助：收費合理透明，長輩與家屬繳得安心。"},{"code":"B1","sec":"二、專業照護品質（29項）","name":"定期召開服務品質會議及其辦理情形","new":false,"core":false,"docs":"服務品質會議紀錄（含品質指標監測檢討）、決議事項追蹤改善表","basis":"1、業務負責人應定期(至少每3個月)召開機構內部服務品質相關會議，應包含服務品質及工作改善等內容，並針對提升服務品質內容做議題討論。\n2、會議決議事項須有執行及追蹤管考制度。","method":"文件檢閱\n現場訪談\n1、與業務負責人會談。\n2、檢視會議紀錄是否確實依決議事項執行及追蹤管考制度之落實。\n3、檢視每次會議是否有針對提升服務品質做議題討論。","score":"E.完全不符合。\nD.第 1 項部分符合。\nC.符合第1項。\nB.符合第1項，且第 2 項部分符合。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B1_定期召開服務品質會議及其辦理情形","files":[{"n":"B1-1_定期召開服務品質會議及其管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B1_定期召開服務品質會議及其辦理情形/B1-1_定期召開服務品質會議及其管理規範.docx","sz":10326,"mt":"2026-07-11"},{"n":"B1-2_服務品質會議紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B1_定期召開服務品質會議及其辦理情形/B1-2_服務品質會議紀錄.docx","sz":9981,"mt":"2026-07-11"},{"n":"B1_定期召開服務品質會議及其辦理_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B1_定期召開服務品質會議及其辦理情形/B1_定期召開服務品質會議及其辦理_指標說明與檢核.docx","sz":10616,"mt":"2026-07-11"}]}],"why":"為什麼要做：定期把品質數據攤開來討論，改善才會發生。\n對單位的幫助：跌倒率、感染率等指標被持續監測與改善。\n對長者的幫助：照顧品質有一群人在背後持續盯著。"},{"code":"B2","sec":"二、專業照護品質（29項）","name":"個案服務計畫與評值及管理情形","new":false,"core":true,"docs":"個案服務計畫（入住72小時內完成評估）、定期評值與修正紀錄（至少每3個月）、跨專業參與擬訂紀錄","basis":"1、新進服務對象應於入住72小時內完成個別化服務，包括身體、心理、社會需求評估等。\n2、至少每3個月或依服務對象需要評估服務對象身體(含營養)、心理、社會、認知及活動功能。\n3、依評估結果擬定照顧目標與計畫，且執行服務措施、照顧計畫與紀錄一致。\n4、至少每半年與服務對象或家屬共同討論修正照顧計畫。\n5、定期追蹤評值。","method":"文件檢閱\n現場訪談\n1、抽閱檢視至少5位服務對象個案服務計畫等相關文件。\n2、請教社會工作人員如何針對服務對象需求擬定處遇計畫及連結資源。\n3、請教護理人員如何進行護理評估、擬定照護計畫及評值結果並持續進行修訂。\n4、請教各類專業人員如何針對服務對象需求進行評估、擬定照護計畫及評值結果並持續進行修訂，且評估結果完整且正確。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項\nB.符合第1、2、3、4項\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B2_個案服務計畫與評值及管理情形","files":[{"n":"B2-1_個案服務計畫.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B2_個案服務計畫與評值及管理情形/B2-1_個案服務計畫.docx","sz":10519,"mt":"2026-07-11"},{"n":"B2-2_定期評值與修正紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B2_個案服務計畫與評值及管理情形/B2-2_定期評值與修正紀錄.docx","sz":10048,"mt":"2026-07-11"},{"n":"B2_個案服務計畫與評值及管理情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B2_個案服務計畫與評值及管理情形/B2_個案服務計畫與評值及管理情形_指標說明與檢核.docx","sz":10936,"mt":"2026-07-11"}]}],"why":"為什麼要做：每位長輩的目標不同，個別化計畫讓照顧有方向；定期評值，進步才看得見。\n對單位的幫助：跨專業有共同依據，服務成效可以被具體呈現。\n對長者的幫助：照顧貼合自己的需求與目標，功能的維持與進步被認真對待。"},{"code":"B3","sec":"二、專業照護品質（29項）","name":"服務對象適應輔導或支持措施","new":false,"core":false,"docs":"適應輔導或支持措施辦法（環境、人員、權利義務解說）、新入住適應評估與輔導關懷紀錄、適應不良個案專業協處紀錄","basis":"1、訂有服務對象適應輔導或支持措施(含環境、人員、權利及義務之解說)。\n2、對出現適應不良或情緒不穩之服務對象有輔導關懷及處理，並有完整紀錄，若出現嚴重適應不良或嚴重情緒不穩之服務對象有社工、醫護或其他相關專業人員協處。\n3、能確實回應服務對象之需求，並留有紀錄。","method":"文件檢閱\n現場訪談","score":"E.完全不符合。\nD.第 1 項部分符合。\nC.符合第1項，且第 2 項部分符合。\nB.符合第 1、2項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B3_服務對象適應輔導或支持措施","files":[{"n":"B3-1_適應輔導或支持措施辦法.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B3_服務對象適應輔導或支持措施/B3-1_適應輔導或支持措施辦法.docx","sz":10421,"mt":"2026-07-11"},{"n":"B3-2_新入住適應評估與輔導關懷紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B3_服務對象適應輔導或支持措施/B3-2_新入住適應評估與輔導關懷紀錄.docx","sz":10028,"mt":"2026-07-11"},{"n":"B3_服務對象適應輔導或支持措施_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B3_服務對象適應輔導或支持措施/B3_服務對象適應輔導或支持措施_指標說明與檢核.docx","sz":10668,"mt":"2026-07-11"}]}],"why":"為什麼要做：換一個環境對長輩是巨大的壓力，適應期的支持決定他之後的生活品質。\n對單位的幫助：降低退住率與適應不良衍生的事件。\n對長者的幫助：更快安心融入新環境，減少焦慮與行為問題。"},{"code":"B4","sec":"二、專業照護品質（29項）","name":"跨專業整合照護執行情形","new":false,"core":false,"docs":"跨專業整合照護會議／個案討論紀錄（含各專業出席）、整合照護計畫與執行紀錄","basis":"1、訂有轉介或照會之條件、流程、表單等機制。\n2、每3個月召開專業聯繫會或個案討論會(至少3種不同領域人員參與)，並有紀錄及追蹤。\n3、依個案需求，確實轉介或照會醫療團隊或其他專業，且有紀錄及追蹤。","method":"文件檢閱\n現場訪談\n1、抽閱檢視至少5位服務對象之個案服務紀錄。\n2、請教工作人員轉介照會之作法。\n3、跨專業人員包含專任及兼任人員(亦包括照顧服務員)。\n4、檢視專業人員之建議，是否落實於照顧服務中。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第 1、2項，且第3項部分符合。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B4_跨專業整合照護執行情形","files":[{"n":"B4-1_整合照護計畫與執行紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B4_跨專業整合照護執行情形/B4-1_整合照護計畫與執行紀錄.docx","sz":10360,"mt":"2026-07-11"},{"n":"B4-2_跨專業整合照護會議／個案討論紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B4_跨專業整合照護執行情形/B4-2_跨專業整合照護會議／個案討論紀錄.docx","sz":9967,"mt":"2026-07-11"},{"n":"B4_跨專業整合照護執行情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B4_跨專業整合照護執行情形/B4_跨專業整合照護執行情形_指標說明與檢核.docx","sz":10709,"mt":"2026-07-11"}]}],"why":"為什麼要做：長輩的問題往往是多面向的，單一專業看不全。\n對單位的幫助：整合照護提升效率與品質。\n對長者的幫助：被完整地理解與照顧，而非片段處理。"},{"code":"B5","sec":"二、專業照護品質（29項）","name":"服務對象團體或社區活動辦理情形","new":false,"core":false,"docs":"團體與社區活動計畫及月課表、活動執行與評值紀錄、活動照片","basis":"1、訂有辨理各類文康活動或團體工作年度計畫，內容多元，涵蓋動態及靜態活動，並符合服務對象需求，且有鼓勵服務對象參與之策略。\n2、有專人負責或規劃服務對象的個別、團體、社區活動。\n3、每月至少辦理1次團體或社區活動(可配合節慶)，並有紀錄(內容包含：活動辦理時間、參加成員、活動內容、活動過程、量與質之評值成果、活動照片…等)，且應評值團體活動對服務對象的助益。","method":"文件檢閱\n現場訪談\n1、檢視社交、活動辦理紀錄。\n2、請教服務對象參與社交、活動之情形。\n3、檢視參與成員之個別評估紀錄。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 2項，且餘1項部分符合。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B5_服務對象團體或社區活動辦理情形","files":[{"n":"B5-1_團體與社區活動計畫及月課表.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B5_服務對象團體或社區活動辦理情形/B5-1_團體與社區活動計畫及月課表.docx","sz":10522,"mt":"2026-07-11"},{"n":"B5-2_活動執行與評值紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B5_服務對象團體或社區活動辦理情形/B5-2_活動執行與評值紀錄.docx","sz":10007,"mt":"2026-07-11"},{"n":"B5_服務對象團體或社區活動辦理情_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B5_服務對象團體或社區活動辦理情形/B5_服務對象團體或社區活動辦理情_指標說明與檢核.docx","sz":10796,"mt":"2026-07-11"}]}],"why":"為什麼要做：活動是日常的靈魂，讓長輩維持社會參與和生活樂趣。\n對單位的幫助：服務內容有亮點、家屬有感、社區有連結。\n對長者的幫助：延緩退化、心情愉快、每天有期待。"},{"code":"B6","sec":"二、專業照護品質（29項）","name":"社區資源聯結及運用情形","new":false,"core":false,"docs":"社區資源盤點清冊、資源聯結與運用紀錄、合作契約或備忘錄","basis":"1、訂有社區資源聯結及運用之相關計畫及鼓勵、協助服務對象參與社區外展交流或宣導服務之策略。\n2、接受社區團體進入服務單位辦理交流活動。\n3、各項活動均留有紀錄(內容包含：活動辦理時間、參加成員、活動內容、活動過程、量與質之評值成果、活動照片…等)。\n4、建立三處以上之多元化社區相關服務網絡(例如：志工人力資源、醫療資源、福利資源、經濟補助資源、社區關懷據點等資料檔案)，並定期盤點、更新。","method":"文件檢閱\n實地察看\n現場訪談\n1、檢視機構之社區相關服務網絡。\n2、檢視外展活動之計畫書或參與居民之簽到單或活動之照片。\n3、社區提供之設施設備。\n4、訪談機構內服務對象是否有參與社區活動。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B6_社區資源聯結及運用情形","files":[{"n":"B6-1_社區資源聯結及運用情形管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B6_社區資源聯結及運用情形/B6-1_社區資源聯結及運用情形管理規範.docx","sz":10539,"mt":"2026-07-11"},{"n":"B6-2_社區資源盤點清冊紀錄表.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B6_社區資源聯結及運用情形/B6-2_社區資源盤點清冊紀錄表.docx","sz":9972,"mt":"2026-07-11"},{"n":"B6_社區資源聯結及運用情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B6_社區資源聯結及運用情形/B6_社區資源聯結及運用情形_指標說明與檢核.docx","sz":10866,"mt":"2026-07-11"}]}],"why":"為什麼要做：善用社區資源，機構的服務才能超越圍牆。\n對單位的幫助：資源網絡讓服務更豐富、成本更有效率。\n對長者的幫助：與社區保持連結，不與社會脫節。"},{"code":"B7","sec":"二、專業照護品質（29項）","name":"與家屬互動及提供服務情形","new":false,"core":false,"docs":"家屬聯繫紀錄、家屬座談會／衛教／支持活動紀錄、家屬參與照顧計畫紀錄","basis":"1、訂有家屬教育之年度計畫，內容需含機構防災、公共安全議題宣導，及鼓勵家屬與服務對象互動之策略。\n2、家屬與服務對象互動(如家屬探訪或服務對象外出與家屬聚會)須留有紀錄。\n3、每年至少辦理2次以上符合主題之家屬教育及家屬座談會或聯誼活動，並留有相關文件，如簽到單、活動紀錄(內容包含：活動辦理時間、參加成員、活動內容、活動過程、量與質之評值成果、活動照片…等)。\n4、每季至少1次與每位服務對象之家屬電訪或會談了解其需要(無家屬之服務對象除外)，提供支持服務並有紀錄。","method":"文件檢閱\n1、檢閱家屬探視作業規範、鼓勵親友探訪的策略。\n2、檢閱鼓勵家屬探視紀錄、文件之資料。\n3、檢閱機構家屬座談會及家屬教育活動辦理紀錄。\n4、檢閱家屬與服務對象互動紀錄。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B7_與家屬互動及提供服務情形","files":[{"n":"B7-1_家屬參與照顧計畫紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B7_與家屬互動及提供服務情形/B7-1_家屬參與照顧計畫紀錄.docx","sz":10617,"mt":"2026-07-11"},{"n":"B7-2_家屬聯繫紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B7_與家屬互動及提供服務情形/B7-2_家屬聯繫紀錄.docx","sz":10003,"mt":"2026-07-11"},{"n":"B7_與家屬互動及提供服務情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B7_與家屬互動及提供服務情形/B7_與家屬互動及提供服務情形_指標說明與檢核.docx","sz":10888,"mt":"2026-07-11"}]}],"why":"為什麼要做：家屬是長期照顧的隱形隊友，支持家屬就是支持長輩。\n對單位的幫助：家屬信任與合作度提升，溝通成本下降。\n對長者的幫助：家庭的照顧量能被補強，返家後的生活品質也獲得延續。"},{"code":"B8","sec":"二、專業照護品質（29項）","name":"提供服務對象例行及必要之醫療服務情形","new":false,"core":false,"docs":"特約醫療機構契約、醫師巡診紀錄、就醫協助與轉診紀錄、例行醫療服務安排文件","basis":"1、聘有特約醫師或與醫療院所訂有診察(巡診)服務及緊急後送合約。\n2、新入住服務對象須於1個月內完成醫師診察及評估工作，並有醫療診療服務紀錄。\n3、每個月診察(巡診)，並有完整診察紀錄。\n4、能即時處理服務對象健康問題，並有完整紀錄。\n5、依服務對象個別需求提供巡診並檢討醫療處置。","method":"文件檢閱\n現場訪談\n1、檢閱機構與特約醫療院所訂定之合約。\n2、抽查檢閱至少5位服務對象醫師評估紀錄。\n3、請教服務對象醫師巡診之情形。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項。\nB.符合第1、2、3、4項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B8_提供服務對象例行及必要之醫療服務情形","files":[{"n":"B8-1_提供服務對象例行及必要之管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B8_提供服務對象例行及必要之醫療服務情形/B8-1_提供服務對象例行及必要之管理規範.docx","sz":10431,"mt":"2026-07-11"},{"n":"B8-2_醫師巡診紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B8_提供服務對象例行及必要之醫療服務情形/B8-2_醫師巡診紀錄.docx","sz":9977,"mt":"2026-07-11"},{"n":"B8_提供服務對象例行及必要之醫療_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B8_提供服務對象例行及必要之醫療服務情形/B8_提供服務對象例行及必要之醫療_指標說明與檢核.docx","sz":10722,"mt":"2026-07-11"}]}],"why":"為什麼要做：穩定的醫療支援，讓小病不拖成大病。\n對單位的幫助：巡診與轉診網絡完備，醫照整合。\n對長者的幫助：就醫方便、慢性病被穩定管理。"},{"code":"B9","sec":"二、專業照護品質（29項）","name":"防疫機制建置情形","new":false,"core":true,"docs":"感染管制與防疫計畫（含分艙分流）、防疫物資安全儲備清冊、TOCC與健康監測紀錄、疫情應變演練紀錄","basis":"1、依機構特性訂定並執行感染管制計畫且每年應至少檢視更新1次。\n2、指派符合資格之感染管制專責人員，負責推動機構內感染管制相關工作。\n3、有宣導和落實手部衛生及呼吸道衛生與咳嗽禮節，並有充足且適當之洗手設施和洗手用品；且工作人員能正確執行手部衛生，包括洗手時機及步驟。\n4、訂定訪客(含陪伴機制)管理規範，張貼於機構明顯處並確實執行；提供訪客手部衛生所需設施（乾洗手或濕洗手），請訪客探訪前洗手，必要時戴口罩，且有訪客紀錄。\n5、工作人員與服務對象體溫每日至少量測1次，且有完整紀錄，並依「人口密集機構傳染病監視作業注意事項」規定執行疫情監視及上網登錄通報。\n6、防護裝備物資（含口罩及手套等）應有適當儲備量，定期檢視有效期限並有紀錄，且儲放於乾淨且避免潮濕之通風場所。\n7、訂有限制罹患皮膚、腸胃道或呼吸道傳染病員工從事照護或準備飲食之規範。","method":"文件檢閱\n現場訪談\n實地察看\n1、專責人員應由編制內全職人員擔任，其資格具備「長期照護矯正機關(構)與場所執行感染管制措施及查核辦法」第4條第2項各款資格之一者。\n2、每間寢室及服務對象之餐廳與其他公共區域設有濕洗手或酒精性乾洗手設施。\n3、濕洗手設施包括：洗手槽、肥皂或洗手液及擦手紙，惟肥皂應保持乾燥。固定放置的乾洗手液可視實務狀況所需，以工作人員隨身攜帶酒精性乾洗手液代替。\n4、酒精性乾洗手液若分裝使用，應標示分裝日期，原則上效期以1個月為限。\n5、訂有手部衛生稽核機制，定期稽核（如：每季）手部衛生遵從性及正確性等指標，回饋受稽核單位/人員，並留有紀錄備查。實地察看\n、檢閱稽核紀錄及現場抽測。\n6、於明顯處張貼手部衛生及呼吸道衛生與咳嗽禮節宣導品或使用電子看板宣導。\n7、能依據不同疫情（機構發生疫情或政府發布疫情警示等）訂定規範，如探訪時間、體溫監測、詢問TOCC(旅遊史、職業史、接觸史、是否群聚)、探視地點、動線規劃及注意事項等，訪客紀錄可參考疾管署訂定之「長期照護機構訪客紀錄單(範例)」辦理。\n8、檢閱工作人員及服務對象體溫紀錄，是否每日至少量測1次及有否異常。\n9、若機構有人員出現監視症狀（上呼吸道感染、咳嗽持續3週、類流感、每日腹瀉3次以上、不明原因發燒、疥瘡、其他疑似傳染病發生且有擴散之虞時），卻未於規定時效（發現24小時內）內進行通報者，評為不符合。\n10、防護裝備儲備應儲放於乾淨且避免高溫、潮濕之場所（如：溫度≦35℃，相對濕度≦80%；或可依各類物資供應商之建議），並放置於貨架、櫃子或棧板上，保持離地、離牆，且不應接觸天花板。適當儲備量請參考疾病管制署相關建議辦理。","score":"E.符合未達 4項。\nD.符合4項。\nC.符合5項。\nB.符合6項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B9_防疫機制建置情形","files":[{"n":"B9-1_感染管制與防疫計畫.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B9_防疫機制建置情形/B9-1_感染管制與防疫計畫.docx","sz":10979,"mt":"2026-07-11"},{"n":"B9-2_防疫物資安全儲備清冊紀錄表.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B9_防疫機制建置情形/B9-2_防疫物資安全儲備清冊紀錄表.docx","sz":10084,"mt":"2026-07-11"},{"n":"B9_防疫機制建置情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B9_防疫機制建置情形/B9_防疫機制建置情形_指標說明與檢核.docx","sz":12338,"mt":"2026-07-11"}]}],"why":"為什麼要做：長輩免疫力較弱，群聚環境一旦破口，衝擊的是整個機構；防疫機制是平時就要備妥的保命裝備。\n對單位的幫助：物資、動線、演練到位，疫情來時能快速應變而非全面停擺。\n對長者的幫助：在有防護的環境中生活，感染與重症風險大幅降低。"},{"code":"B10","sec":"二、專業照護品質（29項）","name":"服務對象處方藥品安全管理情形","new":false,"core":true,"docs":"處方藥品儲存管理辦法（專櫃上鎖）、藥品清點與效期查核紀錄、高警訊藥品管理、藥品冰箱溫度紀錄","basis":"1、藥品依規定儲存區分，且均在有效期限內。\n2、藥品盛裝上有清楚標示姓名及服用時間及劑量。\n3、非專業人員不易取得。\n4、不再使用之管制藥品應送交健保特約藥局或醫療院所回收處理或銷毀。","method":"文件檢閱\n實地察看\n現場訪談\n1、訪談機構服務對象與護理人員藥品使用及管理情形。\n2、檢閱服務對象用藥紀錄。\n3、實地察查藥品儲存情形。\n4、檢閱管制藥品回收處理或銷毀紀錄。\n5、參照管制藥品管理條例第24條規定：「管制藥品應置於業務處所保管；其屬第一級至第三級管制藥品者，並應專設櫥櫃，加鎖儲藏。」","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B10_服務對象處方藥品安全管理情形","files":[{"n":"B10-1_處方藥品儲存管理辦法.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B10_服務對象處方藥品安全管理情形/B10-1_處方藥品儲存管理辦法.docx","sz":10436,"mt":"2026-07-11"},{"n":"B10-2_藥品清點與效期查核紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B10_服務對象處方藥品安全管理情形/B10-2_藥品清點與效期查核紀錄.docx","sz":10019,"mt":"2026-07-11"},{"n":"B10_服務對象處方藥品安全管理情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B10_服務對象處方藥品安全管理情形/B10_服務對象處方藥品安全管理情形_指標說明與檢核.docx","sz":10912,"mt":"2026-07-11"}]}],"why":"為什麼要做：長輩多重用藥非常普遍，一次給藥疏失可能就是一次傷害。\n對單位的幫助：三讀五對與完整紀錄，把給藥錯誤風險降到最低。\n對長者的幫助：每天的用藥安全都有人把關。"},{"code":"B11","sec":"二、專業照護品質（29項）","name":"提供服務對象藥事服務情形","new":false,"core":true,"docs":"藥師藥事服務紀錄、用藥整合評估與用藥指導紀錄、藥物不良反應通報紀錄","basis":"1、由合格醫護人員執行處方及給藥，並確實執行三讀五對，且有紀錄。\n2、每位服務對象有完整之用藥紀錄。\n3、每3個月由藥師提供1次藥物管理、諮詢或指導並有紀錄。\n4、對於服務對象用藥能觀察用藥反應、交互作用及重複用藥，必要時與醫師或藥師諮詢，並有追蹤紀錄。","method":"文件檢閱\n實地察看\n現場訪談\n1、訪談機構服務對象與護理人員服務對象藥品使用情形。\n2、檢閱服務對象用藥紀錄。\n3、檢閱藥師提供之藥物管理或指導紀錄。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B11_提供服務對象藥事服務情形","files":[{"n":"B11-1_提供服務對象藥事服務情形管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B11_提供服務對象藥事服務情形/B11-1_提供服務對象藥事服務情形管理規範.docx","sz":10407,"mt":"2026-07-11"},{"n":"B11-2_藥師藥事服務紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B11_提供服務對象藥事服務情形/B11-2_藥師藥事服務紀錄.docx","sz":9969,"mt":"2026-07-11"},{"n":"B11_提供服務對象藥事服務情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B11_提供服務對象藥事服務情形/B11_提供服務對象藥事服務情形_指標說明與檢核.docx","sz":10699,"mt":"2026-07-11"}]}],"why":"為什麼要做：藥師的專業介入，讓多重用藥被整合檢視。\n對單位的幫助：用藥安全多一道專業防線，減少藥物不良事件。\n對長者的幫助：減少藥物交互作用與副作用之苦。"},{"code":"B12","sec":"二、專業照護品質（29項）","name":"服務對象跌倒預防、處理及監測情形","new":false,"core":true,"docs":"跌倒風險評估紀錄、跌倒預防措施與環境檢核、跌倒事件處理紀錄與統計分析檢討","basis":"1、訂有服務對象跌倒預防評估措施、處理辦法及流程，並確實執行。\n2、如有發生跌倒案件應逐案分析、處置。\n3、針對服務對象跌倒有監測紀錄，且紀錄完整。\n4、定期(每季)進行分析，檢討並有改善方案。","method":"文件檢閱\n現場訪談\n1、檢視資料。\n2、請教工作人員，如何執行。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B12_服務對象跌倒預防、處理及監測情形","files":[{"n":"B12-1_服務對象跌倒預防管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B12_服務對象跌倒預防、處理及監測情形/B12-1_服務對象跌倒預防管理規範.docx","sz":10387,"mt":"2026-07-11"},{"n":"B12-2_跌倒風險評估紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B12_服務對象跌倒預防、處理及監測情形/B12-2_跌倒風險評估紀錄.docx","sz":10012,"mt":"2026-07-11"},{"n":"B12_服務對象跌倒預防、處理及監測_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B12_服務對象跌倒預防、處理及監測情形/B12_服務對象跌倒預防、處理及監測_指標說明與檢核.docx","sz":10659,"mt":"2026-07-11"}]}],"why":"為什麼要做：跌倒是長者失能與死亡的重要原因，預防永遠勝於處理。\n對單位的幫助：風險評估、環境改善與統計檢討，讓跌倒率確實下降。\n對長者的幫助：能安心活動，維持行動的信心。"},{"code":"B13","sec":"二、專業照護品質（29項）","name":"服務對象壓力性損傷預防、處理及監測情形","new":false,"core":true,"docs":"壓力性損傷風險評估（如Braden量表）、翻身擺位執行紀錄、傷口照護紀錄、壓傷發生率統計監測與檢討","basis":"1、訂有服務對象壓力性損傷預防評估措施、處理辦法及流程，並確實執行。\n2、針對服務對象壓力性損傷有監測紀錄，且紀錄完整。\n3、如有發生壓力性損傷案件應逐案分析、處置。\n4、定期(每季)進行分析，檢討並有改善方案。","method":"文件檢閱\n現場訪談\n1、檢視資料。\n2、請教工作人員，如何執行。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。B 符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B13_服務對象壓力性損傷預防、處理及監測情形","files":[{"n":"B13-1_服務對象壓力性損傷預防管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B13_服務對象壓力性損傷預防、處理及監測情形/B13-1_服務對象壓力性損傷預防管理規範.docx","sz":10411,"mt":"2026-07-11"},{"n":"B13-2_翻身擺位執行紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B13_服務對象壓力性損傷預防、處理及監測情形/B13-2_翻身擺位執行紀錄.docx","sz":10046,"mt":"2026-07-11"},{"n":"B13_服務對象壓力性損傷預防、處理_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B13_服務對象壓力性損傷預防、處理及監測情形/B13_服務對象壓力性損傷預防、處理_指標說明與檢核.docx","sz":10725,"mt":"2026-07-11"}]}],"why":"為什麼要做：壓傷是照顧品質最誠實的指標——它反映翻身、營養、清潔是否到位。\n對單位的幫助：風險評估與翻身擺位制度化，發生率可監測、可改善。\n對長者的幫助：皮膚完整，不受褥瘡疼痛與感染之苦。"},{"code":"B14","sec":"二、專業照護品質（29項）","name":"服務對象疼痛偵測與處置情形","new":false,"core":false,"docs":"疼痛評估紀錄（適用量表）、疼痛處置與追蹤評值紀錄","basis":"1、納入生命徵象評估，含疼痛開始時間、位置、嚴重度、持續時間、緩解及加重因素。\n2、訂有符合服務對象年齡及能力之疼痛評估措施、處理辦法及流程。\n3、確實執行與記錄疼痛處置與反應。\n4、依評值結果修正處置措施。","method":"文件檢閱\n現場訪談\n1、檢視相關資料。\n2、請教工作人員，如何執行。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B14_服務對象疼痛偵測與處置情形","files":[{"n":"B14-1_服務對象疼痛偵測與處置情管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B14_服務對象疼痛偵測與處置情形/B14-1_服務對象疼痛偵測與處置情管理規範.docx","sz":10378,"mt":"2026-07-11"},{"n":"B14-2_疼痛評估紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B14_服務對象疼痛偵測與處置情形/B14-2_疼痛評估紀錄.docx","sz":9941,"mt":"2026-07-11"},{"n":"B14_服務對象疼痛偵測與處置情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B14_服務對象疼痛偵測與處置情形/B14_服務對象疼痛偵測與處置情形_指標說明與檢核.docx","sz":10592,"mt":"2026-07-11"}]}],"why":"為什麼要做：長輩常常說不出痛，主動偵測才不會漏接。\n對單位的幫助：疼痛處置有依據、有追蹤。\n對長者的幫助：疼痛被看見、被認真處理。"},{"code":"B15","sec":"二、專業照護品質（29項）","name":"服務對象約束處理及監測情形(約束指標1)","new":false,"core":true,"docs":"約束評估與醫囑文件、約束同意書、約束執行監測紀錄（定時鬆綁、皮膚觀察）、約束率統計與檢討","basis":"1、訂有服務對象約束評估措施、處理辦法及流程，並確實執行。\n2、針對約束服務對象，在約束過程中，隨時監測，且有完整紀錄。\n3、如有發生約束案件應逐案分析、處置。\n4、定期(每季)進行分析，檢討並有改善方案。","method":"文件檢閱\n現場察看\n現場訪談\n1、檢視資料。\n2、請教工作人員，如何執行。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"約束指標包含B15及D11，兩者皆須符合「B」以上，該核心指標方為達標。","folders":[{"path":"二、專業照護品質/B15_服務對象約束處理及監測情形(約束指標1)","files":[{"n":"B15-1_服務對象約束處理及監測情管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B15_服務對象約束處理及監測情形(約束指標1)/B15-1_服務對象約束處理及監測情管理規範.docx","sz":10448,"mt":"2026-07-11"},{"n":"B15-2_約束執行監測紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B15_服務對象約束處理及監測情形(約束指標1)/B15-2_約束執行監測紀錄.docx","sz":10062,"mt":"2026-07-11"},{"n":"B15_服務對象約束處理及監測情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B15_服務對象約束處理及監測情形(約束指標1)/B15_服務對象約束處理及監測情形_指標說明與檢核.docx","sz":10868,"mt":"2026-07-11"}]}],"why":"為什麼要做：約束是最後手段——先問「有沒有別的方法」，尊嚴與安全才能兼顧。\n對單位的幫助：約束最小化、程序合規（評估、同意、監測），是核心指標更是照顧文化。\n對長者的幫助：自由與安全獲得平衡，不被輕率地綁起來。"},{"code":"B16","sec":"二、專業照護品質（29項）","name":"服務對象感染預防、處理及監測情形","new":false,"core":true,"docs":"感染監測紀錄與統計分析、感染事件處理與通報紀錄、手部衛生稽核紀錄、抗生素使用監測","basis":"1、訂有皮膚傳染病（至少包括疥瘡）、呼吸道傳染病、腸道傳染病、不明原因發燒等疑似感染個案及群聚感染事件評估及監測措施、處理辦法及流程，並確實執行。\n2、針對服務對象有感染監測紀錄，且紀錄完整。\n3、如有發生感染案件，應逐案分析、處置。\n4、定期(每季)進行分析、檢討防疫作為及改善標準作業流程措施。","method":"文件檢閱\n現場訪談\n實地抽測1、處理流程至少包括通知相關人員或單位、安排照護之工作人員、使用防護裝備、與他人區隔、安排個案就醫、疑似感染區域(含動線)清潔消毒等。\n2、感染案件包括人口密集機構傳染病監視作業通報案件、醫療照護相關感染案件、疥瘡等。應有疑似感染個案及群聚事件處理紀錄備查。\n3、如有發生感染案件，應有案件之發生原因分析、防疫作為檢討及各項標準作業流程改善措施。機構若確實無發生感染案件，需有紀錄或相關文件證明（例如：人口密集機構傳染病監視作業之每週「個案通報總人次資料」、醫療照護相關感染監測等紀錄），且已符合第2項，則第3項可視為符合。\n4、可參考疾管署訂定之「機構間感染管制轉介單」辦理。機構若已訂有相關紀錄表單，但確實無服務對象轉出或轉入，則第4項可視為符合。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B16_服務對象感染預防、處理及監測情形","files":[{"n":"B16-1_服務對象感染預防管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B16_服務對象感染預防、處理及監測情形/B16-1_服務對象感染預防管理規範.docx","sz":10524,"mt":"2026-07-11"},{"n":"B16-2_感染監測紀錄與統計分析.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B16_服務對象感染預防、處理及監測情形/B16-2_感染監測紀錄與統計分析.docx","sz":10048,"mt":"2026-07-11"},{"n":"B16_服務對象感染預防、處理及監測_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B16_服務對象感染預防、處理及監測情形/B16_服務對象感染預防、處理及監測_指標說明與檢核.docx","sz":11225,"mt":"2026-07-11"}]}],"why":"為什麼要做：長輩免疫力較弱，群聚環境中一次感染可能擴及全機構，監測與管制是集體安全網。\n對單位的幫助：阻斷傳播鏈，避免停辦、群聚事件與信任危機。\n對長者的幫助：在安全的環境中活動，減少生病與住院。"},{"code":"B17","sec":"二、專業照護品質（29項）","name":"服務對象非計畫性住院處理及監測情形","new":false,"core":false,"docs":"非計畫性住院統計與趨勢分析、住院原因檢討與改善措施紀錄","basis":"1、訂有服務對象非計畫性住院處理辦法及流程，並確實執行。\n2、針對非計畫性住院之服務對象有監測紀錄，且紀錄完整。\n3、如有發生非計畫性住院案件，應逐案分析、處置。\n4、定期(每季)進行分析、檢討並有改善方案。","method":"文件檢閱\n現場訪談\n1、檢視資料。\n2、請教工作人員，如何執行。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B17_服務對象非計畫性住院處理及監測情形","files":[{"n":"B17-1_非計畫性住院統計與趨勢分析.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B17_服務對象非計畫性住院處理及監測情形/B17-1_非計畫性住院統計與趨勢分析.docx","sz":10369,"mt":"2026-07-11"},{"n":"B17-2_非計畫性住院統計與趨勢分析紀錄表.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B17_服務對象非計畫性住院處理及監測情形/B17-2_非計畫性住院統計與趨勢分析紀錄表.docx","sz":10005,"mt":"2026-07-11"},{"n":"B17_服務對象非計畫性住院處理及監_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B17_服務對象非計畫性住院處理及監測情形/B17_服務對象非計畫性住院處理及監_指標說明與檢核.docx","sz":10585,"mt":"2026-07-11"}]}],"why":"為什麼要做：頻繁的非計畫性住院，反映的是照顧的破口。\n對單位的幫助：統計分析找出可預防的原因，照顧品質有數據佐證。\n對長者的幫助：減少反覆奔波醫院的辛苦。"},{"code":"B18","sec":"二、專業照護品質（29項）","name":"服務對象非計畫性體重改變處理及監測情形","new":false,"core":false,"docs":"體重定期測量紀錄、非計畫性體重改變評估與處置、營養介入與追蹤紀錄","basis":"1、訂有服務對象非計畫性體重改變處理辦法及流程，並確實執行。\n2、針對非計畫性體重改變之服務對象有監測紀錄，且紀錄完整。\n3、如有發生非計畫性體重改變案件，應逐案分析、處置。\n4、定期(每季)進行分析、檢討並有改善方案。","method":"文件檢閱\n現場訪談\n1、非計畫性體重改變係指30天內體重改變±5%以上。\n2、檢視資料。\n3、請教工作人員，如何執行。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B18_服務對象非計畫性體重改變處理及監測情形","files":[{"n":"B18-1_非計畫性體重改變評估與處置.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B18_服務對象非計畫性體重改變處理及監測情形/B18-1_非計畫性體重改變評估與處置.docx","sz":10369,"mt":"2026-07-11"},{"n":"B18-2_體重定期測量紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B18_服務對象非計畫性體重改變處理及監測情形/B18-2_體重定期測量紀錄.docx","sz":9992,"mt":"2026-07-11"},{"n":"B18_服務對象非計畫性體重改變處理_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B18_服務對象非計畫性體重改變處理及監測情形/B18_服務對象非計畫性體重改變處理_指標說明與檢核.docx","sz":10657,"mt":"2026-07-11"}]}],"why":"為什麼要做：體重是營養與疾病的綜合警訊，量體重是最便宜的健康監測。\n對單位的幫助：定期監測、早期介入，營養照護有憑有據。\n對長者的幫助：營養狀況被持續守護。"},{"code":"B19","sec":"二、專業照護品質（29項）","name":"提供管路移除(鼻胃管及導尿管等)之增進照護計畫及執行情形","new":false,"core":false,"docs":"管路（鼻胃管、導尿管）移除評估與增進照護計畫、移除訓練執行紀錄、成效追蹤統計","basis":"1、訂有完整的管路移除(鼻胃管及導尿管等)作業規範與照護計畫。\n2、確實依照護計畫執行，並有逐案服務紀錄。\n3、執行成效有改善原機能問題。","method":"文件檢閱\n現場訪談\n1、檢閱機能增進的護理計畫(如進食吞嚥練習、膀胱訓練)。\n2、完整的作業規範包括：目的、護理對象、執行方法、評值方法等。\n3、請教工作人員如何執行。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第 1、2項，且第3項部分符合。\nA.完全符合。","note":"本指標適用對象為經醫師、護理人員或語言治療師等評估為可移除管路者。","folders":[{"path":"二、專業照護品質/B19_提供管路移除(鼻胃管及導尿管等)之增進照護計","files":[{"n":"B19-1_管路移除評估與增進照護計畫.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B19_提供管路移除(鼻胃管及導尿管等)之增進照護計/B19-1_管路移除評估與增進照護計畫.docx","sz":10331,"mt":"2026-07-11"},{"n":"B19-2_移除訓練執行紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B19_提供管路移除(鼻胃管及導尿管等)之增進照護計/B19-2_移除訓練執行紀錄.docx","sz":10020,"mt":"2026-07-11"},{"n":"B19_提供管路移除(鼻胃管及導尿管_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B19_提供管路移除(鼻胃管及導尿管等)之增進照護計/B19_提供管路移除(鼻胃管及導尿管_指標說明與檢核.docx","sz":10776,"mt":"2026-07-11"}]}],"why":"為什麼要做：每移除一條管路，就還給長輩一分自由與尊嚴。\n對單位的幫助：展現照護的積極度與專業深度。\n對長者的幫助：有機會擺脫鼻胃管、尿管的束縛與感染風險。"},{"code":"B20","sec":"二、專業照護品質（29項）","name":"工作人員及服務對象定期健康檢查及健康管理情形","new":false,"core":false,"docs":"工作人員年度健康檢查紀錄（含胸部X光）、服務對象定期健康檢查紀錄、異常項目追蹤管理紀錄","basis":"1、新任工作人員及服務對象於到職前或入住前應提供體檢文件，體檢項目包括胸部Ⅹ光、血液常規及生化、尿液檢查，並完整有紀錄。新進工作人員還應有B型肝炎抗原抗體報告。\n2、在職工作人員及服務對象每年接受1次健康檢查，至少包括胸部Ⅹ光、血液常規及生化、尿液檢查，並完整有紀錄。\n3、廚工及供膳人員除上述檢查項目外，另須A型肝炎、傷寒(糞便)及寄生蟲檢查。\n4、針對個別檢查結果進行追蹤處理與個案管理，且有紀錄。","method":"文件檢閱\n1、檢閱員工及服務對象各年度健康檢查報告書及相關處理紀錄。健康檢查報告書應有醫師判讀後核章。\n2、工作人員以自行聘用為主。\n3、外勞檢查次數依勞工主管機關規定辦理。\n4、服務對象每年接受體檢，可配合成人健檢或老人健檢，若無腸道症狀，體檢項目不包括阿米巴痢疾、桿菌性痢疾。\n5、以衛生福利部疾病管制署公布之「長期照護機構感染管制措施指引」為原則：(1)新任工作人員及服務對象應有到職前或入住前最近 3 個月內 X 光檢驗報告。(2)若機構收住心智障礙(精神障礙、智能障礙、自閉症或失智症)服務對象，入住時應提供入住前14天內檢查桿菌性痢疾、阿米巴性痢疾及寄生蟲感染檢驗報告。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B20_工作人員及服務對象定期健康檢查及健康管理情形","files":[{"n":"B20-1_工作人員及服務對象定期健管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B20_工作人員及服務對象定期健康檢查及健康管理情形/B20-1_工作人員及服務對象定期健管理規範.docx","sz":10518,"mt":"2026-07-11"},{"n":"B20-2_工作人員年度健康檢查紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B20_工作人員及服務對象定期健康檢查及健康管理情形/B20-2_工作人員年度健康檢查紀錄.docx","sz":9991,"mt":"2026-07-11"},{"n":"B20_工作人員及服務對象定期健康檢_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B20_工作人員及服務對象定期健康檢查及健康管理情形/B20_工作人員及服務對象定期健康檢_指標說明與檢核.docx","sz":11143,"mt":"2026-07-11"}]}],"why":"為什麼要做：工作人員的健康，是機構傳染防線的第一關。\n對單位的幫助：早期發現人員健康風險、符合法規要求。\n對長者的幫助：降低被傳染的風險，共處空間更安心。"},{"code":"B21","sec":"二、專業照護品質（29項）","name":"侵入性照護之執行情形","new":false,"core":true,"docs":"侵入性照護技術執行紀錄（由護理人員執行）、醫囑文件、技術查核與督導紀錄","basis":"1、訂有抽痰、換藥、換管路等侵入性技術之照護標準作業流程，並由護理人員執行。\n2、護理人員依標準作業流程執行且技術正確。\n3、定期稽核侵入性照護技術之正確性。\n4、依稽核結果，有檢討及改善措施。","method":"文件檢閱\n現場抽測現場訪談\n1、檢閱相關技術之標準流程及稽核制度。\n2、抽測護理人員正確執行抽痰、換藥、換管路等侵入性照護。(其中一樣即可)\n3、訪談服務對象該機構之侵入性照護由誰執行。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項。\nB.符合第1、2、3 項，且第 4項部分符合。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B21_侵入性照護之執行情形","files":[{"n":"B21-1_侵入性照護之執行情形管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B21_侵入性照護之執行情形/B21-1_侵入性照護之執行情形管理規範.docx","sz":10339,"mt":"2026-07-11"},{"n":"B21-2_侵入性照護技術執行紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B21_侵入性照護之執行情形/B21-2_侵入性照護技術執行紀錄.docx","sz":9960,"mt":"2026-07-11"},{"n":"B21_侵入性照護之執行情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B21_侵入性照護之執行情形/B21_侵入性照護之執行情形_指標說明與檢核.docx","sz":10681,"mt":"2026-07-11"}]}],"why":"為什麼要做：技術性照護必須由合格人員、以正確方式執行。\n對單位的幫助：醫療風險被控管，執行有紀錄、有督導。\n對長者的幫助：每一次技術操作都安全。"},{"code":"B22","sec":"二、專業照護品質（29項）","name":"提供緊急送醫服務情形","new":false,"core":false,"docs":"緊急送醫作業流程、緊急送醫事件紀錄、後送醫院合作契約、家屬通知紀錄","basis":"1、訂有緊急送醫辦法及流程，並有明確之醫療資源網絡。\n2、送醫前視需要提供必要之急救措施。\n3、服務單位備有緊急送醫之交通工具或有救護車合作契約。\n4、緊急就醫服務之紀錄完整。\n5、與家屬即時連繫之紀錄。","method":"文件檢閱\n實地察看\n現場訪談\n1、檢視緊急送醫辦法及流程。\n2、特約救護車應備有相關之證明(含車輛定期保養、人員訓練證明等)。\n3、檢視就醫服務紀錄與家屬有緊急連繫服務紀錄。\n4、請教工作人員緊急送醫時之處理情形。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項。\nB.符合第1、2、3、4項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B22_提供緊急送醫服務情形","files":[{"n":"B22-1_緊急送醫作業流程.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B22_提供緊急送醫服務情形/B22-1_緊急送醫作業流程.docx","sz":10420,"mt":"2026-07-11"},{"n":"B22-2_緊急送醫事件紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B22_提供緊急送醫服務情形/B22-2_緊急送醫事件紀錄.docx","sz":9992,"mt":"2026-07-11"},{"n":"B22_提供緊急送醫服務情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B22_提供緊急送醫服務情形/B22_提供緊急送醫服務情形_指標說明與檢核.docx","sz":10777,"mt":"2026-07-11"}]}],"why":"為什麼要做：分秒必爭的時刻，送醫流程與後送網絡必須事先準備好。\n對單位的幫助：減少現場慌亂、避免延誤與責任爭議。\n對長者的幫助：突發狀況時爭取到黃金處置時間。"},{"code":"B23","sec":"二、專業照護品質（29項）","name":"服務對象及工作人員接受疫苗注射情形","new":false,"core":false,"docs":"流感／COVID-19／肺炎鏈球菌疫苗接種紀錄、接種率統計、未接種原因記載與追蹤","basis":"1、具有宣導及鼓勵服務對象與工作人員配合國家政策接種各類公費疫苗之策略，並確實執行。\n2、施打公費流感疫苗，施打率達指定比率。\n3、施打肺炎鏈球菌疫苗，施打率達指定比率。\n4、施打COVID-19疫苗，施打率達指定比率。","method":"文件檢閱\n現場察看\n1.依各地方政府通知製作符合公費流感疫苗接種對象名冊，並紀錄接種情形，未接種者應註明原因(如：已知對疫苗的成份過敏者、過去注射曾經發生嚴重不良反應者等)。2.工作人員與服務對象之公費流感疫苗施打率皆須達80%（含）以上。施打率依公費流感疫苗接種對象名冊計算。說明如下：(1) 對象為(a)服務對象、(b)直接照顧服務對象之工作人員。(2) 服務對象施打率=(a)之實際接種人數/(a)×100%。(3) 工作人員施打率=(b)之實際接種人數/(b)×100%。3.服務對象年齡為65歲(含)以上之公費肺炎鏈球菌疫苗施打率(完整兩劑)皆須達40%（含）以上。施打率依公費肺炎鏈球菌疫苗接種對象名冊計算。說明如下：(1) 對象為(a)65歲(含)以上服務對象。(2) 服務對象施打率=(a)之實際完整兩劑接種人數/(a)×100%。(3) 完整兩劑指1劑結合型肺炎鏈球菌疫苗與1劑23價肺炎鏈球菌多醣體疫苗。4.工作人員與服務對象依公費COVID-19疫苗施打率皆須達40%（含）以上。施打率依公費 COVID-19疫苗接種對象名冊計算。計算說明如下：(1) 對象為：(a)查核當日仍於機構內接受服務之服務對象、(b)查核當日仍在職之專任、兼任工作人員及派駐機構的外包人力。(2) 服務對象施打率=(a)之實際完成更新COVID-19疫苗接種人數/[(a)-(a)之不適合接種、確診後3個月內人數]×100 %。(3) 工作人員施打率=(b)之實際完成更新COVID-19疫苗接種人數/[(b)–(b)之不適合接種、確診後3個月內人數]×100%。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第1項，且符合第2、3、4項之任1項。\nB.符合第1項，且符合第2、3、4項之任2項。\nA.完全符合。","note":"115年起，施打率資料將併參衛生福利部疾病管制署全國性預防接種資訊管理系統 Niis 查詢結果。","folders":[{"path":"二、專業照護品質/B23_服務對象及工作人員接受疫苗注射情形","files":[{"n":"B23-1_服務對象及工作人員接受疫管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B23_服務對象及工作人員接受疫苗注射情形/B23-1_服務對象及工作人員接受疫管理規範.docx","sz":10334,"mt":"2026-07-11"},{"n":"B23-2_流感／COVID-19／肺炎鏈球菌疫苗接紀錄表.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B23_服務對象及工作人員接受疫苗注射情形/B23-2_流感／COVID-19／肺炎鏈球菌疫苗接紀錄表.docx","sz":9995,"mt":"2026-07-11"},{"n":"B23_服務對象及工作人員接受疫苗注_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B23_服務對象及工作人員接受疫苗注射情形/B23_服務對象及工作人員接受疫苗注_指標說明與檢核.docx","sz":11238,"mt":"2026-07-11"}]}],"why":"為什麼要做：疫苗是群聚機構最具成本效益的保護傘。\n對單位的幫助：接種率是機構防疫韌性的指標。\n對長者的幫助：流感與肺炎重症風險大幅下降。"},{"code":"B24","sec":"二、專業照護品質（29項）","name":"提供服務對象日常活動情形","new":false,"core":false,"docs":"日常活動計畫與課表、活動參與紀錄、臥床服務對象床邊活動紀錄","basis":"1、提供服務對象下床及安全評估，並協助每位可移動服務對象，每天至少下床2次，並確實執行且有紀錄；針對意識不清或昏迷的服務對象每天至少下床1次。\n2、為利服務對象下床活動，應使用符合個別需求及維護身體功能之輔具。\n3、照顧者依據物理/職能治療人員專業評估，每日提供簡易被動式肢體活動，確實執行並有紀錄。\n4、依服務對象需求提供規律或有計畫性之感官刺激、認知功能訓練，確實執行並有紀錄。","method":"文件檢閱\n實地察看\n現場訪談\n1、檢閱服務對象下床活動及確保服務對象基本活動之執行紀錄。\n2、現場訪談\n服務對象下床頻率。\n3、查看輪椅功能、清潔及是否適合個別服務對象需求並訪談服務對象。\n4、服務對象下床活動係避免服務對象發生制動症候群，如果移動服務對象會造成服務對象傷害(例如骨折、顱內壓升高…等)，或醫師醫囑不能移動者，則可不下床。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項。\nB.符合第1、2、3項，第4項部分符合。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B24_提供服務對象日常活動情形","files":[{"n":"B24-1_日常活動計畫與課表.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B24_提供服務對象日常活動情形/B24-1_日常活動計畫與課表.docx","sz":10505,"mt":"2026-07-11"},{"n":"B24-2_活動參與紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B24_提供服務對象日常活動情形/B24-2_活動參與紀錄.docx","sz":9984,"mt":"2026-07-11"},{"n":"B24_提供服務對象日常活動情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B24_提供服務對象日常活動情形/B24_提供服務對象日常活動情形_指標說明與檢核.docx","sz":10957,"mt":"2026-07-11"}]}],"why":"為什麼要做：規律的日常活動維持身心功能，臥床者也不該被遺漏。\n對單位的幫助：活動安排有課表、有紀錄、有評值。\n對長者的幫助：每天都有適合自己的活動，生活有節奏。"},{"code":"B25","sec":"二、專業照護品質（29項）","name":"提供服務對象清潔(含身體、寢具及衣物)及翻身拍背服務情形","new":false,"core":false,"docs":"身體清潔服務紀錄（洗澡、洗頭、口腔）、寢具衣物更換紀錄、翻身拍背紀錄","basis":"1、每日整理服務對象之儀容(包括舌苔、口腔異味、鼻子、眼睛之清潔等)，提供足夠及清潔之寢具及衣物，且每週至少洗澡2次(夏天每週至少洗澡3次)，以保持服務對象服裝、儀容合宜且無異味。\n2、協助臥床服務對象，至少每2小時正確執行翻身拍背，且翻身擺位正確。\n3、強化服務對象口腔健康照護：落實每日餐後、睡前之口腔健康照護。\n4、尊重服務對象個人之裝扮，如髮型、衣物配件等。\n5、紀錄內容與實際操作相符。","method":"文件檢閱\n現場察看\n現場訪談\n1、檢視服務對象之洗澡及清潔紀錄(含每日執行口腔清潔工作紀錄)。\n2、檢視機構提供予服務對象之寢具(含床、床單、冬夏棉被、被套、枕頭及枕頭套)是否足夠且整潔。\n3、工作人員熟悉口腔清潔工具與方法，包括長期臥床、留置鼻胃管服務對象之口腔清潔等。\n4、現場觀察服務對象之儀容是否有異味及個人衣物是否合宜。\n5、實地察看\n服務對象之擺位與標示時段是否相符。\n6、現場訪談\n服務對象。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第 1、2項，第3項部分符合。\nB.符合第1、2、3、4項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B25_提供服務對象清潔(含身體、寢具及衣物)及翻身","files":[{"n":"B25-1_提供服務對象清潔管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B25_提供服務對象清潔(含身體、寢具及衣物)及翻身/B25-1_提供服務對象清潔管理規範.docx","sz":10561,"mt":"2026-07-11"},{"n":"B25-2_身體清潔服務紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B25_提供服務對象清潔(含身體、寢具及衣物)及翻身/B25-2_身體清潔服務紀錄.docx","sz":10007,"mt":"2026-07-11"},{"n":"B25_提供服務對象清潔(含身體、寢_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B25_提供服務對象清潔(含身體、寢具及衣物)及翻身/B25_提供服務對象清潔(含身體、寢_指標說明與檢核.docx","sz":11045,"mt":"2026-07-11"}]}],"why":"為什麼要做：身體清潔與翻身，是最基礎也最重要的尊嚴照顧。\n對單位的幫助：服務頻率標準化、可稽核。\n對長者的幫助：乾爽舒適、預防壓傷，保有體面。"},{"code":"B26","sec":"二、專業照護品質（29項）","name":"提供有失禁之虞服務對象定時如廁服務情形","new":false,"core":false,"docs":"失禁風險評估紀錄、定時如廁訓練計畫與執行紀錄、尿布使用評估與檢討","basis":"1、對有可能失禁之服務對象訂有至少每2小時如廁之計畫。\n2、依計畫確實執行並有紀錄。\n3、觀察失禁之情形並紀錄。\n4、對有可能控制如廁之服務對象，有訓練服務對象自行如廁計畫並有執行紀錄。","method":"文件檢閱\n現場察看\n現場訪談\n1、檢閱有失禁之虞服務對象如廁服務相關文件及紀錄。\n2、現場訪談\n服務對象如廁經驗。\n3、檢閱服務對象自行如廁計畫(含給水措施)及執行紀錄。\n4、現場訪問工作人員進行服務情形。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B26_提供有失禁之虞服務對象定時如廁服務情形","files":[{"n":"B26-1_定時如廁訓練計畫與執行紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B26_提供有失禁之虞服務對象定時如廁服務情形/B26-1_定時如廁訓練計畫與執行紀錄.docx","sz":10331,"mt":"2026-07-11"},{"n":"B26-2_失禁風險評估紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B26_提供有失禁之虞服務對象定時如廁服務情形/B26-2_失禁風險評估紀錄.docx","sz":9983,"mt":"2026-07-11"},{"n":"B26_提供有失禁之虞服務對象定時如_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B26_提供有失禁之虞服務對象定時如廁服務情形/B26_提供有失禁之虞服務對象定時如_指標說明與檢核.docx","sz":10655,"mt":"2026-07-11"}]}],"why":"為什麼要做：定時如廁協助維持排泄自主，減少不必要的尿布依賴。\n對單位的幫助：展現以人為本的照顧品質。\n對長者的幫助：保有如廁的尊嚴與自主感。"},{"code":"B27","sec":"二、專業照護品質（29項）","name":"提升服務對象自我照顧能力之促進及相關輔具運用情形","new":false,"core":false,"docs":"自立支援／自我照顧能力促進計畫、輔具評估與使用紀錄、能力訓練執行與成效紀錄","basis":"1、訂有協助及鼓勵服務對象增進自我照顧能力之辦法或策略。\n2、提供服務對象衛生保健及健康生活方式等衛教。\n3、落實增加服務對象自我照顧能力之措施，例如提供服務對象最少必要之協助、鼓勵服務對象自己照顧自己，如自己吃飯、翻身、如廁等，確實執行並有紀錄。\n4、落實依服務對象需要提供各類適切、安全的生活輔具如進食、穿脫衣服、盥洗清潔、行動(如：輪椅有個別化需求等特殊配備，且煞車功能良好，大小適合個別人體尺寸)、如廁等生活輔助器具及支持環境。\n5、提供服務對象其他生活照顧服務，包括：協助購物服務、郵電服務、陪同就醫、服藥提醒等。\n6、有電視、音響、影音等適當之康樂設備，以及適當的書報類、棋奕類、美勞類、運動健身類等設備及器材，且落實使用並有相關紀錄。","method":"文件檢閱\n現場察看\n現場訪談\n1、觀察機構具有適合服務對象使用之生活輔助器具。\n2、檢視機構鼓勵服務對象具體策略。\n3、檢視服務對象之照護紀錄。\n4、檢視機構提供予服務對象之各類輔具及支持環境。\n5、請教服務對象日常如何使用各類輔具。\n6、請機構說明提供服務對象其他生活照顧服務項目。","score":"E.完全不符合。\nD.符合第1、2、3項。\nC.符合第1、2、3、4項。\nB.符合第1、2、3、4、5項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B27_提升服務對象自我照顧能力之促進及相關輔具運用","files":[{"n":"B27-1_自立支援／自我照顧能力促進計畫.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B27_提升服務對象自我照顧能力之促進及相關輔具運用/B27-1_自立支援／自我照顧能力促進計畫.docx","sz":10838,"mt":"2026-07-11"},{"n":"B27-2_輔具評估與使用紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B27_提升服務對象自我照顧能力之促進及相關輔具運用/B27-2_輔具評估與使用紀錄.docx","sz":10065,"mt":"2026-07-11"},{"n":"B27_提升服務對象自我照顧能力之促_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B27_提升服務對象自我照顧能力之促進及相關輔具運用/B27_提升服務對象自我照顧能力之促_指標說明與檢核.docx","sz":11191,"mt":"2026-07-11"}]}],"why":"為什麼要做：「幫他做」會讓功能流失，「陪他做」才能把能力留住——這是復能的核心。\n對單位的幫助：展現復能成效，正呼應長照政策最重視的方向。\n對長者的幫助：維持走路、吃飯、如廁的能力，活得更有尊嚴。"},{"code":"B28","sec":"二、專業照護品質（29項）","name":"服務對象膳食及個別化飲食情形","new":false,"core":false,"docs":"循環菜單（營養師簽核）、個別化飲食計畫（質地調整、治療飲食）、營養評估紀錄、膳食滿意度或膳食會議紀錄","basis":"1、由專任或特約營養師擬定至少2星期之循環菜單並提供諮詢，菜單與每日餐食相符。\n2、依服務對象疾病類別、生理狀況與需求(如糖尿病、腎臟病、心臟病、體重過輕或肥胖、痛風等)、生活習慣或宗教因素(如素食者或有禁忌者)，設計並提供個別化、營養均衡、衛生且多變化之飲食。\n3、提供之食物質地應符合服務對象之生理需求，如：一般飲食、細碎、軟質、流質、管灌等。\n4、每週至少提供1次快樂餐。\n5、備有配合服務對象個別化之餐具，如缺口杯、易握把柄湯匙刀叉、高邊盤等，並落實提供服務對象合宜之餐具。\n6、服務對象有私人餐具、飲用水用具。除特殊情形外，不應使用免洗餐具。\n7、每半年至少1次進行膳食滿意度調查，並將改善意見落實於改進膳食服務。","method":"文件檢閱\n現場察看\n現場訪談\n1、檢閱菜單、服務對象營養照護紀錄。\n2、實地察看\n供食內容(含餐具)。\n3、現場訪談\n服務對象，機構提供多樣化食物的服務方式及頻率。\n4、快樂餐主要是讓服務對象依個人偏好自由選擇餐點，並非準備很多餐點供服務對象選擇，不需進行熱量分析。\n5、每位服務對象有私人餐具、飲用水工具，並有明確標示。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第1、2、3項且符合第4項至第7項其中2項。\nB.符合第1、2、3項且符合第4項至第7項其中3項。\nA.完全符合。","note":"","folders":[{"path":"二、專業照護品質/B28_服務對象膳食及個別化飲食情形","files":[{"n":"B28-1_個別化飲食計畫.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B28_服務對象膳食及個別化飲食情形/B28-1_個別化飲食計畫.docx","sz":10817,"mt":"2026-07-11"},{"n":"B28-2_營養評估紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B28_服務對象膳食及個別化飲食情形/B28-2_營養評估紀錄.docx","sz":10012,"mt":"2026-07-11"},{"n":"B28_服務對象膳食及個別化飲食情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B28_服務對象膳食及個別化飲食情形/B28_服務對象膳食及個別化飲食情形_指標說明與檢核.docx","sz":11310,"mt":"2026-07-11"}]}],"why":"為什麼要做：吃得下、吃得夠、吃得對，是長輩健康與快樂的根本。\n對單位的幫助：菜單有營養專業把關、餐飲品質可管理。\n對長者的幫助：符合咀嚼吞嚥能力的美味餐點，減少嗆咳與營養不良。"},{"code":"B29","sec":"二、專業照護品質（29項）","name":"管灌服務對象餵食情形","new":false,"core":true,"docs":"管灌飲食醫囑與配方紀錄、管灌餵食技術執行紀錄（姿勢、反抽、沖洗）、管灌訓練與查核紀錄","basis":"1、管灌服務對象有個別之灌食空針，使用過程符合衛生清潔原則。\n2、灌食配方成分、份量與溫度適合服務對象個別需要；食物不全是商業配方，每日至少管灌一次天然食材。\n3、灌食技術正確(管路位置確認，回抽，空針高度正確，流速適當)。\n4、灌食時及灌食後注意服務對象需求與感受(姿勢維持如1小時內，頭頸部抬高30至45度；管灌時對服務對象說明或打招呼)。\n5、無食物或藥物殘留，灌食管路維持暢通。","method":"文件檢閱\n現場察看\n1、檢閱服務對象飲食紀錄是否給予合宜的治療飲食。\n2、實地察看\n是否有使用個別的空針。\n3、管灌飲食可以全部為天然食材，但須注意熱量是否足夠。但不可全為商業配方。\n4、果汁算天然食材。\n5、檢測機構工作人員管灌技術正確性。\n6、禁止使用灌食袋。(如有醫囑且由醫事人員執行並符合灌食袋適應症之特殊個案不在此限)。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項。\nB.符合第1、2、3、4項。\nA.完全符合。","note":"1、無管灌服務對象不適用。\n2、天然食材之果汁並非指商業販售包裝稀釋過後的果汁，必須為攪打的食材。","folders":[{"path":"二、專業照護品質/B29_管灌服務對象餵食情形","files":[{"n":"B29-1_管灌服務對象餵食情形管理規範.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B29_管灌服務對象餵食情形/B29-1_管灌服務對象餵食情形管理規範.docx","sz":10560,"mt":"2026-07-11"},{"n":"B29-2_管灌飲食醫囑與配方紀錄.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B29_管灌服務對象餵食情形/B29-2_管灌飲食醫囑與配方紀錄.docx","sz":9979,"mt":"2026-07-11"},{"n":"B29_管灌服務對象餵食情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/二、專業照護品質/B29_管灌服務對象餵食情形/B29_管灌服務對象餵食情形_指標說明與檢核.docx","sz":11143,"mt":"2026-07-11"}]}],"why":"為什麼要做：管灌餵食藏著嗆咳與吸入性肺炎的風險，姿勢與技術是關鍵。\n對單位的幫助：操作標準化，風險可控。\n對長者的幫助：每一次灌食都安全、舒適。"},{"code":"C1","sec":"三、安全環境設備（16項）","name":"公共空間及寢室空間採光、照明及通風設備情形","new":false,"core":false,"docs":"寢室與公共空間採光照明通風檢視紀錄、可調亮度照明設備配置、清潔劑氣味管理措施","basis":"1、每間寢室都有自然採光、通風，並配置可調整亮度之照明設備。\n2、公共空間有80%以上達到自然採光及照明設備，且通風佳。\n3、公共空間或寢室無刺激性消毒清潔劑氣味。","method":"現場察看\n1、察看機構公共空間和寢室採光、照明設備及通風性是否合宜；公共空間係指寢室以外，服務對象可活動的空間(包含走道)。\n2、若機構無設置可調整亮度之天花板照明設備，但有提供個別小燈給予服務對象，即視為達到第1項所述可調亮度標準。","score":"E.完全不符合。\nC.符合第1項。\nB.符合第 1、2項。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C1_公共空間及寢室空間採光、照明及通風設備情形","files":[{"n":"C1-1_公共空間及寢室空間採光管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C1_公共空間及寢室空間採光、照明及通風設備情形/C1-1_公共空間及寢室空間採光管理規範.docx","sz":10335,"mt":"2026-07-11"},{"n":"C1-2_寢室與公共空間採光照明通風檢視紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C1_公共空間及寢室空間採光、照明及通風設備情形/C1-2_寢室與公共空間採光照明通風檢視紀錄.docx","sz":9978,"mt":"2026-07-11"},{"n":"C1_公共空間及寢室空間採光、照明_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C1_公共空間及寢室空間採光、照明及通風設備情形/C1_公共空間及寢室空間採光、照明_指標說明與檢核.docx","sz":10686,"mt":"2026-07-11"}]}],"why":"為什麼要做：光線與通風影響情緒、睡眠與感染控制。\n對單位的幫助：環境品質有標準可檢視。\n對長者的幫助：住得明亮、舒適、空氣清新。"},{"code":"C2","sec":"三、安全環境設備（16項）","name":"儲藏設施設置情形","new":false,"core":false,"docs":"儲藏設施分類標示、物品儲存管理規範（離地離牆）、危險物品專櫃管理紀錄","basis":"1、具有輔具、傢俱、個人物品或消耗性物品之儲藏空間。\n2、易燃或可燃性物品、被褥、床單存放櫃及雜物之公共儲藏空間，應為密閉空間並隨時上鎖。\n3、儲存易燃或可燃性物品之儲藏室，禁止使用照明設備外之電器設備，並應建置適用之偵煙式探測器及自動撒水設備，且設置合規。\n4、各儲存物品之空間具分類標示及擺放整齊，定期盤點並有紀錄。","method":"現場察看\n文件檢閱\n1、察看機構儲藏空間或設施是否設於機構立案處。\n2、個人物品及消耗性物品係指被褥、床單及用品雜物。\n3、易燃或可燃性物品、被褥、床單存放櫃及雜物之公共儲藏設施，依其儲藏方式應有密閉性。\n4、儲藏空間具分類標示，其物品擺放整齊；儲藏室如設有自動撒水設備應在其有效防護範圍內，撒水頭下方45公分內及水平方向30公分內，應保持淨空間，不得有障礙物；天花板偵煙式探測器須距出風口1.5公尺以上；其周圍若設有排氣口或回風口，應裝於其1公尺範圍內。偵煙式探測器之淨高遮蔽規範為60公分以上。\n5、檢視儲藏設施定期整理紀錄。\n6、定期係指有固定時間即可。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C2_儲藏設施設置情形","files":[{"n":"C2-1_物品儲存管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C2_儲藏設施設置情形/C2-1_物品儲存管理規範.docx","sz":10482,"mt":"2026-07-11"},{"n":"C2-2_危險物品專櫃管理紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C2_儲藏設施設置情形/C2-2_危險物品專櫃管理紀錄.docx","sz":9948,"mt":"2026-07-11"},{"n":"C2_儲藏設施設置情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C2_儲藏設施設置情形/C2_儲藏設施設置情形_指標說明與檢核.docx","sz":11042,"mt":"2026-07-11"}]}],"why":"為什麼要做：儲物混亂是跌倒、誤食與火災的隱形風險源。\n對單位的幫助：物品管理有序，危險品受控。\n對長者的幫助：生活環境更安全。"},{"code":"C3","sec":"三、安全環境設備（16項）","name":"日常活動空間(如餐廳、閱覽區、活動區、會客區)及設施、設備設置情形","new":false,"core":false,"docs":"日常活動空間配置圖、設施設備安全檢視紀錄、無障礙環境檢核","basis":"1、餐廳設置區位符合便利性，其設施設備、動線，可滿足服務對象之需求。\n2、日常活動空間之位置符合服務對象使用之需求及便利性。\n3、日常活動空間有足夠之設施設備，滿足服務對象交誼所需。\n4、具其他用途亦須符合相關規定。","method":"現場察看\n現場訪談\n1、現場察看\n機構交誼空間、餐廳設施設備設置情形。\n2、檢視定期清掃紀錄。\n3、訪問服務對象使用情形。\n4、每樓層均有活動空間。\n5、具其他用途亦須符合相關規定，如交誼空間做為餐廳使用，須符合餐廳設施之規定，必須具備餐廳該有的餐桌椅可供服務對象用餐。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C3_日常活動空間(如餐廳、閱覽區、活動區、會客區","files":[{"n":"C3-1_日常活動空間管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C3_日常活動空間(如餐廳、閱覽區、活動區、會客區/C3-1_日常活動空間管理規範.docx","sz":10420,"mt":"2026-07-11"},{"n":"C3-2_設施設備安全檢視紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C3_日常活動空間(如餐廳、閱覽區、活動區、會客區/C3-2_設施設備安全檢視紀錄.docx","sz":10030,"mt":"2026-07-11"},{"n":"C3_日常活動空間(如餐廳、閱覽區_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C3_日常活動空間(如餐廳、閱覽區、活動區、會客區/C3_日常活動空間(如餐廳、閱覽區_指標說明與檢核.docx","sz":10749,"mt":"2026-07-11"}]}],"why":"為什麼要做：規律的日常活動維持身心功能，臥床者也不該被遺漏。\n對單位的幫助：活動安排有課表、有紀錄、有評值。\n對長者的幫助：每天都有適合自己的活動，生活有節奏。"},{"code":"C4","sec":"三、安全環境設備（16項）","name":"寢室及浴廁緊急呼叫系統設置情形","new":false,"core":false,"docs":"寢室及浴廁緊急呼叫系統配置圖、功能測試紀錄、呼叫回應處理流程","basis":"1、浴室、廁所及寢室應設有緊急呼叫設備。\n2、緊急呼叫設備，設置位置適當。\n3、緊急呼叫設備功能正常。\n4、有人按鈴，服務人員能立即反應處理。","method":"現場察看\n1、現場察看\n機構內浴室、廁所及寢室緊急呼叫設備設置情形，並現場測試設備之功能，若有人按鈴，服務人員需在3分鐘內到達現場(如遇房門或浴廁門鎖上鎖情形，應能立即開鎖處理)；立即反應處理不包含於工作站直接取消警示音(燈)。\n2、相關緊急呼叫設備需有該地區原住民族或其他多元族群語言翻譯或清楚圖示。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C4_寢室及浴廁緊急呼叫系統設置情形","files":[{"n":"C4-1_呼叫回應處理流程.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C4_寢室及浴廁緊急呼叫系統設置情形/C4-1_呼叫回應處理流程.docx","sz":10335,"mt":"2026-07-11"},{"n":"C4-2_功能測試紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C4_寢室及浴廁緊急呼叫系統設置情形/C4-2_功能測試紀錄.docx","sz":9980,"mt":"2026-07-11"},{"n":"C4_寢室及浴廁緊急呼叫系統設置情_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C4_寢室及浴廁緊急呼叫系統設置情形/C4_寢室及浴廁緊急呼叫系統設置情_指標說明與檢核.docx","sz":10726,"mt":"2026-07-11"}]}],"why":"為什麼要做：長輩在如廁、休息時最需要即時求助的管道。\n對單位的幫助：系統定期測試，關鍵時刻不失靈。\n對長者的幫助：一按就有人來的安心感。"},{"code":"C5","sec":"三、安全環境設備（16項）","name":"昇降機(電梯)設置情形","new":false,"core":false,"docs":"昇降機使用許可證、定期保養與安全檢查紀錄、困人緊急應變流程","basis":"機構內每幢 2 層樓以上建築物應至少設置1座無障礙昇降機，且該昇降機應符合「建築物無障礙設施設計規範」設置之下列規定：\n1、昇降機門的淨寬度不得小於90公分，機廂之深度不得小於135公分。\n2、昇降機設有點字之呼叫鈕前方30公分處之地板，應作30公分×60公分之不同材質處理。\n3、昇降機前方之輪椅迴轉空間，有直徑150公分以上之輪椅迴轉空間。\n4、點字設施、標誌及輪椅乘坐者之操作盤。\n5、至少二側設置扶手。\n6、未設置昇降機，但屬專供具行動能力者使用之建築物，其無障礙通路應可到達一般服務對象使用之公共空間﹙如餐廳及集會廳等﹚，且無障礙通路(或其替代改善設施)可到達之房間數超過總房間數50%以上者。","method":"現場察看\n未設置昇降機，但屬專供具行動能力者使用之建築物，其無障礙通路應可到達一般院民使用之公共空間(如餐廳及集會廳等)，且無障礙通路(或其替代改善設施)可到達之房間數超過總房間數50%以上者視為符合。","score":"E.不符合。\nD.符合其中 2項。\nC.符合其中 3項。\nB.符合其中 4項。\nA.符合第 1-5項，或符合第6 項，或符合替代改善認定原則或已依經核可之替代計畫改善完成。","note":"1、「幢」係指建築物地面層以上結構獨立不與其他建築物相連，地面層以上其使用機能可獨立分開者。\n2、「既有公共建築物無障礙設施替代改善計畫作業程序及認定原則」，業經內政部於107年4月20日台內營字第1070803094號令發布。","folders":[{"path":"三、安全環境設備/C5_昇降機(電梯)設置情形","files":[{"n":"C5-1_困人緊急應變流程.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C5_昇降機(電梯)設置情形/C5-1_困人緊急應變流程.docx","sz":10719,"mt":"2026-07-11"},{"n":"C5-2_定期保養與安全檢查紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C5_昇降機(電梯)設置情形/C5-2_定期保養與安全檢查紀錄.docx","sz":9949,"mt":"2026-07-11"},{"n":"C5_昇降機(電梯)設置情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C5_昇降機(電梯)設置情形/C5_昇降機(電梯)設置情形_指標說明與檢核.docx","sz":11169,"mt":"2026-07-11"}]}],"why":"為什麼要做：電梯是長輩垂直移動與逃生的命脈。\n對單位的幫助：定期保養檢查，避免困人事故。\n對長者的幫助：上下樓移動安全無虞。"},{"code":"C6","sec":"三、安全環境設備（16項）","name":"無障礙浴廁及洗澡設備之設置與使用情形","new":false,"core":false,"docs":"無障礙浴廁設置（扶手、防滑）、洗澡設備（沐浴床椅）清潔維護紀錄、水溫控制措施","basis":"無障礙浴廁應符合「建築物無障礙設施設計規範」之下列規定，惟舊有建築物可申請替代改善方案計畫並提出縣市政府核可證明：\n1、出入口高差、寬度、門開關方式及地面材料止滑。\n2、設置扶手協助變換姿勢及防止滑倒。\n3、輪椅之迴轉空間，馬桶之設計與空間足供可自行使用輪椅者橫向移坐，具有扶手，並應兼顧主要服務者之特性。\n4、具洗臉盆及鏡子。\n5、多人使用之浴廁，應有適當的隔間或門簾。\n6、至少設置兩處求助鈴。","method":"現場察看\n1、97年7月1日以前領得建造執照之建築物，依85.11.27修正施行建築技術規則條文檢視。\n2、97年7月1日以後領得建造執照之建築物，依內政部「建築物無障礙設施設計規範」檢視。\n3、每幢建物至少設置1處無障礙浴廁。\n4、無障礙廁所及浴室出入口應無高差，若有高差應設置坡道或昇降設備。\n5、無障礙浴室及廁所合併設置者，浴室及廁所皆應有適當隔間(隔簾)，且不可上鎖。","score":"E.完全不符合。\nD.符合其中 3項。\nC.符合其中 4項。\nB.符合其中 5項。\nA.完全符合或符合替代改善認定原則或已依經核可之替代計畫改善完成。","note":"1、「幢」係指建築物地面層以上結構獨立不與其他建築物相連，地面層以上其使用機能可獨立分開者。\n2、「既有公共建築物無障礙設施替代改善計畫作業程序及認定原則」，業經內政部於107年4月20日台內營字第1070803094號令發布。","folders":[{"path":"三、安全環境設備/C6_無障礙浴廁及洗澡設備之設置與使用情形","files":[{"n":"C6-1_無障礙浴廁及洗澡設備之設管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C6_無障礙浴廁及洗澡設備之設置與使用情形/C6-1_無障礙浴廁及洗澡設備之設管理規範.docx","sz":10646,"mt":"2026-07-11"},{"n":"C6-2_洗澡設備清潔維護紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C6_無障礙浴廁及洗澡設備之設置與使用情形/C6-2_洗澡設備清潔維護紀錄.docx","sz":9979,"mt":"2026-07-11"},{"n":"C6_無障礙浴廁及洗澡設備之設置與_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C6_無障礙浴廁及洗澡設備之設置與使用情形/C6_無障礙浴廁及洗澡設備之設置與_指標說明與檢核.docx","sz":11300,"mt":"2026-07-11"}]}],"why":"為什麼要做：浴廁是機構裡跌倒風險最高的場域。\n對單位的幫助：扶手、防滑、沐浴設備到位，事故率下降。\n對長者的幫助：洗澡如廁安全又有尊嚴。"},{"code":"C7","sec":"三、安全環境設備（16項）","name":"廚工、餐廳廚房之設施設備與環境清潔衛生情形","new":false,"core":false,"docs":"廚工體檢紀錄、廚房清潔消毒紀錄、冷藏冷凍溫度紀錄、食材來源證明與食物留樣紀錄","basis":"自辦伙食：\n1、訂有廚房作業標準(至少應包含設施設備之清潔、檢查、垃圾及廚餘之處理方式)及食材儲存之作業標準，且落實每日環境管理並有紀錄；洗碗及洗菜應分槽處理。\n2、餐廳環境維持清潔，且有定期清掃及消毒之紀錄。\n3、具乾貨、冷凍(-18℃以下)及冷藏(7℃以下)食材之設備，且生、熟食材分開儲存管理，並有進貨及定期檢查之紀錄。\n4、食物檢體留存(整份或每樣食物125公克)分開封裝，標示日期及餐次，冷藏存放48小時。\n5、負責膳食廚工每年至少接受8小時營養及衛生之教育訓練。供膳外包：\n1、訂有配膳作業標準(至少應包含設施設備之清潔、檢查、垃圾及廚餘之處理方式)，且落實每日環境管理並有紀錄。\n2、餐廳環境維持清潔，且有定期清掃及消毒之紀錄。\n3、供膳外包機構與供應商訂有合約且在有效期限內，並有衛生主管機關稽查、抽驗之食品良好衛生規範準則(GHP)稽查紀錄或食品安全管制系統(HACCP)證明書之合格證明。\n4、食物檢體留存(整份或每樣食物125公克)分開封裝，標示日期及餐次，冷藏存放48小時。","method":"文件檢閱\n現場察看\n1、檢視廚房(或配膳室)、餐廳現場環境及每日環境管理紀錄。\n2、檢視及量秤食物檢體留存之餐數及重量。\n3、自辦伙食需現場檢視食材儲存設備之保存溫度及分類儲放情形。\n4、供膳外包需再檢閱合約及GHP或HACCP之稽查合格證明。","score":"自辦伙食：\nE.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項。\nB.符合第1、2、3、4項。\nA.完全符合。供膳外包：\nE.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C7_廚工、餐廳廚房之設施設備與環境清潔衛生情形","files":[{"n":"C7-1_廚工管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C7_廚工、餐廳廚房之設施設備與環境清潔衛生情形/C7-1_廚工管理規範.docx","sz":10854,"mt":"2026-07-11"},{"n":"C7-2_廚工體檢紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C7_廚工、餐廳廚房之設施設備與環境清潔衛生情形/C7-2_廚工體檢紀錄.docx","sz":9982,"mt":"2026-07-11"},{"n":"C7_廚工、餐廳廚房之設施設備與環_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C7_廚工、餐廳廚房之設施設備與環境清潔衛生情形/C7_廚工、餐廳廚房之設施設備與環_指標說明與檢核.docx","sz":11188,"mt":"2026-07-11"}]}],"why":"為什麼要做：食安從廚房開始，清潔、溫控與人員健康缺一不可。\n對單位的幫助：符合食安法規、通過稽查。\n對長者的幫助：吃進肚子的每一口都安全。"},{"code":"C8","sec":"三、安全環境設備（16項）","name":"污物、事業廢棄物處理及環境病媒、蟲害防治情形","new":false,"core":false,"docs":"污物間管理與廢棄物分類處理紀錄、事業廢棄物清運契約與聯單、病媒蟲害防治紀錄","basis":"1、訂有機構污物處理辦法及流程。\n2、有獨立之污物處理空間；污物處理及動線，符合感染管制原則。\n3、備有效期內廢棄物委託處理合約。\n4、廢棄物定時清理、定點存放且有專人處理，依廢棄物清理法之規範進行分類。\n5、機構內外環境清潔且無異味。每3個月機構內外環境消毒1次並有紀錄。\n6、有具體杜絕蚊蟲害之防治措施及設施，如紗窗、紗門等。\n7、每半年委外病媒防治業作病媒、害蟲防治，應有佐證文件。","method":"現場察看\n文件檢視1、檢視機構污物處理辦法及流程。\n2、現場察看\n機構污物處理動線應符合感染管制原則。\n3、「動線」係指污物袋車通往污物處理空間時避免直接穿越用餐區和備膳之配膳室、廚房等空間。穿越用餐空間係指從用餐空間穿越過去，若是經由鄰近既有連接走道輸送則不屬之。\n4、實地察看\n廢棄物處理(分類、儲存、清運等)，並訪談工作人員廢棄物之處理，以確認與機構之事業廢棄物清理計畫一致性。\n5、檢閱廢棄物(一般及感染)處理廠商合約及處理證明，若有合作醫院處理廢棄物者，需提供合作醫院處理之相關佐證文件。\n6、機構內外環境消毒作業依相關法規由合格人員執行，亦可委外進行，惟均需有消毒紀錄資料可查證。\n7、檢閱清掃、消毒、病媒害蟲防治、檢討改進等相關紀錄，若委外進行，請提供合約。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3 項，且符合第 4 項至第 7項其中2項。\nB.符合第1、2、3 項，且符合第 4 項至第 7項其中3項。\nA.完全符合。","note":"病媒防治業合格名單可在「環境部化學物質管理署-環境用藥許可證及病媒防治業網路查詢系統」查詢。","folders":[{"path":"三、安全環境設備/C8_污物、事業廢棄物處理及環境病媒、蟲害防治情形","files":[{"n":"C8-1_污物管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C8_污物、事業廢棄物處理及環境病媒、蟲害防治情形/C8-1_污物管理規範.docx","sz":10591,"mt":"2026-07-11"},{"n":"C8-2_污物間管理與廢棄物分類處理紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C8_污物、事業廢棄物處理及環境病媒、蟲害防治情形/C8-2_污物間管理與廢棄物分類處理紀錄.docx","sz":10015,"mt":"2026-07-11"},{"n":"C8_污物、事業廢棄物處理及環境病_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C8_污物、事業廢棄物處理及環境病媒、蟲害防治情形/C8_污物、事業廢棄物處理及環境病_指標說明與檢核.docx","sz":11387,"mt":"2026-07-11"}]}],"why":"為什麼要做：清潔是最基本、也最容易被聞到看到的品質。\n對單位的幫助：降低感染與蟲害風險，訪客觀感佳。\n對長者的幫助：住在乾淨、無異味的環境。"},{"code":"C9","sec":"三、安全環境設備（16項）","name":"建築物公共安全檢查簽證申報及消防安全設備設置、檢修及防火管理情形","new":false,"core":true,"docs":"建築物公共安全檢查簽證申報文件、消防安全設備檢修申報、防火管理人證書與消防防護計畫、自衛消防編組訓練紀錄","basis":"1、依規定辦理建築物公共安全檢查簽證申報，並有完整審查合格證明文件。\n2、依規定辦理消防安全設備檢修申報，並有完整審查合格證明文件。\n3、建立防火管理制度，且工作人員了解自身職責。","method":"文件檢閱\n現場查看現場訪談\n1、建築物公共安全檢查簽證申報的平面圖必須與現況相符。若於立案後空間有變更者，請另備最近由主管機關以公文核備之空間平面圖。\n2、依建築物公共安全檢查申報期間及施行日期表等相關規定辦理建築物公共安全檢查。\n3、消防安全設備檢修申報情形：(1)依規定每半年辦理 1 次檢修申報。(2)有近4年各次紀錄。\n4、防火管理制度執行情形(1)防火管理符合法規要求，並依消防機關核備之消防防護計畫執行防火管理業務。(2)防火管理人之遴用及訓練應符合消防法第 13條規定，且由機構聘用之全職管理或監督層次人員擔任；並具有效期限內之初訓或複訓合格證書。(3)應有日常用火用電、消防安全設備及防火避難設施等 3 項自行檢查表(應有最近 1 年之資料)。(4)自衛消防編組為最新之人員編組情形，且能依員工上班情形，規劃假日、夜間或輪班之應變機制，並有聯絡電話等緊急聯絡方式。(5)依法每年 2 次之消防自衛編組演(訓)練，並有近 4 年各次通報表等佐證資料。(6)抽測自衛消防編組人員 3 人，詢問其對自身職責瞭解情形。\n5、如有下列情形之一者，本項逕評核為E：(1)防火管理人資格不符，如評鑑當天尚無防火管理人受訓合格證書或有效期間不符，或尚未取得當地消防主管機關核備。(2)防火管理人非任職機構內人員，如欠缺完整勞健保投保於機構內之資料佐證。(3)評鑑當天防火管理人尚須負責其他非安全環境設備(16項)項目之考核，亦無專人可代理防火管理人。有關專人應為機構工作人員且符合以下資格：具有效期間之防火管理人受訓合格證書，且平時有在該機構執行防火管理之項目，並能提供資料佐證。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 2項，且餘1項部分符合。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C9_建築物公共安全檢查簽證申報及消防安全設備設置","files":[{"n":"C9-1_防火管理人證書與消防防護計畫.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C9_建築物公共安全檢查簽證申報及消防安全設備設置/C9-1_防火管理人證書與消防防護計畫.docx","sz":10387,"mt":"2026-07-11"},{"n":"C9-2_自衛消防編組訓練紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C9_建築物公共安全檢查簽證申報及消防安全設備設置/C9-2_自衛消防編組訓練紀錄.docx","sz":10063,"mt":"2026-07-11"},{"n":"C9_建築物公共安全檢查簽證申報及_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C9_建築物公共安全檢查簽證申報及消防安全設備設置/C9_建築物公共安全檢查簽證申報及_指標說明與檢核.docx","sz":11533,"mt":"2026-07-11"}]}],"why":"為什麼要做：火災是機構最致命的風險，設備維護與編組演練決定逃生成敗——這是核心指標的原因。\n對單位的幫助：符合消防法規，演練讓應變成為肌肉記憶。\n對長者的幫助：生命安全有最後防線。"},{"code":"C10","sec":"三、安全環境設備（16項）","name":"疏散避難系統及等待救援空間設置","new":false,"core":true,"docs":"疏散避難動線圖與逃生路線標示、等待救援空間設置與標示照片、避難逃生設備維護紀錄","basis":"1、樓梯間、走道、出入口、防火門應保持暢通無阻礙物。安全梯出入口、防火區劃之防火門出入口等保持周圍1.5公尺地面淨空，並有適當之標示或告示。\n2、各層應具有二個以上不同避難逃生路徑（其中具備一座安全梯及兩個以上避難途徑）。\n3、設置逃生路徑之防火門應往避難方向開啟並隨時保持關閉，或能與火警自動警報設備連動而關閉，且不需鑰匙即可雙向開啟。\n4、設有等待救援空間或防火區劃，具有有效防排煙功能之設計。\n5、火災時，中央空氣調節系統能與緊急(火警)警報系統連動自動切斷電源開關。","method":"現場察看\n1、等待救援空間應具完整區劃及排煙功能，考量限制火災範圍及提高存活率之目標，並須符合以下：(1)等待救援空間須有一定防火性能及足夠之煙控能力。(2)等待救援空間規劃，應考量消防單位進入救援的可及性。\n2、原則上機構 1 樓不需設置等待救援區，惟若機構本身未能直接通向外部空間途徑時則必須設置。","score":"E.完全不符合。\nD.符合其中 2項。\nC.符合其中 3項。\nB.符合其中 4項。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C10_疏散避難系統及等待救援空間設置","files":[{"n":"C10-1_疏散避難系統及等待救援空管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C10_疏散避難系統及等待救援空間設置/C10-1_疏散避難系統及等待救援空管理規範.docx","sz":10665,"mt":"2026-07-11"},{"n":"C10-2_避難逃生設備維護紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C10_疏散避難系統及等待救援空間設置/C10-2_避難逃生設備維護紀錄.docx","sz":9995,"mt":"2026-07-11"},{"n":"C10_疏散避難系統及等待救援空間設_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C10_疏散避難系統及等待救援空間設置/C10_疏散避難系統及等待救援空間設_指標說明與檢核.docx","sz":11068,"mt":"2026-07-11"}]}],"why":"為什麼要做：長輩行動不便，疏散動線與等待救援空間必須為他們量身設計。\n對單位的幫助：災時能有序撤離，將傷亡降到最低。\n對長者的幫助：最脆弱的人有專屬的逃生計畫。"},{"code":"C11","sec":"三、安全環境設備（16項）","name":"訂定符合機構特性及需要之災害緊急應變計畫及作業程序並落實演練","new":false,"core":true,"docs":"災害緊急應變計畫（風、水、火、震等）與作業程序、演練腳本照片與檢討紀錄、緊急聯絡網","basis":"1、對於火災、風災、水災（短延時強降雨）、地震、停電及停水等緊急災害，訂有符合機構與災害特性之災害緊急應變計畫與作業程序。\n2、訂有符合機構特性的防火及避難安全風險自主檢核計畫，落實執行並有紀錄。\n3、每季應實施緊急災害應變演練1次，每年合計4次以上，包括複合型緊急災害應變演練一次及夜間火災應變演練一次，另外2次可採桌上模擬討論，並以模擬家屬及服務對象參與，且有演練之腳本、過程、演練後之檢討會議及檢討修正方案。\n4、火災應變演練情境應有針對縱火、機構之上、下樓層或相鄰場所(非機構立案範圍)起火而可能被波及之應變內容。","method":"文件檢閱\n現場察看\n1、災害緊急應變計畫應針對機構可能面臨之災害衝擊，進行風險評估及脆弱度分析後，訂定機構必要且可行之計畫與重點作業程序及項目包括：(1)完備之緊急聯絡網及災害應變啟動機制，及具有適當的人力調度及緊急召回機制。(2)明確訂定各樓層服務對象疏散運送之順序與策略。(3)備有日、夜間火災應變計畫且將 119 火災通報裝置及自動撒水設備納入火災應變演練。\n2、現場檢閱機構緊急災害應變計畫、演練腳本、演練之相關紀錄(含照片)、演練後之檢討會議紀錄、檢討修正調和後之緊急應變計畫(含修正歷程及重點)等相關資料。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"複合式災害係指二項以上災害同時或先後對機構產生影響，此兩項災害不盡然存在因果關係。","folders":[{"path":"三、安全環境設備/C11_訂定符合機構特性及需要之災害緊急應變計畫及作","files":[{"n":"C11-1_災害緊急應變計畫與作業程序.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C11_訂定符合機構特性及需要之災害緊急應變計畫及作/C11-1_災害緊急應變計畫與作業程序.docx","sz":10668,"mt":"2026-07-11"},{"n":"C11-2_演練腳本照片與檢討紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C11_訂定符合機構特性及需要之災害緊急應變計畫及作/C11-2_演練腳本照片與檢討紀錄.docx","sz":10038,"mt":"2026-07-11"},{"n":"C11_訂定符合機構特性及需要之災害_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C11_訂定符合機構特性及需要之災害緊急應變計畫及作/C11_訂定符合機構特性及需要之災害_指標說明與檢核.docx","sz":11353,"mt":"2026-07-11"}]}],"why":"為什麼要做：災害不會照劇本來，但充分演練能讓應變成為本能。\n對單位的幫助：每位人員都知道自己災時的角色與動作。\n對長者的幫助：即使災害中，照顧也不中斷。"},{"code":"C12","sec":"三、安全環境設備（16項）","name":"用電管理制度執行情形","new":true,"core":false,"docs":"用電管理制度、用電設備自主檢查紀錄（含延長線）、委外電氣安全檢測報告、電熱器具管理規範","basis":"1、機構應有用電管理制度，訂有用電設備及延長線管理辦法及清單。\n2、機構人員每個月自主檢查機構內部用電設備安全，並有紀錄。\n3、每半年一次委託合格之用電設備檢驗維護業者定期檢驗機構內部用電設備，並有紀錄。","method":"1、建立用電設備及延長線清單，內容應包含設備名稱、廠牌型號、功率(或安培數)、購入日期、財產編號等項。\n2、用電設備清單應包含高耗能電器(如功率 600W 以上之微波爐、電烤箱、電磁爐、電鍋、電熱器、熱循環扇及科技輔具)、移動式電器(電扇、電熱毯、氣墊床、行動電源等)。\n3、高耗能設備、延長線、行動電源等移動式電器需定期巡視檢查。\n4、用電設備委外檢驗項目須有低壓設備之絕緣電阻、接地電阻、活電紅外線顯影檢測等。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2項且第3項部分符合。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C12_用電管理制度執行情形","files":[{"n":"C12-1_用電管理制度.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C12_用電管理制度執行情形/C12-1_用電管理制度.docx","sz":10322,"mt":"2026-07-11"},{"n":"C12-2_用電設備自主檢查紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C12_用電管理制度執行情形/C12-2_用電設備自主檢查紀錄.docx","sz":9953,"mt":"2026-07-11"},{"n":"C12_用電管理制度執行情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C12_用電管理制度執行情形/C12_用電管理制度執行情形_指標說明與檢核.docx","sz":10884,"mt":"2026-07-11"}]}],"why":"為什麼要做：電氣火災佔機構火警大宗，延長線與老舊電器是隱形殺手。\n對單位的幫助：定期檢查用電設備，火災風險下降。\n對長者的幫助：用電環境安全。"},{"code":"C13","sec":"三、安全環境設備（16項）","name":"訂定符合機構服務對象之疏散策略及持續照顧作業程序並落實照顧人力之緊急應變能力","new":false,"core":true,"docs":"服務對象疏散策略（垂直／水平避難）與持續照顧作業程序、夜間情境演練紀錄、照顧人力緊急應變訓練","basis":"1、明確訂定各樓層服務對象疏散運送之順序、策略及關懷服務對象持續照護作為。\n2、大廳、玄關或主要出入口應張貼可供內部人員及訪客參考，且適當大小之逃生避難圖。\n3、各層樓梯間出入口應張貼可供消防人員搶救辨識參考，且適當大小之圖面。\n4、安排業務負責人、防火管理人、照顧服務員(含外籍照顧服務員)、護理人員參與災害風險辨識、溝通及防救災之教育訓練，並落實應變救援能力。","method":"文件檢閱\n現場察看\n1、逃生避難圖及供消防人員搶救辨識圖應符合比例及適當大小(A3尺寸以上)，並與現場方向、方位符合，且註記所在位置、防火區劃、滅火設備(滅火器、消防栓箱)、等待救援空間等。\n2、檢閱災害風險辨識、溝通及防救災相關教育訓練佐證，應有教育訓練主題、講義或教材、講師及參加人員名單(簽到單)、照片及意見回饋等。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C13_訂定符合機構服務對象之疏散策略及持續照顧作業","files":[{"n":"C13-1_服務對象疏散策略與持續照顧作業程序.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C13_訂定符合機構服務對象之疏散策略及持續照顧作業/C13-1_服務對象疏散策略與持續照顧作業程序.docx","sz":10569,"mt":"2026-07-11"},{"n":"C13-2_夜間情境演練紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C13_訂定符合機構服務對象之疏散策略及持續照顧作業/C13-2_夜間情境演練紀錄.docx","sz":10048,"mt":"2026-07-11"},{"n":"C13_訂定符合機構服務對象之疏散策_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C13_訂定符合機構服務對象之疏散策略及持續照顧作業/C13_訂定符合機構服務對象之疏散策_指標說明與檢核.docx","sz":11020,"mt":"2026-07-11"}]}],"why":"為什麼要做：災害不會照劇本來，但充分演練能讓應變成為本能。\n對單位的幫助：每位人員都知道自己災時的角色與動作。\n對長者的幫助：即使災害中，照顧也不中斷。"},{"code":"C14","sec":"三、安全環境設備（16項）","name":"隔離空間設置及使用情形","new":false,"core":true,"docs":"隔離空間配置與使用規範、隔離照護執行紀錄、防疫動線規劃","basis":"1、設有隔離空間且在立案面積內，並具獨立通風空調、衛浴設備及緊急呼叫設備。\n2、隔離空間及位置符合感染管制相關規定。\n3、明確規範隔離空間使用對象與使用對象轉換之清潔與消毒標準作業流程，並有使用紀錄。\n4、訂有各類(應包含呼吸道、泌尿道、腸胃道、皮膚性感染、服務對象轉換之消毒等項目)隔離措施標準作業流程，並依個案需求提供合宜的隔離照護技術。","method":"文件檢閱\n實地察看\n1、隔離空間使用對象應為新入住或出院或疑似感染個案。\n2、隔離空間應以單人床為主，若礙於空間限制，可將疑似相同感染症狀之服務對象集中照護。\n3、若使用移動式便盆椅，機構必須訂有標準作業流程，並依流程執行：(1)使用後應立即清潔消毒。(2)排泄物處理及動線應符合感染管制原則，避免交叉感染。\n4、若礙於空間限制，動線管制須符合感染管制原則。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"獨立通風空調係指該空間應有未與其他空間(如鄰房或走廊)共用之獨立換氣系統及過濾設施。","folders":[{"path":"三、安全環境設備/C14_隔離空間設置及使用情形","files":[{"n":"C14-1_隔離空間配置與使用規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C14_隔離空間設置及使用情形/C14-1_隔離空間配置與使用規範.docx","sz":10518,"mt":"2026-07-11"},{"n":"C14-2_隔離照護執行紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C14_隔離空間設置及使用情形/C14-2_隔離照護執行紀錄.docx","sz":9990,"mt":"2026-07-11"},{"n":"C14_隔離空間設置及使用情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C14_隔離空間設置及使用情形/C14_隔離空間設置及使用情形_指標說明與檢核.docx","sz":11057,"mt":"2026-07-11"}]}],"why":"為什麼要做：隔離能力決定疫情來襲時，機構能不能守得住。\n對單位的幫助：快速應變分流，避免全面淪陷。\n對長者的幫助：感染時獲得妥善照顧，其他人也被保護。"},{"code":"C15","sec":"三、安全環境設備（16項）","name":"設備、儀器維護及辦理人員操作訓練情形","new":false,"core":false,"docs":"設備儀器清冊與定期保養紀錄、維修紀錄、人員操作訓練紀錄","basis":"1、訂有設備、儀器定期維護之相關作業規定及人員操作訓練辦法。\n2、廠商對於儀器設備有維護或定期校正之機制，並有紀錄。\n3、於購入新設備及平時教育訓練時安排相關設備、儀器操作課程，並有紀錄。\n4、定期查核各類設備、儀器操作技術，並備有紀錄。","method":"文件檢閱\n現場訪談\n1、檢閱機構各類設備、儀器之人員操作訓練辦法。\n2、檢閱機構各類設備、儀器之人員操作訓練之課程內容與辦理紀錄。\n3、檢閱機構之儀器有定期校正之紀錄。\n4、定期查核各類設備、儀器操作技術之紀錄。\n5、現場訪問及抽測工作人員操作情形。\n6、設備儀器係指與服務對象照顧有關之床、輪椅、抽痰機、血壓計、製氧機及電器用品等。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"三、安全環境設備/C15_設備、儀器維護及辦理人員操作訓練情形","files":[{"n":"C15-1_設備管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C15_設備、儀器維護及辦理人員操作訓練情形/C15-1_設備管理規範.docx","sz":10394,"mt":"2026-07-11"},{"n":"C15-2_設備儀器清冊與定期保養紀錄.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C15_設備、儀器維護及辦理人員操作訓練情形/C15-2_設備儀器清冊與定期保養紀錄.docx","sz":9997,"mt":"2026-07-11"},{"n":"C15_設備、儀器維護及辦理人員操作_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C15_設備、儀器維護及辦理人員操作訓練情形/C15_設備、儀器維護及辦理人員操作_指標說明與檢核.docx","sz":10753,"mt":"2026-07-11"}]}],"why":"為什麼要做：輔具與設備一旦故障，可能直接造成傷害。\n對單位的幫助：保養有紀錄，設備壽命延長、責任可釐清。\n對長者的幫助：使用的每項器材都可靠。"},{"code":"C16","sec":"三、安全環境設備（16項）","name":"工作站設施設備設置情形","new":false,"core":false,"docs":"工作站（護理站）設施設備配置、應勤裝備清冊、緊急應變裝備維護與點檢紀錄","basis":"1、工作站應有簡易急救設備、準備區、護理紀錄存放櫃、藥品及醫療器材存放櫃及專用冰箱、工作臺、治療車、洗手設備、污物(或醫療廢棄物)收集設備及緊急應變應勤裝備。\n2、急救設備應放置於及時可取用處，並有安全裝置。\n3、各項設備定期維護且功能正常，氧氣鋼瓶須在效期內。護理人員應熟悉各項急救設備、藥品的正確使用機制。\n4、每層樓設工作站。※簡易急救設備之項目包含：(1)氧氣；(2)鼻管(Nasal airway)；(3)人工氣道；(4)氧氣面罩；(5)抽吸設備；(6)甦醒袋；(7)常備急救藥品 NTG Tab數顆；(8)一般急救配備。※緊急應變應勤裝備包括：(1)哨子或可攜式擴音器、可保護眼、口、鼻之防煙面罩或濾罐式防煙面罩及指揮棒、緊急照明設備及緊急發電機等。(2)兩層樓(含)以上之機構應備無線電及其備用電池。","method":"文件檢閱\n現場察看\n現場訪談\n1、檢閱相關檢查保存紀錄。\n2、現場抽驗工作人員各項用物熟悉度及急救設備功能。\n3、訪談藥品、管制藥品、衛材等之保存管理情形。\n4、每工作站應備有1套簡易急救設備及緊急應變應勤裝備，各項設備應隨時可用。\n5、一般急救配備比照一般救護車裝備標準之「一般急救箱」配備項目(附表1)。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"與環安共評，環安僅評核緊急應變應勤裝備。","folders":[{"path":"三、安全環境設備/C16_工作站設施設備設置情形","files":[{"n":"C16-1_工作站設施設備設置情形管理規範.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C16_工作站設施設備設置情形/C16-1_工作站設施設備設置情形管理規範.docx","sz":10788,"mt":"2026-07-11"},{"n":"C16-2_應勤裝備清冊紀錄表.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C16_工作站設施設備設置情形/C16-2_應勤裝備清冊紀錄表.docx","sz":9974,"mt":"2026-07-11"},{"n":"C16_工作站設施設備設置情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/三、安全環境設備/C16_工作站設施設備設置情形/C16_工作站設施設備設置情形_指標說明與檢核.docx","sz":11212,"mt":"2026-07-11"}]}],"why":"為什麼要做：護理站（工作站）是照顧的指揮中心，裝備到位才能即時應變。\n對單位的幫助：緊急應變效率提升。\n對長者的幫助：需要時能最快獲得專業協助。"},{"code":"D1","sec":"四、個案權益保障（11項）","name":"服務對象個案資料管理、統計分析與應用及保密情形","new":false,"core":true,"docs":"個案資料管理辦法與保密規範、個案資料統計分析與應用紀錄、資料借閱與權限管理紀錄","basis":"1、依據「私立長期照顧服務機構個人資料檔案安全維護計畫實施辦法」訂有服務對象管理系統之管理及資訊安全維護辦法(包含肖像權同意書、服務對象資料/檔案借閱規範及流程)。\n2、管理系統者明確訂定各使用者之權限，確保服務對象資料不外洩，未經服務對象同意，機構不得代為表示(契約載明)由資訊系統廠商從事特定目的外之其他利用之意思表示。\n3、對於服務對象管理系統之資料進行統計、分析，並配合衛生福利部政策上傳照顧服務資料，且隨時更新內容。\n4、統計分析結果，有具體因應或改善措施，並作為內部改善品質之參考，並應有會議紀錄。","method":"文件檢閱\n現場察看\n現場訪談\n1、與負責人員現場會談及操作。\n2、檢閱資訊系統廠商與機構簽訂之合約書，資訊廠商用於運算、統計、分析之資訊仍屬個人資料，且非屬受機構委託辦理相關事務者，或另涉及該公司基於本身之其他特定目的（如商業策略），因屬特定目的外利用，應符合個資法第6條第1項但書、第20條第1項但書各款所列情形之一，檢具服務對象書面同意書，始得為之。\n3、檢閱機構個案資料管理系統之保密性。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"四、個案權益保障/D1_服務對象個案資料管理、統計分析與應用及保密情","files":[{"n":"D1-1_個案資料管理辦法與保密規範.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D1_服務對象個案資料管理、統計分析與應用及保密情/D1-1_個案資料管理辦法與保密規範.docx","sz":10638,"mt":"2026-07-11"},{"n":"D1-2_個案資料統計分析與應用紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D1_服務對象個案資料管理、統計分析與應用及保密情/D1-2_個案資料統計分析與應用紀錄.docx","sz":10000,"mt":"2026-07-11"},{"n":"D1_服務對象個案資料管理、統計分_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D1_服務對象個案資料管理、統計分析與應用及保密情/D1_服務對象個案資料管理、統計分_指標說明與檢核.docx","sz":11155,"mt":"2026-07-11"}]}],"why":"為什麼要做：紀錄是照顧的接力棒，保密則是對長輩基本的尊重。\n對單位的幫助：資料完整可分析、人員交接不斷層、個資合規。\n對長者的幫助：個人資料與隱私被妥善保護。"},{"code":"D2","sec":"四、個案權益保障（11項）","name":"與入住委託人訂立契約情形","new":false,"core":true,"docs":"定型化契約（含審閱期）、收費標準與明細、契約簽訂異動與終止紀錄","basis":"1、應與服務使用者簽訂經主管機關核備之契約書並加蓋騎縫章。\n2、契約內容應完備(明定有服務項目、收費標準、雙方之權利義務及申訴管道)，保障服務對象權益，不得低於定型化契約之內容，且契約書不應有不得記載的事項。\n3、當相關法規、服務對象、機構服務條件變更時應變更契約、重新簽訂契約或修訂附約。","method":"文件檢閱\n現場訪談\n1、檢視契約資料，契約應核章完整。\n2、與機構業務負責人及服務對象或家屬會談有關契約內容事項；抽查1位服務中服務對象、1位退住個案之近2個月之繳費狀況，檢視是否與契約所載一致。\n3、審閱期不得拋棄或低於3天(倘有必要情形，應給予即時或合理之審閱期間，並由簽約者簽名確認)。\n4、公費服務對象應備有直轄市、縣市政府委託安置契約書(緊急安置及保護個案得以公文替代契約)。\n5、業務負責人未出席，或查有未經核備之收費項目與金額，本項逕評核為E。","score":"E.完全不符合。\nC.符合第1項。\nB.符合第 1、2項。\nA.完全符合。","note":"請機構準備(距評鑑當日)近2個月之日記帳或分類帳之資料，俾利釐清契約收費項目金額與服務對象實際繳付一致。","folders":[{"path":"四、個案權益保障/D2_與入住委託人訂立契約情形","files":[{"n":"D2-1_與入住委託人訂立契約情形管理規範.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D2_與入住委託人訂立契約情形/D2-1_與入住委託人訂立契約情形管理規範.docx","sz":10448,"mt":"2026-07-11"},{"n":"D2-2_契約簽訂異動與終止紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D2_與入住委託人訂立契約情形/D2-2_契約簽訂異動與終止紀錄.docx","sz":9982,"mt":"2026-07-11"},{"n":"D2_與入住委託人訂立契約情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D2_與入住委託人訂立契約情形/D2_與入住委託人訂立契約情形_指標說明與檢核.docx","sz":11131,"mt":"2026-07-11"}]}],"why":"為什麼要做：契約把雙方的權利義務說清楚，是信任關係的起點。\n對單位的幫助：收退費有據，糾紛大幅減少。\n對長者的幫助：權益白紙黑字被保障。"},{"code":"D3","sec":"四、個案權益保障（11項）","name":"服務對象生活注意事項及家屬來訪注意事項訂定情形","new":false,"core":false,"docs":"服務對象生活注意事項、家屬來訪注意事項、公告與簽收紀錄","basis":"1、訂有服務對象生活注意事項及家屬來訪注意事項。\n2、於明顯處公告，並清楚告知服務對象及家屬相關規定。\n3、若有違反注意事項，應有處理並有紀錄。\n4、依服務對象或家屬的狀況或反應適時調整或修正。","method":"文件檢閱\n現場訪談\n現場察看\n1、訪問服務對象有關生活注意事項內容。\n2、凡規定內容若屬不合理且無其他替代方案，或其措施明顯違反服務對象或家屬之基本權益，例如禁止服務對象自由與外界溝通、禁止或過度限制家屬探訪等，本項逕評核為E。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"四、個案權益保障/D3_服務對象生活注意事項及家屬來訪注意事項訂定情","files":[{"n":"D3-1_服務對象生活注意事項及家管理規範.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D3_服務對象生活注意事項及家屬來訪注意事項訂定情/D3-1_服務對象生活注意事項及家管理規範.docx","sz":10326,"mt":"2026-07-11"},{"n":"D3-2_公告與簽收紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D3_服務對象生活注意事項及家屬來訪注意事項訂定情/D3-2_公告與簽收紀錄.docx","sz":9982,"mt":"2026-07-11"},{"n":"D3_服務對象生活注意事項及家屬來_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D3_服務對象生活注意事項及家屬來訪注意事項訂定情/D3_服務對象生活注意事項及家屬來_指標說明與檢核.docx","sz":10685,"mt":"2026-07-11"}]}],"why":"為什麼要做：清楚的生活與探訪規範，讓家屬參與有依循。\n對單位的幫助：減少誤解與現場衝突。\n對長者的幫助：家人探視方便且有品質。"},{"code":"D4","sec":"四、個案權益保障（11項）","name":"服務對象或家屬申訴意見反應辦理情形","new":false,"core":false,"docs":"申訴管道公告（電話、信箱）、申訴／意見反映處理流程與紀錄、改善追蹤紀錄","basis":"1、意見反應及申訴處理流程，應張貼於機構明顯處，且明確告知服務對象及家屬。\n2、設置多元的意見反應/申訴管道。\n3、需有專人主動向服務對象、家屬或其代理人說明、溝通，並提供協助及關懷服務。\n4、每年分析意見反應及申訴案件，留有紀錄、追蹤及改善措施，並留有會議紀錄。","method":"文件檢閱\n實地察看\n現場訪談\n1、檢視意見反應及申訴處理流程。\n2、實地觀察意見反應/申訴管道設置情形。\n3、請教服務對象對於申訴事件處理流程是否清楚。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"四、個案權益保障/D4_服務對象或家屬申訴意見反應辦理情形","files":[{"n":"D4-1_申訴／意見反映處理流程與紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D4_服務對象或家屬申訴意見反應辦理情形/D4-1_申訴／意見反映處理流程與紀錄.docx","sz":10451,"mt":"2026-07-11"},{"n":"D4-2_申訴／意見反映處理流程與紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D4_服務對象或家屬申訴意見反應辦理情形/D4-2_申訴／意見反映處理流程與紀錄.docx","sz":9999,"mt":"2026-07-11"},{"n":"D4_服務對象或家屬申訴意見反應辦_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D4_服務對象或家屬申訴意見反應辦理情形/D4_服務對象或家屬申訴意見反應辦_指標說明與檢核.docx","sz":10729,"mt":"2026-07-11"}]}],"why":"為什麼要做：申訴不是找麻煩，是品質改善最直接的線索。\n對單位的幫助：小問題在變大之前就被發現、被處理。\n對長者的幫助：聲音有人聽、有人改。"},{"code":"D5","sec":"四、個案權益保障（11項）","name":"尊重服務對象信仰情形","new":false,"core":false,"docs":"尊重宗教信仰措施、宗教活動辦理或協助參與紀錄","basis":"1、尊重服務對象宗教信仰及文化照護需求。\n2、服務對象擁有自行決定參與宗教或文化活動的機會。\n3、有提供靈性關懷服務，並有服務紀錄。\n4、設有簡易宗教設施，並可讓服務對象使用。","method":"文件檢閱\n實地察看\n現場訪談\n1、檢視個別靈性關懷服務紀錄。\n2、訪問機構服務對象。","score":"E.完全不符合。\nD.符合其中 1項。\nC.符合其中 2項。\nB.符合其中 3項。\nA.完全符合。","note":"","folders":[{"path":"四、個案權益保障/D5_尊重服務對象信仰情形","files":[{"n":"D5-1_尊重服務對象信仰情形管理規範.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D5_尊重服務對象信仰情形/D5-1_尊重服務對象信仰情形管理規範.docx","sz":10316,"mt":"2026-07-11"},{"n":"D5-2_宗教活動辦理或協助參與紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D5_尊重服務對象信仰情形/D5-2_宗教活動辦理或協助參與紀錄.docx","sz":9958,"mt":"2026-07-11"},{"n":"D5_尊重服務對象信仰情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D5_尊重服務對象信仰情形/D5_尊重服務對象信仰情形_指標說明與檢核.docx","sz":10518,"mt":"2026-07-11"}]}],"why":"為什麼要做：信仰是許多長輩重要的心靈支柱。\n對單位的幫助：展現文化敏感度與個別化照顧。\n對長者的幫助：心靈需求被尊重與支持。"},{"code":"D6","sec":"四、個案權益保障（11項）","name":"服務對象隱私權及居家情境佈置情形","new":false,"core":true,"docs":"隱私保護措施（圍簾、屏風）、居家情境佈置照片、個人化空間規劃","basis":"1、個人空間隱私之維護，監看設備未設置於服務對象寢室及浴廁內。\n2、個人空間隱私之維護，床與床之間應具隔離視線之屏障物，如：圍簾。\n3、提供服務對象任何服務時會隨時注意維護服務對象隱私，且並無不當對待之情事。\n4、床位旁有可擺放私人物品的櫥櫃或床頭櫃。\n5、允許服務對象可攜帶個人物品，佈置自己的空間環境，且不危及公共安全。","method":"實地察看\n現場訪談\n1、現場察看\n服務對象之個人物品擺放情形。\n2、現場察看\n機構個人空間是否具隱私性(如照護過程是否提供必要遮蔽，以及服務對象長時間下半身裸露，或未使用拉簾、屏風等遮蔽即進行照護)。\n3、訪談服務對象與觀察服務現場。\n4、評鑑當日如於寢室內查有監看設備，不論是否運作或有無功能，本項逕評核為E。","score":"E.完全不符合。\nD.符合第 1、2項。\nC.符合第1、2、3項。\nB.符合第1、2、3、4項。\nA.完全符合。","note":"有關基準說明1，倘機構於維護長照服務使用者安全之必要範圍內，經使用者或其家屬、法定代理人等同意，得採設置熱影像照護技術等方式，以兼顧服務對象之安全及隱私。","folders":[{"path":"四、個案權益保障/D6_服務對象隱私權及居家情境佈置情形","files":[{"n":"D6-1_服務對象隱私權及居家情境管理規範.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D6_服務對象隱私權及居家情境佈置情形/D6-1_服務對象隱私權及居家情境管理規範.docx","sz":10494,"mt":"2026-07-11"},{"n":"D6-2_服務對象隱私權及居家情境執行紀錄表.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D6_服務對象隱私權及居家情境佈置情形/D6-2_服務對象隱私權及居家情境執行紀錄表.docx","sz":9963,"mt":"2026-07-11"},{"n":"D6_服務對象隱私權及居家情境佈置_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D6_服務對象隱私權及居家情境佈置情形/D6_服務對象隱私權及居家情境佈置_指標說明與檢核.docx","sz":11093,"mt":"2026-07-11"}]}],"why":"為什麼要做：機構是長輩的「家」，不是病房。\n對單位的幫助：居家氛圍是核心指標，也提升入住意願。\n對長者的幫助：保有隱私，住得像在家一樣。"},{"code":"D7","sec":"四、個案權益保障（11項）","name":"服務對象財物管理及死亡遺物處理情形","new":false,"core":false,"docs":"服務對象財物保管辦法與紀錄、零用金管理紀錄、死亡遺物處理程序與紀錄","basis":"1、訂有服務對象財物管理辦法(依機構實際情況訂定，如重要財物保管、健保卡、退休金管理、零用金代墊、代購費用管理、信託管理、死亡遺物處理等)。清楚告知服務對象及家屬相關規定並有紀錄。\n2、有專人協助處理且有紀錄。","method":"文件檢閱\n現場訪談\n1、檢閱機構提供財產管理之資訊、編組、執行(保管、提領、發還)及稽核等紀錄、相關文件表單。\n2、現場訪談\n服務對象是否知悉，與機構提供文件是否相符。\n3、機構的角色主要是提供相關資訊與協助，並非實際管理或直接處理服務對象財務，如果服務對象有需要，機構有提供相關服務資訊或協助之紀錄，如服務對象無此需求時，在契約、工作手冊或相關資料中提供服務的資訊即算。\n4、無家屬或家屬失聯服務對象應再檢視：(1)親屬關係建立及服務對象生前筆跡、書信等資料之完整性。(2)查察遺物管理作業各項流程是否完整與如期辦理。","score":"E.完全不符合。\nD.部分符合第 1項。\nC.符合第1項。\nB.符合第1項，且第2項部分符合。\nA.完全符合。","note":"","folders":[{"path":"四、個案權益保障/D7_服務對象財物管理及死亡遺物處理情形","files":[{"n":"D7-1_服務對象財物保管辦法與紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D7_服務對象財物管理及死亡遺物處理情形/D7-1_服務對象財物保管辦法與紀錄.docx","sz":10364,"mt":"2026-07-11"},{"n":"D7-2_服務對象財物保管辦法與紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D7_服務對象財物管理及死亡遺物處理情形/D7-2_服務對象財物保管辦法與紀錄.docx","sz":9983,"mt":"2026-07-11"},{"n":"D7_服務對象財物管理及死亡遺物處_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D7_服務對象財物管理及死亡遺物處理情形/D7_服務對象財物管理及死亡遺物處_指標說明與檢核.docx","sz":10981,"mt":"2026-07-11"}]}],"why":"為什麼要做：代管長輩財物，需要最高標準的透明。\n對單位的幫助：杜絕糾紛與弊端，同仁也受保護。\n對長者的幫助：財物安全，身後事被莊重對待。"},{"code":"D8","sec":"四、個案權益保障（11項）","name":"提供緩和醫療及臨終照護措施","new":false,"core":false,"docs":"安寧緩和醫療宣導與諮詢紀錄、DNR／ACP／AD簽署文件管理、臨終照護流程與紀錄","basis":"1、護理人員及社工人員應完成安寧緩和療護及病人自主權利法之教育訓練。\n2、提供服務對象或家屬意定監護、緩和醫療(如：DNR簽立、預立醫囑等)、安寧療護及病人自主權利法相關資訊。\n3、訂有上述緩和醫療、安寧療護及病人自主權利法相關處理之作業流程規範、步驟，且訂有鼓勵服務對象及家屬針對DNR共同討論共識決定的機制。\n4、訂有已簽訂DNR及未簽訂DNR與預立醫療諮商的處理作業流程，並有實際案例。\n5、提供服務對象或家屬臨終照護關懷相關處理流程或手冊。\n6、協助家屬處理喪葬事宜，並有紀錄。","method":"現場訪談\n文件檢閱\n1、檢閱機構提供之緩和醫療、安寧療護或病人自主權利法相關資訊，是否將資訊張貼於明顯處。\n2、檢閱機構提供之臨終照護或關懷處理作業流程、規範及與家屬共同討論的紀錄。\n3、現場訪談\n提供臨終關懷之人員，了解熟悉作業程度及辦理情形；並有不施行心肺復甦術或維生醫療註記及預立醫療諮商之實際案例。","score":"E.完全不符合。\nD.符合其中 3項。\nC.符合其中 4項。\nB.符合其中 5項。\nA.完全符合。","note":"","folders":[{"path":"四、個案權益保障/D8_提供緩和醫療及臨終照護措施","files":[{"n":"D8-1_臨終照護流程與紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D8_提供緩和醫療及臨終照護措施/D8-1_臨終照護流程與紀錄.docx","sz":10580,"mt":"2026-07-11"},{"n":"D8-2_安寧緩和醫療宣導與諮詢紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D8_提供緩和醫療及臨終照護措施/D8-2_安寧緩和醫療宣導與諮詢紀錄.docx","sz":9992,"mt":"2026-07-11"},{"n":"D8_提供緩和醫療及臨終照護措施_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D8_提供緩和醫療及臨終照護措施/D8_提供緩和醫療及臨終照護措施_指標說明與檢核.docx","sz":10974,"mt":"2026-07-11"}]}],"why":"為什麼要做：善終，是照顧的最後一哩路。\n對單位的幫助：依法支持DNR、ACP、AD等意願的落實。\n對長者的幫助：能按自己的意願，有尊嚴地走完旅程。"},{"code":"D9","sec":"四、個案權益保障（11項）","name":"辦理服務滿意度調查情形","new":false,"core":false,"docs":"服務滿意度調查問卷與統計分析、檢討改善與回應紀錄","basis":"1、每年針對服務對象及家屬至少辦理1次不具名滿意度調查。\n2、滿意度調查包含服務內容、活動設計、餐食設計、服務人員態度、設施設備等項目。\n3、有調查分析報告，並提供予服務對象及其家屬。\n4、依據調查結果分析及檢討，提出具體因應、改善措施及後續追蹤，並留有會議紀錄。","method":"文件檢閱\n現場訪談\n1、檢閱調查問卷及改善方案內容。\n2、與家屬及服務對象訪談。\n3、調查問卷的題目內容可依據當年度之新措施或相關規定執行作適時地調整。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"","folders":[{"path":"四、個案權益保障/D9_辦理服務滿意度調查情形","files":[{"n":"D9-1_辦理服務滿意度調查情形管理規範.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D9_辦理服務滿意度調查情形/D9-1_辦理服務滿意度調查情形管理規範.docx","sz":10433,"mt":"2026-07-11"},{"n":"D9-2_服務滿意度調查問卷與統計分析紀錄表.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D9_辦理服務滿意度調查情形/D9-2_服務滿意度調查問卷與統計分析紀錄表.docx","sz":10000,"mt":"2026-07-11"},{"n":"D9_辦理服務滿意度調查情形_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D9_辦理服務滿意度調查情形/D9_辦理服務滿意度調查情形_指標說明與檢核.docx","sz":10719,"mt":"2026-07-11"}]}],"why":"為什麼要做：服務好不好，使用者說了算；「分析與改善」才是調查真正的目的。\n對單位的幫助：掌握服務盲點，展現改善誠意。\n對長者的幫助：填的意見真正被回應、被改變。"},{"code":"D10","sec":"四、個案權益保障（11項）","name":"配合長期照顧服務法第46條之政策執行","new":false,"core":false,"docs":"無扶養義務人個案通知主管機關之機制與流程、通知執行紀錄、配合督導執行紀錄","basis":"1、經入住評估為無扶養義務人或法定代理人之服務對象，訂有通知地方主管機關之機制及流程。\n2、若收住上開個案，應依所訂機制及流程落實執行。且保存配合地方主管機關督導其長照服務品質之執行紀錄。","method":"文件檢閱\n實地察看\n現場訪談\n1、檢視通知地方主管機關之機制及流程。\n2、現場抽驗工作人員熟悉入住評估、通知地方主管機關之機制、流程及執行紀錄。","score":"E.完全不符合。\nC.符合第1項。\nA.完全符合。","note":"","folders":[{"path":"四、個案權益保障/D10_配合長期照顧服務法第46條之政策執行","files":[{"n":"D10-1_無扶養義務人個案通知主管機關之機制與流程.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D10_配合長期照顧服務法第46條之政策執行/D10-1_無扶養義務人個案通知主管機關之機制與流程.docx","sz":10347,"mt":"2026-07-11"},{"n":"D10-2_通知執行紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D10_配合長期照顧服務法第46條之政策執行/D10-2_通知執行紀錄.docx","sz":9973,"mt":"2026-07-11"},{"n":"D10_配合長期照顧服務法第46條之_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D10_配合長期照顧服務法第46條之政策執行/D10_配合長期照顧服務法第46條之_指標說明與檢核.docx","sz":10598,"mt":"2026-07-11"}]}],"why":"為什麼要做：無依的長輩，需要公部門與機構一起接住。\n對單位的幫助：依法通報聯繫，善盡守門責任。\n對長者的幫助：最弱勢的人不會被漏接。"},{"code":"D11","sec":"四、個案權益保障（11項）","name":"服務對象約束機制建置(約束指標2)","new":false,"core":true,"docs":"約束機制辦法（最小化原則）、約束替代方案、約束相關教育訓練紀錄","basis":"1、有醫師診斷或護理人員專業判斷，及有個別化評估。\n2、約束前，有「預防跌倒、預防自拔管路、行為紊亂」處理措施，並有紀錄。\n3、有服務對象、家屬或委託人之同意書(自簽訂日起3個月內有效)；無法定代理人或監護人者，應依主管機關規定為之。\n4、無不當約束。","method":"文件檢閱\n現場訪談\n1、檢視相關資料。\n2、請教工作人員，如何執行。\n3、公費安置且無家屬或法定代理人者由委託之直轄市、縣(市)政府代表簽署同意書。\n4、約束同意書應包含約束型態、約束用物、約束時間、約束技術、約束過程的照顧及約束目的，應填寫完整，並與實際情形相符。\n5、除預防跌倒、預防自拔管路、行為紊亂、因治療使用約束之外的約束目的，皆為不當之約束。\n6、已請家屬預先簽署同意書者，本項逕評為E。","score":"E.完全不符合。\nD.符合第1項。\nC.符合第 1、2項。\nB.符合第1、2、3項。\nA.完全符合。","note":"約束指標包含 B15及D11，兩者皆須符合「B」以上，該核心指標方為達標。","folders":[{"path":"四、個案權益保障/D11_服務對象約束機制建置(約束指標2)","files":[{"n":"D11-1_約束機制辦法.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D11_服務對象約束機制建置(約束指標2)/D11-1_約束機制辦法.docx","sz":10517,"mt":"2026-07-11"},{"n":"D11-2_約束相關教育訓練紀錄.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D11_服務對象約束機制建置(約束指標2)/D11-2_約束相關教育訓練紀錄.docx","sz":10065,"mt":"2026-07-11"},{"n":"D11_服務對象約束機制建置(約束指_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/四、個案權益保障/D11_服務對象約束機制建置(約束指標2)/D11_服務對象約束機制建置(約束指_指標說明與檢核.docx","sz":11117,"mt":"2026-07-11"}]}],"why":"為什麼要做：約束是最後手段——先問「有沒有別的方法」，尊嚴與安全才能兼顧。\n對單位的幫助：約束最小化、程序合規（評估、同意、監測），是核心指標更是照顧文化。\n對長者的幫助：自由與安全獲得平衡，不被輕率地綁起來。"},{"code":"加分","sec":"五、加扣分項目（2項）","name":"創新或配合政策執行（加分項目）","new":false,"core":false,"docs":"創新或特色服務措施與具體成效、配合政策或試辦計畫證明、多元族群個別化服務紀錄、其他加分事證","basis":"1、提供具有創新或特色之相關措施，並有具體實蹟(成效)，包括：服務對象安全(如優於法令之更高規格之設施設備等)、特殊族群照護、配合(參與)政策或試辦等相關計畫至少1項。\n2、依服務對象之不同族群文化照顧需求，能運用資源，提供原住民族或其他多元族群語言之翻譯或文字說明等個別化服務。\n3、機構建立服務對象牙科診療之機制與標準作業流程，服務對象有需求時，持續協助完成牙科診療並留有紀錄。\n4、提供老人保護安置機構床位。\n5、機構人員出勤管理，有公開明顯揭示(職稱、人名、照片等)，並長期辦理。\n6、機構設置或使用節能標章或環保標章相關產品達一定比率。\n7、機構辦理員工友善家庭照顧措施，支持員工平衡工作與家庭照顧，作法包括：提供彈性工作時間/地點、優於法令給假（如有薪家庭照顧假）、優於法令育嬰留職停薪制度、育兒津貼、托老津貼、辦理家庭日/親子活動/親職講座。\n8、機構取得與其服務品質、照護品質或行政管理相關之品質標章或國家級獎項(包含室內空氣品質自主管理標章)，並有相關佐證資料。\n9、使用「疫苗接種行政電子化系統(NIAS)」長照機構子系統辦理服務對象與工作人員疫苗接種作業。","method":"文件檢閱\n實地查看\n現場訪談\n1、配合(參與)政策或試辦等相關計畫由主管機關認定(不含本部補助或獎勵型計畫)，如下：(1) (曾)參加經濟部中小及新創企業署之「創業家實證計畫/新創採購」且獲獎勵之優質機構。(2) (曾)參加潛伏結核感染檢驗及治療相關計畫(含慢性傳染病照護品質計畫之長照機構加強型結核病防治計畫)或全民健保慢性傳染病照護品質計畫之長照機構加強型結核病防治計畫或加入愛滋感染者照護示範機構。(3) 機構配合擔任照顧服務員資格訓練實習單位。(4) 於機構內針對服務對象及家屬辦理信託宣導活動。\n2、有關服務對象牙科診療之機制與標準作業流程建立之認定，檢閱機構制定之服務對象牙科診療機制及作業流程文件，抽查檢閱至少5位服務對象就醫紀錄(含口腔診療紀錄、轉診紀錄等文件)，如無個案，本項加0.25分。\n3、老人保護安置床位部分：與所轄地方政府建立老人保護安置床位聯繫運用機制，已簽訂契約或公文確認，並檢視是否有老人保護個案入住，如無個案，本項加0.25分。\n4、出勤管理應包含所有工作人員，能依照機構(班別)實際安排與調整。\n5、機構設置或使用節能標章或環保標章相關產品，檢視C12用電設備清單之設備或物品，其中有節能標章或環保標章者(由機構提供佐證資料)占比至少60%。\n4、使用『疫苗接種行政電子化系統(NIAS)』長照機構子系統進行公費疫苗接種對象接種意願調查，以及製作接種對象名冊。","score":"由評鑑委員共識決，1項加0.5分，最多5分，並以總分占比式加權計算。","note":"","folders":[{"path":"五、加扣分項目/加分_創新或配合政策","files":[{"n":"加分_創新或配合政策執行（加分項目_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/五、加扣分項目/加分_創新或配合政策/加分_創新或配合政策執行（加分項目_指標說明與檢核.docx","sz":12002,"mt":"2026-07-11"}]}],"why":"為什麼要做：無依的長輩，需要公部門與機構一起接住。\n對單位的幫助：依法通報聯繫，善盡守門責任。\n對長者的幫助：最弱勢的人不會被漏接。"},{"code":"扣分","sec":"五、加扣分項目（2項）","name":"評鑑期間之違規及重大負面事件（扣分項目）","new":false,"core":false,"docs":"如有違規或負面事件：改善證明文件、主管機關往來公文","basis":"評鑑資料檢視期間有違規或重大負面事項，經查證屬實者：\n1、就主管機關調查確有拒收愛滋感染者、併有情緒及行為症狀（BPSD）之失智症者，或予不公平待遇之情事。\n2、機構內性侵害、工作人員對服務對象施暴、公共安全意外、感染管制重大違失等，及其他經主管機關認定之重大負面事件。\n3、未於115年5月31日前送出「基本資料表」及「自評表」。","method":"現場訪談\n文件檢閱\n1、由主管機關提供違規證明及拒收事件資料。","score":"1案（事件）扣總分0.5分，上限扣2分。","note":"","folders":[{"path":"五、加扣分項目/扣分_違規與負面事件","files":[{"n":"扣分_評鑑期間之違規及重大負面事件_指標說明與檢核.docx","rel":"住宿式評鑑準備資料/五、加扣分項目/扣分_違規與負面事件/扣分_評鑑期間之違規及重大負面事件_指標說明與檢核.docx","sz":10646,"mt":"2026-07-11"}]}],"why":"為什麼要做：守住法規底線，是對長輩最基本的承諾。\n對單位的幫助：平時合規經營，就無須擔心扣分。\n對長者的幫助：基本權益不受侵害。"}];
+const ADMIN=[{"n":"00-1_評鑑前置作業時程檢核表.docx","rel":"住宿式評鑑準備資料/00_評鑑行政與當日準備/00-1_評鑑前置作業時程檢核表.docx"},{"n":"00-2_評鑑當日準備檢核表.docx","rel":"住宿式評鑑準備資料/00_評鑑行政與當日準備/00-2_評鑑當日準備檢核表.docx"},{"n":"00-4_業務負責人評鑑簡報範本.pptx","rel":"住宿式評鑑準備資料/00_評鑑行政與當日準備/00-4_業務負責人評鑑簡報範本.pptx"},{"n":"00-5_服務滿意度調查問卷範本.docx","rel":"住宿式評鑑準備資料/00_評鑑行政與當日準備/00-5_服務滿意度調查問卷範本.docx"},{"n":"00-6_服務滿意度統計分析報告範本.docx","rel":"住宿式評鑑準備資料/00_評鑑行政與當日準備/00-6_服務滿意度統計分析報告範本.docx"},{"n":"00-7_查核缺失改善對照表範本.docx","rel":"住宿式評鑑準備資料/00_評鑑行政與當日準備/00-7_查核缺失改善對照表範本.docx"},{"n":"00-8_評鑑業務交接手冊範本.docx","rel":"住宿式評鑑準備資料/00_評鑑行政與當日準備/00-8_評鑑業務交接手冊範本.docx"}];
+const KEY="dcResi115_v1";
+const SYS="住宿式長期照顧機構";
+const STAT=["未開始","進行中","已完成","不適用"];
+const W={"一":14,"二":45,"三":25,"四":16};
+const PT={A:4,B:3,C:2,D:1,E:0};
+let store=JSON.parse(localStorage.getItem(KEY)||"{}");
+DATA.forEach(it=>{const s=store[it.code]||{};store[it.code]={s:s.s||"未開始",who:s.who||"",note:s.note||"",log:s.log||[],g:s.g||"",gnote:s.gnote||"",dk:s.dk||{},bonus:s.bonus||0,cases:s.cases||0};});
+let ui=JSON.parse(localStorage.getItem(KEY+"_ui")||"{}");
+let secFilter="全部", openSet=new Set(JSON.parse(localStorage.getItem(KEY+"_open")||"[]"));
+let rootHandle=null, live=null;
+function now(){const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
+function save(){localStorage.setItem(KEY,JSON.stringify(store));localStorage.setItem(KEY+"_open",JSON.stringify([...openSet]));localStorage.setItem(KEY+"_ui",JSON.stringify(ui));}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fsize(n){return n>1048576?(n/1048576).toFixed(1)+" MB":n>1024?Math.round(n/1024)+" KB":n+" B";}
+function cls(s){return s==="已完成"?"s-done":s==="進行中"?"s-prog":s==="不適用"?"s-na":"s-todo";}
+function addLog(code,x){store[code].log.unshift({t:now(),x});if(store[code].log.length>60)store[code].log.length=60;save();}
+function splitDocs(s){ // split by 、 outside （）
+ const out=[];let d=0,cur="";
+ for(const ch of s){if(ch==="（"||ch==="(")d++;if(ch==="）"||ch===")")d--;
+  if(ch==="、"&&d===0){if(cur)out.push(cur);cur="";}else cur+=ch;}
+ if(cur)out.push(cur);return out;
+}
+function gradeOpts(it){
+ if(it.code==="加分"||it.code==="扣分")return null;
+ const o=[];it.score.split("\n").forEach(l=>{const m=l.trim().match(/^([A-E])\.\s*(.*)$/);if(m)o.push({v:m[1],t:m[2].replace(/。$/,"")});});
+ return o.length?o:[{v:"E",t:"完全不符合"},{v:"C",t:"部分符合"},{v:"A",t:"完全符合"}];
+}
+/* ---------- 時程 ---------- */
+const MILESTONES=[
+ ["115/5/31","評鑑系統送出「基本資料表」及「自評表」（逾期扣總分0.5分）"],
+ ["115/6/30","資料審查計算基準日（連續性指標查至評鑑當日）"],
+ ["115/7–9月","實地評鑑期間（簡報10分鐘→分組查核訪談→實地查看→綜合座談）"],
+ ["評鑑前","確認人員識別證、四構面資料分區、每位委員對應人員、業務負責人當日必須出席"],
+ ["結果通知後14日內","如有不服得提出申復（以一次為限）"]];
+function renderDeadline(){
+ const el=document.getElementById("deadline");
+ let h='<span>🏠 機構名稱：<input id="orgIn" placeholder="輸入機構名稱（用於列印表單）" style="padding:4px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:210px" value="'+esc(ui.org||"")+'" onchange="setOrg(this.value)"></span><b>📅 評鑑時程</b>';
+ h+='<span>實地評鑑日期：<input type="date" id="edate" value="'+esc(ui.edate||"")+'" onchange="setEdate(this.value)"></span>';
+ if(ui.edate){const diff=Math.round((new Date(ui.edate+"T00:00:00")-new Date(tdy()+"T00:00:00"))/86400000);
+  h+= diff>=0?'<span class="dcount">倒數 '+diff+' 天</span>':'<span class="dcount">已過 '+(-diff)+' 天</span>';
+  if(diff>=0&&diff<=7)h+='<span class="chip warn">⚠ 評鑑前5日需提供委員動線規劃及平面圖</span>';}
+ h+='<button class="fbtn" onclick="toggleMs()">重要時程 ▾</button>';
+ h+='<div id="msbox" style="display:'+(ui.msOpen?"block":"none")+';width:100%;font-size:12px;color:#6b5510">'+
+   MILESTONES.map(m=>"• <b>"+m[0]+"</b>："+m[1]).join("<br>")+'</div>';
+ el.innerHTML=h;
+ const eh=document.getElementById("orgHead");if(eh)eh.textContent=org();
+}
+function setEdate(v){ui.edate=v;save();renderDeadline();}
+function org(){return ui.org||"＿＿＿＿＿＿照顧中心";}
+function setOrg(v){ui.org=v.trim();save();const eh=document.getElementById("orgHead");if(eh)eh.textContent=org();}
+function toggleMs(){ui.msOpen=!ui.msOpen;save();renderDeadline();}
+/* ---------- 行政文件 ---------- */
+function renderAdmin(){
+ const el=document.getElementById("admin");
+ el.innerHTML='<b style="color:var(--navy)">📋 評鑑行政與當日準備文件（範本，點擊開啟）：</b> '+ADMIN.map(f=>'<a href="'+encodeURI(f.rel)+'" download>'+esc(f.n)+'</a>').join("");
+}
+/* ---------- 篩選 ---------- */
+function buildSecFilters(){
+ const secs=["全部",...new Set(DATA.map(d=>d.sec))];
+ const el=document.getElementById("secfilters");el.innerHTML="";
+ secs.forEach(s=>{const b=document.createElement("button");b.className="f"+(s===secFilter?" active":"");b.textContent=s;b.onclick=()=>{secFilter=s;buildSecFilters();render();};el.appendChild(b);});
+}
+/* ---------- 核心指標 ---------- */
+const CORE1=["C9","C10"];
+const CORE2=[["A6"],["A7"],["B2"],["B9"],["B10"],["B11"],["B12"],["B13"],["B15","D11"],["B16"],["B21"],["B29"],["C11"],["C13"],["C14"],["D1"],["D2"],["D6"]];
+function coreStat(){const ok=cd=>{const g=store[cd]&&store[cd].g;return g==="A"||g==="B";};
+ const l1=CORE1.filter(ok).length,l2=CORE2.filter(gr=>gr.every(ok)).length;
+ return {l1,l2,cnt:l1+l2,pass:l1===2&&l2>=10};}
+/* ---------- 分數計算 ---------- */
+function calcScore(){
+ const bySec={};let rated=0,ratable=0;
+ DATA.forEach(it=>{
+  const k=it.sec[0];if(!W[k])return;ratable++;
+  const st=store[it.code];
+  if(st.s==="不適用")return;
+  if(!st.g)return;
+  rated++;
+  bySec[k]=bySec[k]||{got:0,max:0};
+  bySec[k].got+=PT[st.g];bySec[k].max+=4;
+ });
+ let total=0;const secOut={};
+ for(const k in W){
+  const v=bySec[k];
+  if(v&&v.max){const s=v.got/v.max*100*W[k]/100;secOut[k]={s,max:W[k]};total+=s;}
+  else secOut[k]=null;
+ }
+ const bonus=Math.min(5,Math.max(0,+store["加分"].bonus||0));
+ const ded=Math.min(2,(+store["扣分"].cases||0)*0.5);
+ let final=total+bonus*total/100-ded;
+ return {secOut,total,final,bonus,ded,rated,ratable};
+}
+/* ---------- 主渲染 ---------- */
+function render(){
+ const q=(document.getElementById("q").value||"").trim().toLowerCase();
+ const stf=document.getElementById("stfilter").value;
+ const gf=document.getElementById("gfilter").value;
+ const list=document.getElementById("list");list.innerHTML="";let lastSec="";
+ DATA.forEach(it=>{
+  const st=store[it.code];
+  if(secFilter!=="全部"&&it.sec!==secFilter)return;
+  if(stf&&st.s!==stf)return;
+  if(gf){if(gf==="0"&&st.g)return;if(gf!=="0"&&st.g!==gf)return;}
+  if(q){const hay=(it.code+it.name+it.docs+it.basis+it.method+it.score+it.note).toLowerCase();if(!hay.includes(q))return;}
+  if(it.sec!==lastSec){lastSec=it.sec;const h=document.createElement("div");h.className="sec";
+   const k=it.sec[0];const tot2=DATA.filter(x=>x.sec===it.sec).length;const don2=DATA.filter(x=>x.sec===it.sec&&(store[x.code].s==="已完成"||store[x.code].s==="不適用")).length;h.innerHTML='<span>'+esc(it.sec)+'</span><small>'+(W[k]?'占總分 '+W[k]+'%｜':'')+'完成 '+don2+'/'+tot2+'</small>';list.appendChild(h);}
+  list.appendChild(card(it,st));
+ });
+ updateStats();save();
+}
+function card(it,st){
+ const c=document.createElement("div");c.className="card "+cls(st.s);
+ const open=openSet.has(it.code);
+ const items=splitDocs(it.docs);
+ let dkDone=0;items.forEach((t,i)=>{if(st.dk[i])dkDone++;});
+ let fc=0;if(live&&live[it.code]){for(const p in live[it.code])fc+=(live[it.code][p]||[]).length;}else it.folders.forEach(f=>fc+=(f.files||[]).length);
+ let badge="";
+ if(it.new)badge+='<span class="badge">115新增</span> ';
+ if(it.core)badge+='<span class="badge" style="background:#fdd8dc;color:#a11627">⭐ 核心指標</span> ';
+ if(it.code==="加分")badge+='<span class="badge">加分項目</span> ';
+ if(it.code==="扣分")badge+='<span class="badge minus">扣分項目</span> ';
+ if(/實地查看|現場查看/.test(it.method))badge+='<span class="badge site">實地查看</span> ';
+ if(/現場訪談/.test(it.method))badge+='<span class="badge talk">現場訪談</span> ';
+ if(RTB[it.code])badge+='<span class="badge rt">📆 '+RTB[it.code]+'</span> ';
+ c.innerHTML='<div class="chead"><span class="code">'+esc(it.code)+'</span><span class="iname">'+esc(it.name)+' '+badge+'</span>'+
+  '<span class="mini'+(items.length&&dkDone>=items.length?" ok":"")+'" title="應備資料 已勾選/總數">📋 '+dkDone+'/'+items.length+'</span>'+
+  '<span class="mini'+(fc?" ok":"")+'" title="佐證檔案數">📎 '+fc+'</span>'+
+  (st.who?'<span class="mini" title="負責人">👤 '+esc(st.who)+'</span>':'')+
+  '<span class="gslot"></span><select data-a="status"></select><button class="exp">'+(open?"▲ 收合":"▼ 展開")+'</button></div>';
+ const sel=c.querySelector("select[data-a=status]");
+ STAT.forEach(o=>{const op=document.createElement("option");op.value=op.textContent=o;if(o===st.s)op.selected=true;sel.appendChild(op);});
+ sel.onchange=()=>{const old=st.s;st.s=sel.value;addLog(it.code,"狀態："+old+" → "+st.s);render();};
+ const gslot=c.querySelector(".gslot");
+ const opts=gradeOpts(it);
+ if(opts){
+  const g=document.createElement("select");g.className="gsel g"+(st.g||"");
+  const d0=document.createElement("option");d0.value="";d0.textContent="自評等第▾";g.appendChild(d0);
+  opts.slice().reverse().forEach(o=>{const op=document.createElement("option");op.value=o.v;op.textContent=o.v+"（"+o.t.slice(0,12)+"）";if(o.v===st.g)op.selected=true;g.appendChild(op);});
+  g.onchange=()=>{const old=st.g||"未評";st.g=g.value;addLog(it.code,"自評："+old+" → "+(st.g||"未評"));render();};
+  gslot.appendChild(g);
+ }else if(it.code==="加分"){
+  gslot.innerHTML='加分 <input type="number" min="0" max="5" step="0.5" value="'+(+st.bonus||0)+'" style="width:60px;padding:4px;border:1px solid var(--line);border-radius:6px"> 分';
+  gslot.querySelector("input").onchange=e=>{st.bonus=+e.target.value||0;save();updateStats();};
+ }else if(it.code==="扣分"){
+  gslot.innerHTML='事件 <input type="number" min="0" max="8" step="1" value="'+(+st.cases||0)+'" style="width:52px;padding:4px;border:1px solid var(--line);border-radius:6px"> 案';
+  gslot.querySelector("input").onchange=e=>{st.cases=+e.target.value||0;save();updateStats();};
+ }
+ const d=document.createElement("div");d.className="detail"+(open?" open":"");
+ d.innerHTML=(it.why?'<div class="dbox" style="background:#f4faf4;margin-bottom:10px"><h4>💡 為什麼要做這項（緣由與幫助）</h4><pre>'+esc(it.why)+'</pre></div>':'')+
+  '<div class="docs" style="padding:0 0 6px"><b>應備資料</b> <span class="dkc" style="color:#888;font-size:11.5px"></span><div class="dk"></div></div>'+
+  '<div class="fslot"></div>'+
+  '<div class="meta" style="padding:0 0 10px"><input data-a="who" placeholder="負責人" value="'+esc(st.who)+'"><input data-a="note" placeholder="備註／待辦" value="'+esc(st.note)+'"></div>'+
+  '<div class="dgrid">'+
+  dbox("基準說明",it.basis)+dbox("評核方式／操作說明",it.method)+
+  '<div class="dbox score"><h4>評分標準</h4><pre>'+esc(it.score)+'</pre></div>'+
+  (it.note?dbox("備註說明",it.note):"")+'</div>'+
+  '<div class="selfeval"><h4>自評說明（現況與佐證對應，將匯出至自評CSV）</h4><textarea placeholder="例：已訂定年度計畫並經核定（附件A1-1），每季檢討留有紀錄…">'+esc(st.gnote)+'</textarea></div>'+
+  '<div class="log"><h4>檢核紀錄</h4><div class="logs"></div>'+
+  '<div class="logadd"><input placeholder="新增紀錄"><button class="fbtn">新增</button></div></div>';
+ const dkEl=d.querySelector(".dk");
+ items.forEach((t,i)=>{
+  const lab=document.createElement("label");if(st.dk[i])lab.className="ok";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!st.dk[i];
+  cb.onchange=()=>{st.dk[i]=cb.checked;if(!cb.checked)delete st.dk[i];save();render();};
+  lab.appendChild(cb);lab.appendChild(document.createTextNode(t));dkEl.appendChild(lab);
+ });
+ d.querySelector(".dkc").textContent="（已備 "+dkDone+"/"+items.length+"）";
+ d.querySelector('[data-a=who]').onchange=e=>{st.who=e.target.value;save();render();};
+ d.querySelector('[data-a=note]').onchange=e=>{st.note=e.target.value;save();};
+ d.querySelector(".fslot").appendChild(filesBox(it));
+ d.querySelector(".selfeval textarea").onchange=e=>{st.gnote=e.target.value;save();};
+ const logs=d.querySelector(".logs");
+ (st.log||[]).forEach(l=>{const r=document.createElement("div");r.className="logrow";r.innerHTML="<time>"+esc(l.t)+"</time>"+esc(l.x);logs.appendChild(r);});
+ if(!(st.log||[]).length)logs.innerHTML='<div class="logrow" style="color:#aaa">尚無紀錄</div>';
+ const li=d.querySelector(".logadd input");
+ d.querySelector(".logadd button").onclick=()=>{if(!li.value.trim())return;addLog(it.code,li.value.trim());render();};
+ li.onkeydown=e=>{if(e.key==="Enter")d.querySelector(".logadd button").click();};
+ c.appendChild(d);
+ c.querySelector(".exp").onclick=()=>{open?openSet.delete(it.code):openSet.add(it.code);render();};
+ return c;
+}
+function dbox(t,x){return '<div class="dbox"><h4>'+esc(t)+'</h4><pre>'+esc(x)+'</pre></div>';}
+/* ---------- 檔案區 ---------- */
+function filesBox(it){
+ const box=document.createElement("div");box.className="files";
+ it.folders.forEach(f=>{
+  const liveFiles=live&&live[it.code]?live[it.code][f.path]:undefined;
+  const files=liveFiles!==undefined?liveFiles:f.files;
+  const t=document.createElement("div");t.className="ftitle";
+  t.innerHTML='<span>📁 '+esc(f.path.split("/").pop())+' <span class="fp">（'+esc(f.path)+'）</span></span>'+
+   '<span>'+(files?files.length+" 個檔案":"")+'</span>';
+  box.appendChild(t);
+  if(files===null){
+   const n=document.createElement("div");n.className="nofile";n.textContent="⚠ 資料夾不存在";
+   if(rootHandle){const b=document.createElement("button");b.className="fbtn";b.textContent="建立資料夾";b.onclick=()=>createFolder(it,f.path);n.appendChild(document.createTextNode(" "));n.appendChild(b);}
+   box.appendChild(n);
+  }else if(!files.length){
+   const n=document.createElement("div");n.className="nofile";n.textContent="尚無檔案，請放入佐證資料";box.appendChild(n);
+  }else files.forEach(fl=>box.appendChild(fileRow(it,f,fl)));
+ });
+ const fa=document.createElement("div");fa.className="factions";
+ if(rootHandle){
+  const up=document.createElement("button");up.className="fbtn";up.textContent="⬆ 上傳檔案至此項";up.onclick=()=>uploadTo(it);fa.appendChild(up);
+ }else{
+  const h=document.createElement("span");h.className="hint";h.textContent="連結資料夾後可直接上傳／刪除檔案";fa.appendChild(h);
+ }
+ box.appendChild(fa);
+ return box;
+}
+function fileRow(it,f,fl){
+ const r=document.createElement("div");r.className="frow";
+ r.innerHTML='<span class="fname">'+esc(fl.n)+'</span><span class="fmeta">'+fsize(fl.sz)+'｜'+esc(fl.mt)+'</span>';
+ if(fl.h){
+  const dl=document.createElement("button");dl.className="fbtn";dl.textContent="下載";
+  dl.onclick=async()=>{const file=await fl.h.getFile();const u=URL.createObjectURL(file);const a=document.createElement("a");a.href=u;a.download=fl.n;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);};
+  const del=document.createElement("button");del.className="fbtn del";del.textContent="刪除";
+  del.onclick=async()=>{if(!confirm("確定刪除「"+fl.n+"」？此動作無法復原。"))return;
+   const dh=await getDir(fl.folder);await dh.removeEntry(fl.n);addLog(it.code,"刪除檔案："+fl.n);await scanItem(it);render();};
+  r.appendChild(dl);r.appendChild(del);
+ }else{
+  const a=document.createElement("a");a.href=encodeURI(fl.rel);a.textContent="開啟/下載";r.appendChild(a);
+ }
+ return r;
+}
+/* ---------- File System Access ---------- */
+function idb(mode,val){return new Promise((res,rej)=>{const rq=indexedDB.open("dcResi115fs",1);
+ rq.onupgradeneeded=()=>rq.result.createObjectStore("h");
+ rq.onsuccess=()=>{const db=rq.result,tx=db.transaction("h",mode==="set"?"readwrite":"readonly"),st=tx.objectStore("h");
+  const r=mode==="set"?st.put(val,"root"):st.get("root");r.onsuccess=()=>res(r.result);r.onerror=rej;};rq.onerror=rej;});}
+async function disconnectFolder(){
+ if(!confirm("解除目前的資料夾連結？\n（不會刪除任何檔案或檢核紀錄，之後可重新連結正確的資料夾）"))return;
+ rootHandle=null;live=null;
+ try{await idb("set",null);}catch(e){}
+ const b=document.getElementById("connectBtn");b.textContent="🔗 連結資料夾（即時模式）";b.onclick=connectFolder;
+ document.getElementById("rescanBtn").style.display="none";
+ document.getElementById("disconnectBtn").style.display="none";
+ const ls=document.getElementById("livestate");ls.textContent="未連結：目前為內嵌檔案清單";ls.className="";
+ render();
+}
+function resetAll(){
+ if(!confirm("⚠ 將清除此瀏覽器中本系統的『全部』紀錄：檢核狀態、自評、異常事件、日常勾稽、滿意度、缺失追蹤與資料夾連結。\n電腦裡的檔案不受影響。\n建議先按「💾 備份全部紀錄」匯出JSON再重置。\n\n確定要重置嗎？"))return;
+ if(!confirm("再次確認：真的要全部清除？此動作無法復原。"))return;
+ ["","_ui","_open","_ev","_an","_rtd","_rtp","_sv","_fx","_rtpc"].forEach(sf=>localStorage.removeItem(KEY+sf));
+ try{indexedDB.deleteDatabase("dcResi115fs");}catch(e){}
+ location.reload();
+}
+async function connectFolder(){
+ if(!window.showDirectoryPicker){alert("此瀏覽器不支援即時模式，請改用 Chrome 或 Edge。");return;}
+ try{
+  const h=await showDirectoryPicker({mode:"readwrite"});
+  if(h.name!=="住宿式評鑑準備資料"&&!confirm("你選擇的是「"+h.name+"」，建議選擇「住宿式評鑑準備資料」。仍要使用嗎？"))return;
+  rootHandle=h;await idb("set",h);await scanLive();
+ }catch(e){if(e.name!=="AbortError")alert("連結失敗："+e.message);}
+}
+async function restore(){
+ try{
+  const h=await idb("get");if(!h)return;
+  const p=await h.queryPermission({mode:"readwrite"});
+  if(p==="granted"){rootHandle=h;await scanLive();}
+  else if(p==="prompt"){document.getElementById("disconnectBtn").style.display="";const b=document.getElementById("connectBtn");b.textContent="🔗 重新連結上次的資料夾";
+   b.onclick=async()=>{if(await h.requestPermission({mode:"readwrite"})==="granted"){rootHandle=h;await scanLive();}else connectFolder();};}
+ }catch(e){}
+}
+async function getDir(path,create){let d=rootHandle;for(const seg of path.split("/"))d=await d.getDirectoryHandle(seg,{create:!!create});return d;}
+async function scanItem(it){
+ live=live||{};live[it.code]={};
+ for(const f of it.folders){
+  try{const dh=await getDir(f.path);const arr=[];
+   for await(const e of dh.values()){if(e.kind==="file"&&!e.name.startsWith("~$")&&!e.name.startsWith(".")){
+    const file=await e.getFile();arr.push({n:e.name,sz:file.size,mt:new Date(file.lastModified).toISOString().slice(0,10),h:e,folder:f.path});}}
+   arr.sort((a,b)=>a.n.localeCompare(b.n,"zh-Hant"));live[it.code][f.path]=arr;
+  }catch(e){live[it.code][f.path]=null;}
+ }
+}
+async function scanLive(){
+ if(!rootHandle)return;
+ for(const it of DATA)await scanItem(it);
+ document.getElementById("livestate").textContent="✅ 即時模式：已連結「"+rootHandle.name+"」";
+ document.getElementById("livestate").className="on";
+ document.getElementById("rescanBtn").style.display="";
+ document.getElementById("disconnectBtn").style.display="";
+ document.getElementById("connectBtn").textContent="🔗 重新選擇資料夾";
+ document.getElementById("connectBtn").onclick=connectFolder;
+ render();
+}
+async function createFolder(it,path){try{await getDir(path,true);addLog(it.code,"建立資料夾："+path);await scanItem(it);render();}catch(e){alert("建立失敗："+e.message);}}
+async function uploadTo(it){
+ const inp=document.createElement("input");inp.type="file";inp.multiple=true;
+ inp.onchange=async()=>{
+  let path=it.folders[0].path;
+  if(it.folders.length>1){const pick=prompt("要放入哪個資料夾？輸入編號：\n"+it.folders.map((f,i)=>(i+1)+". "+f.path).join("\n"),"1");
+   const i=parseInt(pick)-1;if(isNaN(i)||!it.folders[i])return;path=it.folders[i].path;}
+  try{
+   const dh=await getDir(path,true);
+   for(const file of inp.files){const fh=await dh.getFileHandle(file.name,{create:true});const w=await fh.createWritable();await w.write(file);await w.close();addLog(it.code,"上傳檔案："+file.name);}
+   await scanItem(it);render();
+  }catch(e){alert("上傳失敗："+e.message);}
+ };
+ inp.click();
+}
+/* ---------- 統計 ---------- */
+function updateStats(){
+ let done=0,prog=0,todo=0,na=0,total=0;
+ DATA.forEach(it=>{
+  if(it.sec.startsWith("五"))return;total++;
+  const s=store[it.code].s;
+  if(s==="已完成")done++;else if(s==="進行中")prog++;else if(s==="不適用")na++;else todo++;
+ });
+ const denom=total-na,pct=denom?Math.round(done/denom*100):0;
+ document.getElementById("pct").textContent=pct+"%";
+ document.getElementById("prog").style.width=pct+"%";
+ document.getElementById("stats").innerHTML=
+  '<span class="chip">評分指標 <b>'+total+'</b></span><span class="chip">✅ 已完成 <b>'+done+'</b></span><span class="chip">🟡 進行中 <b>'+prog+'</b></span><span class="chip">⬜ 未開始 <b>'+todo+'</b></span><span class="chip">➖ 不適用 <b>'+na+'</b></span>';
+ // 分數
+ const r=calcScore();
+ const names={"一":"經營管理 14%","二":"專業照護 45%","三":"安全環境 25%","四":"個案權益 16%"};
+ let h="";
+ for(const k in names){
+  const v=r.secOut[k];
+  h+='<div class="sc"><span>'+names[k]+'</span><b>'+(v?v.s.toFixed(1):"—")+'</b><span style="color:#999">滿分 '+W[k]+'</span></div>';
+ }
+ const cs=coreStat();
+ h+='<div class="sc total"><span>預估總分（自評 '+r.rated+'/'+r.ratable+' 項'+(r.bonus?'，加分'+r.bonus:'')+(r.ded?'，扣'+r.ded:'')+'）</span><b>'+(r.rated?r.final.toFixed(1):"—")+'</b><span>'+(r.rated?(r.final>=70&&cs.pass?(r.final>=90&&cs.cnt>=18?"達優等標準（≥90＋核心'+cs.cnt+'/20）":"達合格標準（≥70＋核心達標）"):(r.final<70?"⚠ 未達合格線70":"⚠ 分數達標但核心指標未達合格門檻")):"請先逐項自評")+'</span></div>';
+ h+='<div class="sc" style="min-width:100%"><span>核心指標門檻（以自評等第計）</span><b style="font-size:14px">一級 C9、C10：'+cs.l1+'/2 達B以上（合格須2/2）｜二級核心：'+cs.l2+'/18 組達B以上（合格須≥10組）</b><span style="color:#999">B15＋D11為同一組，兩者均須達B；優等另需總分≥90且核心20項≥18項達B以上</span></div>';
+ document.getElementById("scorebox").innerHTML=h;
+}
+/* ---------- 卷宗列印 ---------- */
+function printBinder(){
+ const win=window.open("","_blank");if(!win){alert("瀏覽器阻擋了彈出視窗，請允許彈出視窗後再試一次。");return;}
+ let h='<html><head><meta charset="utf-8"><title>卷宗標籤與目錄（A4直式）</title><style>'+
+ '@page{size:A4 portrait;margin:12mm;}'+
+ 'body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;margin:20px;}'+
+ '.cover{page-break-after:always;display:flex;flex-direction:column;justify-content:center;align-items:center;height:250mm;border:4px double #1a4d6e;}'+
+ '.cover h1{font-size:44px;color:#1a4d6e;margin:10px;}.cover h2{font-size:26px;color:#444;font-weight:400;}'+
+ '.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;page-break-after:always;}'+
+ '.tab{border:2px solid #1a4d6e;border-radius:8px;padding:14px;font-size:18px;font-weight:700;color:#1a4d6e;}'+
+ '.tab small{display:block;font-weight:400;color:#666;font-size:12px;margin-top:4px;}'+
+ 'table{width:100%;border-collapse:collapse;font-size:12px;}th,td{border:1px solid #999;padding:5px;text-align:left;}th{background:#dce7ef;}'+
+ 'h3{color:#1a4d6e;border-left:5px solid #1a4d6e;padding-left:8px;}'+
+ '@media print{.noprint{display:none}}</style></head><body>'+
+ '<button class="noprint" onclick="window.print()" style="padding:8px 20px;font-size:14px">🖨️ 列印</button>';
+ const secs=[...new Set(DATA.map(d=>d.sec))];
+ // 封面
+ secs.forEach(s=>{h+='<div class="cover"><h2>'+esc(org())+'｜115年度'+SYS+'評鑑</h2><h1>'+esc(s)+'</h1><h2>評鑑佐證資料</h2></div>';});
+ // 側標
+ h+='<h3>項目側標（裁切後貼於分隔頁）</h3><div class="tabs">';
+ DATA.forEach(it=>{h+='<div class="tab">'+esc(it.code)+'　'+esc(it.name)+'<small>'+esc(it.sec)+'</small></div>';});
+ h+='</div>';
+ // 總目錄
+ h+='<h3>卷宗總目錄</h3><table><tr><th style="width:52px">項次</th><th>評鑑指標</th><th>備妥文件</th><th style="width:70px">負責人</th><th style="width:56px">自評</th></tr>';
+ DATA.forEach(it=>{
+  const st=store[it.code];let fc=[];
+  it.folders.forEach(f=>{const lf=live&&live[it.code]?live[it.code][f.path]:f.files;(lf||[]).forEach(x=>fc.push(x.n));});
+  h+='<tr><td>'+esc(it.code)+'</td><td>'+esc(it.name)+'</td><td>'+esc(fc.join("；"))+'</td><td>'+esc(st.who)+'</td><td>'+esc(st.g||"")+'</td></tr>';
+ });
+ h+='</table></body></html>';
+ win.document.write(h);win.document.close();
+}
+/* ---------- 匯出 ---------- */
+function dlText(name,text,type){const b=new Blob([text],{type:type||"text/plain;charset=utf-8"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);}
+function exportCSV(){
+ const r=calcScore();
+ const rows=[["構面","代碼","指標","完成狀態","自評等第","自評說明","負責人","備註","應備資料勾選","檔案數","最新紀錄"]];
+ DATA.forEach(it=>{const st=store[it.code];
+  let fc=0;if(live&&live[it.code]){for(const p in live[it.code])fc+=(live[it.code][p]||[]).length;}else it.folders.forEach(f=>fc+=f.files.length);
+  const dkN=splitDocs(it.docs).length,dkD=Object.keys(st.dk).length;
+  rows.push([it.sec,it.code,it.name,st.s,st.g||(it.code==="加分"?("加"+(st.bonus||0)+"分"):it.code==="扣分"?((st.cases||0)+"案"):""),st.gnote,st.who,st.note,dkD+"/"+dkN,fc,(st.log[0]?st.log[0].t+" "+st.log[0].x:"")]);});
+ rows.push([]);rows.push(["預估總分",(r.rated?r.final.toFixed(2):"未完成自評"),"合格線70","自評進度",r.rated+"/"+r.ratable]);
+ const csv="﻿"+rows.map(r2=>r2.map(c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ dlText("評鑑自評與進度_"+tdy()+".csv",csv,"text/csv;charset=utf-8");
+}
+function exportJSON(){dlText("評鑑紀錄備份_"+tdy()+".json",JSON.stringify({store,ui,ev,an,rtd,rtp,sv,fx,rtpc},null,1),"application/json");}
+function importJSON(){
+ const inp=document.createElement("input");inp.type="file";inp.accept=".json";
+ inp.onchange=async()=>{try{const t=await inp.files[0].text();const d=JSON.parse(t);
+  if(!confirm("將以備份覆蓋目前所有狀態與紀錄，確定？"))return;
+  store=d.store||d;ui=d.ui||ui;if(d.ev)ev=d.ev;if(d.an)an=d.an;saveEv();if(d.rtd)rtd=d.rtd;if(d.rtp)rtp=d.rtp;saveRt();renderRt();if(d.sv)sv=d.sv;if(d.fx)fx=d.fx;if(d.rtpc)rtpc=d.rtpc;saveSv();saveFx();saveRtpc();
+  DATA.forEach(it=>{const s=store[it.code]||{};store[it.code]={s:s.s||"未開始",who:s.who||"",note:s.note||"",log:s.log||[],g:s.g||"",gnote:s.gnote||"",dk:s.dk||{},bonus:s.bonus||0,cases:s.cases||0};});
+  save();render();renderDeadline();renderEv();
+ }catch(e){alert("讀取失敗："+e.message);}};
+ inp.click();
+}
+/* ---------- 異常事件統計分析 ---------- */
+const EVTYPES=["跌倒","壓力性損傷","給藥異常","管路滑脫/自拔","哽嗆/噎食","走失","燙傷","擦挫傷/外傷","感染事件","非計畫性住院/急診","約束相關事件","行為/暴力事件","申訴事件","其他"];
+const SEVS=["無傷害","輕度","中度","重度"];
+let ev=JSON.parse(localStorage.getItem(KEY+"_ev")||"[]");
+let an=JSON.parse(localStorage.getItem(KEY+"_an")||"{}");
+function saveEv(){localStorage.setItem(KEY+"_ev",JSON.stringify(ev));localStorage.setItem(KEY+"_an",JSON.stringify(an));}
+function roc(y){return y-1911;}
+function switchView(v){
+ const views={check:"checkview",ev:"evview",rt:"rtview",sv:"svview",fx:"fxview"},tabs={check:"tabA",ev:"tabB",rt:"tabC",sv:"tabD",fx:"tabE"};
+ for(const k in views){document.getElementById(views[k]).style.display=k===v?"":"none";document.getElementById(tabs[k]).className=k===v?"active":"";}
+ if(v==="ev")renderEv();
+ if(v==="rt")renderRt();
+ if(v==="sv")renderSv();
+ if(v==="fx")renderFx();
+}
+function addEv(){
+ const g=i=>document.getElementById(i).value.trim();
+ const d=g("evDate");if(!d){alert("請填發生日期");return;}
+ ev.push({id:Date.now(),d,t:g("evType"),c:g("evCase"),p:g("evPlace"),s:g("evSev"),f:g("evFam"),x:g("evDesc"),m:g("evImp")});
+ saveEv();
+ ["evCase","evPlace","evDesc","evImp"].forEach(i=>document.getElementById(i).value="");
+ document.getElementById("evMsg").textContent="✅ 已新增 "+d+" 事件";
+ renderEv();
+}
+function delEv(id){if(!confirm("確定刪除此筆事件？此動作無法復原。"))return;ev=ev.filter(e=>e.id!==id);saveEv();renderEv();}
+function evData(Y){
+ const rows=ev.filter(e=>+e.d.slice(0,4)===Y).sort((a,b)=>a.d.localeCompare(b.d));
+ const M={};EVTYPES.forEach(t=>M[t]=Array(12).fill(0));
+ rows.forEach(e=>{const t=EVTYPES.includes(e.t)?e.t:"其他";M[t][+e.d.slice(5,7)-1]++;});
+ const pv={};ev.filter(e=>+e.d.slice(0,4)===Y-1).forEach(e=>{const t=EVTYPES.includes(e.t)?e.t:"其他";pv[t]=(pv[t]||0)+1;});
+ return {rows,M,pv};
+}
+function evTableHTML(Y){
+ const {M,pv}=evData(Y);
+ let h='<div style="overflow-x:auto"><table class="evt"><tr><th>事件類型</th>';
+ for(let m=1;m<=12;m++)h+='<th class="num">'+m+'月</th>';
+ h+='<th class="num">上半年</th><th class="num">下半年</th><th class="num">全年</th><th class="num">'+roc(Y-1)+'年</th><th class="num">增減</th></tr>';
+ const colTot=Array(12).fill(0);let g1=0,g2=0,gt=0,gp=0;
+ EVTYPES.forEach(t=>{
+  const a=M[t],h1=a.slice(0,6).reduce((x,y)=>x+y,0),h2=a.slice(6).reduce((x,y)=>x+y,0),tt=h1+h2,pp=pv[t]||0,df=tt-pp;
+  a.forEach((v,i)=>colTot[i]+=v);g1+=h1;g2+=h2;gt+=tt;gp+=pp;
+  h+='<tr><td>'+t+'</td>'+a.map(v=>'<td class="num">'+(v||"·")+'</td>').join("")+
+   '<td class="num">'+h1+'</td><td class="num">'+h2+'</td><td class="num"><b>'+tt+'</b></td><td class="num">'+pp+'</td>'+
+   '<td class="num" style="color:'+(df>0?"#c0392b":df<0?"#1b7a3d":"#888")+'">'+(df>0?"▲+"+df:df<0?"▼"+df:"—")+'</td></tr>';
+ });
+ const gd=gt-gp;
+ h+='<tr class="tot"><td>合計</td>'+colTot.map(v=>'<td class="num">'+v+'</td>').join("")+
+  '<td class="num">'+g1+'</td><td class="num">'+g2+'</td><td class="num">'+gt+'</td><td class="num">'+gp+'</td>'+
+  '<td class="num">'+(gd>0?"▲+"+gd:gd<0?"▼"+gd:"—")+'</td></tr></table></div>';
+ return {h,gt};
+}
+function sevHTML(Y){
+ const {rows}=evData(Y);const sv={};rows.forEach(e=>sv[e.s]=(sv[e.s]||0)+1);
+ return '<b style="color:var(--navy)">傷害程度：</b>'+SEVS.map((s,i)=>'<span class="chip sev'+i+'" style="margin-right:6px">'+s+' '+(sv[s]||0)+' 件</span>').join("")+
+  '　<b style="color:var(--navy)">已通報家屬：</b>'+rows.filter(e=>e.f==="是").length+'／'+rows.length+' 件';
+}
+function renderEv(){
+ const ysel=document.getElementById("evYear");
+ const cur=+ysel.value||new Date().getFullYear();
+ const ys=new Set(ev.map(e=>+e.d.slice(0,4)));ys.add(new Date().getFullYear());
+ ysel.innerHTML=[...ys].sort((a,b)=>b-a).map(y=>'<option value="'+y+'"'+(y===cur?" selected":"")+'>'+roc(y)+'年度（'+y+'）</option>').join("");
+ const Y=+ysel.value;
+ const {M}=evData(Y),tb=evTableHTML(Y);
+ let h=tb.h;
+ const mx=Math.max(1,...EVTYPES.map(t=>M[t].reduce((x,y)=>x+y,0)));
+ h+='<div style="margin-top:10px">';
+ EVTYPES.forEach(t=>{const n=M[t].reduce((x,y)=>x+y,0);if(!n)return;
+  h+='<div class="barrow"><span class="bl">'+t+'</span><span class="bt"><span class="bf" style="width:'+(n/mx*100).toFixed(1)+'%"></span></span><span class="bnum">'+n+' 件</span></div>';});
+ if(!tb.gt)h+='<div class="hint">本年度尚無事件紀錄，請於上方登錄。</div>';
+ h+='</div><div style="margin-top:8px;font-size:13px">'+sevHTML(Y)+'</div>';
+ document.getElementById("evStats").innerHTML=h;
+ renderAn(Y);renderEvList(Y);
+}
+function renderAn(Y){
+ const a=an[Y]||(an[Y]={sum:"",plan:"",goal:""});
+ document.getElementById("evAn").innerHTML=
+  '<h4>一、'+roc(Y)+'年度統計分析與檢討</h4><textarea id="anSum" placeholder="例：本年度跌倒共X件，多發生於夜間如廁與移位時；壓傷新發生X件…與前一年相比…主要原因分析…">'+esc(a.sum)+'</textarea>'+
+  '<h4>二、'+roc(Y)+'年度改善計劃</h4><textarea id="anPlan" placeholder="例：1. 夜間巡視頻率調整與床邊感應設備 2. 高風險個案翻身擺位查核 3. 給藥流程三讀五對再教育並每季稽核…">'+esc(a.plan)+'</textarea>'+
+  '<h4>三、'+roc(Y+1)+'年度目標設定</h4><textarea id="anGoal" placeholder="例：跌倒事件較'+roc(Y)+'年下降20%（≦X件）、壓傷發生率下降、給藥異常0件、事件24小時內通報率100%…">'+esc(a.goal)+'</textarea>';
+ [["anSum","sum"],["anPlan","plan"],["anGoal","goal"]].forEach(([id,k])=>{document.getElementById(id).onchange=e2=>{a[k]=e2.target.value;saveEv();};});
+}
+function renderEvList(Y){
+ const rows=ev.filter(e=>+e.d.slice(0,4)===Y).sort((a,b)=>b.d.localeCompare(a.d));
+ document.getElementById("evCount").textContent="（"+roc(Y)+"年度共 "+rows.length+" 件）";
+ let h='<table class="evt"><tr><th>日期</th><th>類型</th><th>個案</th><th>地點</th><th>傷害</th><th>通報家屬</th><th>事件經過與處理</th><th>改善措施</th><th></th></tr>';
+ rows.forEach(e=>{h+='<tr><td style="white-space:nowrap">'+esc(e.d)+'</td><td>'+esc(e.t)+'</td><td>'+esc(e.c)+'</td><td>'+esc(e.p)+'</td><td class="sev'+SEVS.indexOf(e.s)+'">'+esc(e.s)+'</td><td class="num">'+esc(e.f)+'</td><td>'+esc(e.x)+'</td><td>'+esc(e.m)+'</td><td><button class="fbtn del" onclick="delEv('+e.id+')">刪除</button></td></tr>';});
+ if(!rows.length)h+='<tr><td colspan="9" style="color:#999">尚無紀錄</td></tr>';
+ document.getElementById("evList").innerHTML=h+'</table>';
+}
+function printAnnual(){
+ const Y=+document.getElementById("evYear").value;
+ const a=an[Y]||{sum:"",plan:"",goal:""};
+ const {rows}=evData(Y),tb=evTableHTML(Y);
+ const win=window.open("","_blank");if(!win){alert("瀏覽器阻擋了彈出視窗，請允許彈出視窗後再試一次。");return;}
+ let h='<html><head><meta charset="utf-8"><title>'+roc(Y)+'年度異常事件統計分析表</title><style>'+
+ 'body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;margin:24px;color:#222;}'+
+ 'h1{font-size:22px;color:#1a4d6e;text-align:center;margin:4px 0;}h2{font-size:14px;text-align:center;font-weight:400;color:#555;margin:0 0 14px;}'+
+ 'h3{font-size:15px;color:#1a4d6e;border-left:5px solid #1a4d6e;padding-left:8px;margin:18px 0 8px;}'+
+ 'table.evt{width:100%;border-collapse:collapse;font-size:11.5px;}table.evt th,table.evt td{border:1px solid #999;padding:4px 6px;text-align:left;}'+
+ 'table.evt th{background:#dce7ef;color:#1a4d6e;white-space:nowrap;}td.num,th.num{text-align:center;}tr.tot td{background:#e9f0f5;font-weight:800;color:#1a4d6e;}'+
+ 'pre{white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.8;border:1px solid #ccc;border-radius:6px;padding:10px;min-height:56px;margin:0;}'+
+ '.sig{display:flex;justify-content:space-around;margin-top:44px;font-size:14px;}'+
+ '.meta{font-size:12px;color:#555;display:flex;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px;}'+
+ '@media print{.noprint{display:none}h3{break-after:avoid;}table,pre{break-inside:avoid;}}</style></head><body>'+
+ '<button class="noprint" onclick="window.print()" style="padding:8px 20px;font-size:14px">🖨️ 列印</button>'+
+ '<h1>'+roc(Y)+'年度 異常事件統計分析表</h1><h2>'+esc(org())+'（'+SYS+'）</h2>'+
+ '<div class="meta"><span>對應評鑑指標：B12 跌倒、B13 壓力性損傷、B16 感染、B17 非計畫性住院、B22 緊急送醫、D4 申訴（另涉 A4 缺失改善）</span><span>製表日期：'+tdy()+'</span></div>'+
+ '<h3>一、事件統計總表（月分布／半年度小計／與'+roc(Y-1)+'年度比較）</h3>'+tb.h+
+ '<div style="font-size:13px;margin-top:8px">'+sevHTML(Y).replace(/class="chip[^"]*"/g,'style="margin-right:10px"')+'</div>'+
+ '<h3>二、事件明細</h3><table class="evt"><tr><th>日期</th><th>類型</th><th>個案</th><th>地點</th><th>傷害程度</th><th>通報家屬</th><th>事件經過與處理</th><th>改善措施</th></tr>';
+ rows.forEach(e=>{h+='<tr><td style="white-space:nowrap">'+esc(e.d)+'</td><td>'+esc(e.t)+'</td><td>'+esc(e.c)+'</td><td>'+esc(e.p)+'</td><td class="num">'+esc(e.s)+'</td><td class="num">'+esc(e.f)+'</td><td>'+esc(e.x)+'</td><td>'+esc(e.m)+'</td></tr>';});
+ if(!rows.length)h+='<tr><td colspan="8" style="color:#999">本年度無異常事件</td></tr>';
+ h+='</table>'+
+ '<h3>三、統計分析與檢討</h3><pre>'+esc(a.sum||"（尚未填寫）")+'</pre>'+
+ '<h3>四、'+roc(Y)+'年度改善計劃</h3><pre>'+esc(a.plan||"（尚未填寫）")+'</pre>'+
+ '<h3>五、'+roc(Y+1)+'年度目標設定</h3><pre>'+esc(a.goal||"（尚未填寫）")+'</pre>'+
+ '<div class="sig"><span>製表人：＿＿＿＿＿＿＿＿</span><span>業務負責人：＿＿＿＿＿＿＿＿</span><span>機構主任：＿＿＿＿＿＿＿＿</span></div>'+
+ '</body></html>';
+ win.document.write(h);win.document.close();
+}
+function exportEvCSV(){
+ const rows=[["日期","年度(民國)","月份","事件類型","個案","地點","傷害程度","通報家屬","事件經過與處理","改善措施"]];
+ ev.slice().sort((a,b)=>a.d.localeCompare(b.d)).forEach(e=>rows.push([e.d,roc(+e.d.slice(0,4)),+e.d.slice(5,7),e.t,e.c,e.p,e.s,e.f,e.x,e.m]));
+ const csv="﻿"+rows.map(r=>r.map(c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ dlText("異常事件紀錄_"+tdy()+".csv",csv,"text/csv;charset=utf-8");
+}
+function initEv(){
+ document.getElementById("evDate").value=tdy();
+ document.getElementById("evType").innerHTML=EVTYPES.map(t=>'<option>'+t+'</option>').join("");
+}
+/* ---------- 日常紀錄與每日提醒 ---------- */
+const RT_D=[
+ ["d1","交班紀錄（含個案異常交班）","B1"],
+ ["d2","生命徵象量測與健康監測紀錄","B8"],
+ ["d3","給藥紀錄（三讀五對、逐次簽名）","B10"],
+ ["d4","翻身、擺位與拍背紀錄（臥床者）","B25"],
+ ["d5","進食／飲水紀錄與管灌執行紀錄","B28"],
+ ["d6","排泄紀錄與定時如廁協助","B26"],
+ ["d7","管路照護紀錄（鼻胃管、導尿管等）","B21"],
+ ["d8","皮膚完整性檢視（壓傷預防）","B13"],
+ ["d9","依課表執行日常活動並留紀錄（含照片）","B24"],
+ ["d10","手部衛生落實與TOCC健康監測","B16"],
+ ["d11","環境清潔消毒與污物處理","C8"],
+ ["d12","食物檢體留存（每餐125g、標示日期餐次、冷藏48hr）","C7"],
+ ["d13","夜間巡視紀錄","C4"],
+ ["d14","異常事件即時登錄（如有→統計分頁）","B12"]
+];
+const RT_P=[
+ ["p0","危險物品與藥品儲存安全查檢","B10","每週",7],
+ ["p1","跌倒／壓傷／約束／感染等品質指標月統計","B12","每月",31],
+ ["p2","服務對象體重測量與異常追蹤","B18","每月",31],
+ ["p3","緊急呼叫系統功能測試","C4","每月",31],
+ ["p4","急救物品與設備檢查補充","C16","每月",31],
+ ["p5","用電設備自主安全檢查（含延長線）","C12","每月",31],
+ ["p6","病媒防治自主檢視","C8","每月",31],
+ ["p7","設備儀器維護保養紀錄","C15","每月",31],
+ ["p8","服務品質會議（品質指標檢討、決議追蹤）","B1","每季",91],
+ ["p9","跨專業個案討論會","B4","每季",91],
+ ["p10","個案服務計畫評值與修正（至少每3個月）","B2","每季",91],
+ ["p11","機構內外環境消毒","C8","每季",91],
+ ["p12","消防安全設備檢修申報","C9","每半年",182],
+ ["p13","自衛消防編組演練（每年2次）","C9","每半年",182],
+ ["p14","災害緊急應變演練（含腳本、照片、檢討）","C11","每半年",182],
+ ["p15","夜間疏散與持續照顧情境演練","C13","每半年",182],
+ ["p16","異常事件半年統計分析（→統計分頁列印）","B12","每半年",182],
+ ["p17","感染管制檢討會議","B16","每半年",182],
+ ["p18","年度業務計畫（於前一年度訂定）","A1","每年",365],
+ ["p19","工作手冊審閱修訂","A3","每年",365],
+ ["p20","工作人員年度健康檢查（含胸部X光、異常追蹤）","B20","每年",365],
+ ["p21","長照人員繼續教育積分盤點（平時累積）","A8","每年",365],
+ ["p22","流感等疫苗接種作業與接種率統計","B23","每年",365],
+ ["p23","服務滿意度調查與結果檢討","D9","每年",365],
+ ["p24","建築物公共安全檢查申報","C9","每年",365],
+ ["p25","定型化契約與收費標準檢視","D2","每年",365]
+];
+let rtd=JSON.parse(localStorage.getItem(KEY+"_rtd")||"{}");
+let rtp=JSON.parse(localStorage.getItem(KEY+"_rtp")||"{}");
+function saveRt(){localStorage.setItem(KEY+"_rtd",JSON.stringify(rtd));localStorage.setItem(KEY+"_rtp",JSON.stringify(rtp));}
+const RTB={};
+RT_P.slice().sort((a,b)=>b[4]-a[4]).forEach(p=>RTB[p[2]]=p[3]);
+RT_D.forEach(d=>RTB[d[2]]="每日");
+function tdy(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fmtD(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function renderRt(){
+ const t=tdy();rtd[t]=rtd[t]||{};
+ document.getElementById("rtToday").textContent=t+"（週"+"日一二三四五六"[new Date().getDay()]+"）";
+ const el=document.getElementById("rtDaily");el.innerHTML="";
+ RT_D.forEach(([id,name,code])=>{
+  const lab=document.createElement("label");if(rtd[t][id])lab.className="ok";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!rtd[t][id];
+  cb.onchange=()=>{if(cb.checked)rtd[t][id]=1;else delete rtd[t][id];saveRt();renderRt();};
+  lab.appendChild(cb);
+  const sp=document.createElement("span");sp.textContent=name+" ";lab.appendChild(sp);
+  const rc=document.createElement("span");rc.className="rc";rc.textContent=code;lab.appendChild(rc);
+  el.appendChild(lab);
+ });
+ const days=[];for(let i=13;i>=0;i--)days.push(fmtD(new Date(Date.now()-i*86400000)));
+ let g='<table class="dotgrid"><tr><th class="name">項目</th>'+days.map(d=>'<th>'+(+d.slice(8))+'日</th>').join("")+'</tr>';
+ RT_D.forEach(([id,name])=>{g+='<tr><td class="name">'+esc(name.split("（")[0])+'</td>'+days.map(d=>{const on=rtd[d]&&rtd[d][id];return '<td class="'+(on?"on":"off")+'">'+(on?"✓":"·")+'</td>';}).join("")+'</tr>';});
+ document.getElementById("rtGrid").innerHTML=g+'</table>';
+ let h='<table class="evt"><tr><th>週期</th><th>作業項目</th><th class="num">對應指標</th><th>上次完成</th><th class="num">下次到期</th><th class="num">狀態</th><th></th></tr>';
+ RT_P.map(x=>x.concat([0])).concat(rtpc.map(c=>[c.id,c.name,c.code,c.freq,c.n,1])).forEach(([id,name,code,freq,n,cust])=>{
+  const last=rtp[id]||"";
+  let due="",stat='<span class="pstat unset">未設定</span>';
+  if(last){
+   const d=new Date(last);d.setDate(d.getDate()+n);due=fmtD(d);
+   const left=Math.ceil((d-new Date())/86400000);
+   stat=left<0?'<span class="pstat over">逾期 '+(-left)+' 天</span>':left<=14?'<span class="pstat due">剩 '+left+' 天</span>':'<span class="pstat ok">正常</span>';
+  }
+  h+='<tr><td style="white-space:nowrap">'+freq+'</td><td>'+esc(name)+'</td><td class="num">'+code+'</td>'+
+   '<td><input type="date" value="'+last+'" onchange="setP(\''+id+'\',this.value)" style="border:1px solid var(--line);border-radius:6px;padding:3px;font:inherit;font-size:12px"></td>'+
+   '<td class="num">'+(due||"—")+'</td><td class="num">'+stat+'</td>'+
+   '<td><button class="fbtn" onclick="setP(\''+id+'\',tdy())">今日完成</button>'+(cust?' <button class="fbtn del" onclick="delRtpc(\''+id+'\')">刪除</button>':'')+'</td></tr>';
+ });
+ h+='</table><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px"><b style="color:var(--navy)">＋ 自訂週期項目</b>（縣市或年度新增指標時可自行擴充）：'+
+  '<input id="rtpcName" placeholder="作業項目，例：飲水機保養" style="padding:4px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;min-width:180px">'+
+  '<input id="rtpcCode" placeholder="對應指標" style="width:70px;padding:4px;border:1px solid var(--line);border-radius:6px;font:inherit">'+
+  '<select id="rtpcFreq" style="padding:4px;border:1px solid var(--line);border-radius:6px;font:inherit"><option value="7">每週</option><option value="31">每月</option><option value="91">每季</option><option value="182">每半年</option><option value="365">每年</option></select>'+
+  '<button class="fbtn" onclick="addRtpc()">新增</button></div>';
+ document.getElementById("rtPeriodic").innerHTML=h;
+ updateBanner();
+}
+function setP(id,v){if(v)rtp[id]=v;else delete rtp[id];saveRt();renderRt();}
+function addRtpc(){const n=document.getElementById("rtpcName").value.trim();if(!n){alert("請填作業項目名稱");return;}
+ const days=+document.getElementById("rtpcFreq").value,f={7:"每週",31:"每月",91:"每季",182:"每半年",365:"每年"}[days];
+ rtpc.push({id:"pc"+Date.now(),name:n,code:document.getElementById("rtpcCode").value.trim()||"—",freq:f,n:days});saveRtpc();renderRt();}
+function delRtpc(id){if(!confirm("確定刪除此自訂項目？"))return;rtpc=rtpc.filter(c=>c.id!==id);delete rtp[id];saveRtpc();saveRt();renderRt();}
+function rtAll(){const t=tdy();rtd[t]=rtd[t]||{};RT_D.forEach(([id])=>rtd[t][id]=1);saveRt();renderRt();}
+function rtCounts(){
+ const t=tdy(),done=RT_D.filter(([id])=>rtd[t]&&rtd[t][id]).length;
+ let over=0;RT_P.concat(rtpc.map(c=>[c.id,c.name,c.code,c.freq,c.n])).forEach(([id,,,,n])=>{const last=rtp[id];if(!last)return;const d=new Date(last);d.setDate(d.getDate()+n);if(d<new Date())over++;});
+ return {left:RT_D.length-done,over};
+}
+function updateBanner(){
+ const b=document.getElementById("rtbanner");const {left,over}=rtCounts();
+ if(left>0||over>0){b.className="warn";b.style.display="block";
+  b.innerHTML="⏰ <b>日常紀錄提醒（"+tdy()+"）</b>：今日尚有 <b>"+left+"</b> 項每日紀錄未勾稽"+(over?"，<b>"+over+"</b> 項週期性作業已逾期":"")+"　→ 點此前往勾稽";
+ }else{b.className="ok";b.style.display="block";b.innerHTML="✅ 今日 "+RT_D.length+" 項每日紀錄已全數完成，週期性作業無逾期。";}
+}
+function notifSetup(){
+ if(!("Notification" in window)){alert("此瀏覽器不支援通知功能。");return;}
+ Notification.requestPermission().then(p=>{
+  if(p==="granted")new Notification("✅ 日常紀錄提醒已開啟",{body:"之後每天開啟本系統時，將自動通知未完成之紀錄。"});
+  else alert("未取得通知權限，仍會以頁面上方橫幅提醒。");
+ });
+}
+function notifCheck(){
+ if(("Notification" in window)&&Notification.permission==="granted"){
+  const {left,over}=rtCounts();
+  if(left>0||over>0)new Notification("⏰ 日照日常紀錄提醒",{body:"今日尚有 "+left+" 項每日紀錄未完成"+(over?"、"+over+" 項週期性作業逾期":"")+"。"});
+ }
+}
+function printRt(){
+ const m=document.getElementById("rtMonth").value||tdy().slice(0,7);
+ const [y,mo]=m.split("-").map(Number);
+ const nd=new Date(y,mo,0).getDate();
+ const win=window.open("","_blank");if(!win){alert("瀏覽器阻擋了彈出視窗，請允許彈出視窗後再試一次。");return;}
+ let h='<html><head><meta charset="utf-8"><title>'+(y-1911)+'年'+mo+'月日常照顧紀錄檢核表</title><style>'+
+ 'body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;margin:18px;}'+
+ 'h1{font-size:19px;color:#1a4d6e;text-align:center;margin:4px 0;}h2{font-size:12.5px;text-align:center;font-weight:400;color:#555;margin:0 0 12px;}'+
+ 'table{border-collapse:collapse;width:100%;font-size:10px;}th,td{border:1px solid #888;padding:2px 3px;text-align:center;}'+
+ 'td.name{text-align:left;white-space:nowrap;font-size:10.5px;}'+
+ '@media print{.noprint{display:none}}@page{size:landscape;}</style></head><body>'+
+ '<button class="noprint" onclick="window.print()" style="padding:8px 20px;font-size:14px">🖨️ 列印（橫向）</button>'+
+ '<h1>'+(y-1911)+'年'+mo+'月 日常照顧紀錄執行檢核表</h1>'+
+ '<h2>'+esc(org())+'｜✓＝當日已執行並留有紀錄｜對應各評鑑指標之平時累積佐證</h2>'+
+ '<table><tr><th style="text-align:left">每日紀錄項目（指標）</th>';
+ for(let d2=1;d2<=nd;d2++)h+='<th>'+d2+'</th>';
+ h+='<th>合計</th></tr>';
+ RT_D.forEach(([id,name,code])=>{let n=0,row='';
+  for(let d2=1;d2<=nd;d2++){const k=m+"-"+String(d2).padStart(2,"0");const on=rtd[k]&&rtd[k][id];if(on)n++;row+='<td>'+(on?"✓":"")+'</td>';}
+  h+='<tr><td class="name">'+esc(name.split("（")[0])+'（'+code+'）</td>'+row+'<td><b>'+n+'</b></td></tr>';});
+ h+='</table><div style="margin-top:26px;display:flex;justify-content:space-around;font-size:13px"><span>紀錄彙整人：＿＿＿＿＿＿＿＿</span><span>業務負責人：＿＿＿＿＿＿＿＿</span></div></body></html>';
+ win.document.write(h);win.document.close();
+}
+function initRt(){
+ document.getElementById("rtMonth").value=tdy().slice(0,7);
+ renderRt();
+ setTimeout(notifCheck,1500);
+}
+/* ---------- 滿意度調查 ---------- */
+const SV_DEFQ=["工作人員服務態度與尊重","照顧服務品質（協助進食、如廁、移位等）","活動安排與參與","餐食品質","環境整潔與安全","溝通聯繫與意見反映管道","整體滿意度"];
+let sv=JSON.parse(localStorage.getItem(KEY+"_sv")||"{}");
+let fx=JSON.parse(localStorage.getItem(KEY+"_fx")||"[]");
+let rtpc=JSON.parse(localStorage.getItem(KEY+"_rtpc")||"[]");
+function saveSv(){localStorage.setItem(KEY+"_sv",JSON.stringify(sv));}
+function saveFx(){localStorage.setItem(KEY+"_fx",JSON.stringify(fx));}
+function saveRtpc(){localStorage.setItem(KEY+"_rtpc",JSON.stringify(rtpc));}
+function svYearData(Y){
+ if(!sv[Y])sv[Y]={sent:"",back:"",rows:SV_DEFQ.map(q=>({q,c:[0,0,0,0,0]})),cmt:"",sum:"",act:""};
+ sv[Y].rows.forEach(r=>{if(!r.c||r.c.length!==5)r.c=[0,0,0,0,0];});
+ return sv[Y];
+}
+function svCalc(r){const n=r.c.reduce((a,b)=>a+(+b||0),0);if(!n)return{n:0,avg:"—",sat:"—"};
+ const sc=r.c[0]*5+r.c[1]*4+r.c[2]*3+r.c[3]*2+r.c[4]*1;
+ return {n,avg:(sc/n).toFixed(2),sat:Math.round((r.c[0]+r.c[1])/n*100)+"%"};}
+function renderSv(){
+ const ysel=document.getElementById("svYear");
+ const cur=+ysel.value||new Date().getFullYear();
+ const ys=new Set(Object.keys(sv).map(Number));ys.add(new Date().getFullYear());
+ ysel.innerHTML=[...ys].sort((a,b)=>b-a).map(y=>'<option value="'+y+'"'+(y===cur?" selected":"")+'>'+roc(y)+'年度（'+y+'）</option>').join("");
+ const Y=+ysel.value,a=svYearData(Y);
+ let h='<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:8px">'+
+  '<label>發放份數 <input id="svSent" type="number" min="0" value="'+esc(a.sent)+'" style="width:70px;padding:4px;border:1px solid var(--line);border-radius:6px"></label>'+
+  '<label>回收份數 <input id="svBack" type="number" min="0" value="'+esc(a.back)+'" style="width:70px;padding:4px;border:1px solid var(--line);border-radius:6px"></label>'+
+  '<span class="chip">回收率 <b>'+(+a.sent?Math.round((+a.back||0)/+a.sent*100)+"%":"—")+'</b></span></div>';
+ h+='<div style="overflow-x:auto"><table class="evt"><tr><th>題項（可修改文字）</th><th class="num">非常滿意</th><th class="num">滿意</th><th class="num">普通</th><th class="num">不滿意</th><th class="num">非常不滿意</th><th class="num">有效數</th><th class="num">平均(5分)</th><th class="num">滿意率</th></tr>';
+ a.rows.forEach((r,i)=>{const c=svCalc(r);
+  h+='<tr><td><input data-svq="'+i+'" value="'+esc(r.q)+'" style="width:98%;border:1px solid #eee;border-radius:4px;padding:3px;font:inherit;font-size:12.5px"></td>'+
+   r.c.map((v,j)=>'<td class="num"><input data-svc="'+i+'_'+j+'" type="number" min="0" value="'+(+v||0)+'" style="width:54px;padding:3px;border:1px solid var(--line);border-radius:4px;text-align:center"></td>').join("")+
+   '<td class="num">'+c.n+'</td><td class="num"><b>'+c.avg+'</b></td><td class="num"><b>'+c.sat+'</b></td></tr>';});
+ const tot={c:[0,0,0,0,0]};a.rows.forEach(r=>r.c.forEach((v,j)=>tot.c[j]+=+v||0));const tc=svCalc(tot);
+ h+='<tr class="tot"><td>合計</td>'+tot.c.map(v=>'<td class="num">'+v+'</td>').join("")+'<td class="num">'+tc.n+'</td><td class="num">'+tc.avg+'</td><td class="num">'+tc.sat+'</td></tr></table></div>';
+ h+='<div style="margin-top:6px"><button class="fbtn" onclick="svAddRow()">＋ 新增題項</button></div>';
+ h+='<h4 style="margin:12px 0 4px;font-size:13px;color:var(--navy)">開放意見彙整</h4><textarea id="svCmt" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:6px;padding:7px;font:inherit;font-size:13px;box-sizing:border-box" placeholder="逐條整理問卷開放意見，如：希望增加戶外活動、餐食偏軟…">'+esc(a.cmt)+'</textarea>';
+ h+='<h4 style="margin:10px 0 4px;font-size:13px;color:var(--navy)">統計分析與檢討</h4><textarea id="svSum" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:6px;padding:7px;font:inherit;font-size:13px;box-sizing:border-box" placeholder="例：整體滿意率92%，較上年提升3%；「活動安排」滿意率最低（78%），分析原因為…">'+esc(a.sum)+'</textarea>';
+ h+='<h4 style="margin:10px 0 4px;font-size:13px;color:var(--navy)">改善措施與追蹤（將列入列印報告，並可作為次年度檢討依據）</h4><textarea id="svAct" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:6px;padding:7px;font:inherit;font-size:13px;box-sizing:border-box" placeholder="例：1. 每月新增1次戶外或跨代活動並於季會檢視參與率 2. 與營養師檢討菜單質地…">'+esc(a.act)+'</textarea>';
+ document.getElementById("svBody").innerHTML=h;
+ document.getElementById("svSent").onchange=e=>{a.sent=e.target.value;saveSv();renderSv();};
+ document.getElementById("svBack").onchange=e=>{a.back=e.target.value;saveSv();renderSv();};
+ document.querySelectorAll("[data-svq]").forEach(el=>el.onchange=e=>{a.rows[+el.dataset.svq].q=e.target.value;saveSv();});
+ document.querySelectorAll("[data-svc]").forEach(el=>el.onchange=e=>{const [i,j]=el.dataset.svc.split("_");a.rows[+i].c[+j]=+e.target.value||0;saveSv();renderSv();});
+ document.getElementById("svCmt").onchange=e=>{a.cmt=e.target.value;saveSv();};
+ document.getElementById("svSum").onchange=e=>{a.sum=e.target.value;saveSv();};
+ document.getElementById("svAct").onchange=e=>{a.act=e.target.value;saveSv();};
+}
+function svAddRow(){const Y=+document.getElementById("svYear").value;svYearData(Y).rows.push({q:"（自訂題項）",c:[0,0,0,0,0]});saveSv();renderSv();}
+function printSv(){
+ const Y=+document.getElementById("svYear").value,a=svYearData(Y);
+ const win=window.open("","_blank");if(!win){alert("瀏覽器阻擋了彈出視窗，請允許彈出視窗後再試一次。");return;}
+ const tot={c:[0,0,0,0,0]};a.rows.forEach(r=>r.c.forEach((v,j)=>tot.c[j]+=+v||0));const tc=svCalc(tot);
+ let h='<html><head><meta charset="utf-8"><title>'+roc(Y)+'年度服務滿意度調查統計分析</title><style>body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;margin:24px;color:#222;}h1{font-size:21px;color:#1a4d6e;text-align:center;margin:4px 0;}h2{font-size:14px;text-align:center;font-weight:400;color:#555;margin:0 0 12px;}h3{font-size:15px;color:#1a4d6e;border-left:5px solid #1a4d6e;padding-left:8px;margin:16px 0 8px;}table{width:100%;border-collapse:collapse;font-size:12px;}th,td{border:1px solid #999;padding:4px 6px;}th{background:#dce7ef;color:#1a4d6e;}td.num,th.num{text-align:center;}tr.tot td{background:#e9f0f5;font-weight:800;}pre{white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.8;border:1px solid #ccc;border-radius:6px;padding:10px;min-height:52px;margin:0;}.sig{display:flex;justify-content:space-around;margin-top:40px;font-size:14px;}@media print{.noprint{display:none}}</style></head><body>'+
+ '<button class="noprint" onclick="window.print()" style="padding:8px 20px;font-size:14px">🖨️ 列印</button>'+
+ '<h1>'+roc(Y)+'年度 服務滿意度調查統計分析表</h1><h2>'+esc(org())+'（'+SYS+'）｜發放 '+esc(a.sent||"—")+' 份、回收 '+esc(a.back||"—")+' 份、回收率 '+(+a.sent?Math.round((+a.back||0)/+a.sent*100)+"%":"—")+'｜製表日期：'+tdy()+'</h2>'+
+ '<h3>一、統計結果</h3><table><tr><th>題項</th><th class="num">非常滿意</th><th class="num">滿意</th><th class="num">普通</th><th class="num">不滿意</th><th class="num">非常不滿意</th><th class="num">平均(5分)</th><th class="num">滿意率</th></tr>';
+ a.rows.forEach(r=>{const c=svCalc(r);h+='<tr><td>'+esc(r.q)+'</td>'+r.c.map(v=>'<td class="num">'+(+v||0)+'</td>').join("")+'<td class="num">'+c.avg+'</td><td class="num">'+c.sat+'</td></tr>';});
+ h+='<tr class="tot"><td>合計</td>'+tot.c.map(v=>'<td class="num">'+v+'</td>').join("")+'<td class="num">'+tc.avg+'</td><td class="num">'+tc.sat+'</td></tr></table>'+
+ '<h3>二、開放意見彙整</h3><pre>'+esc(a.cmt||"（尚未填寫）")+'</pre>'+
+ '<h3>三、統計分析與檢討</h3><pre>'+esc(a.sum||"（尚未填寫）")+'</pre>'+
+ '<h3>四、改善措施與追蹤</h3><pre>'+esc(a.act||"（尚未填寫）")+'</pre>'+
+ '<div class="sig"><span>製表人：＿＿＿＿＿＿＿＿</span><span>業務負責人：＿＿＿＿＿＿＿＿</span><span>機構主任：＿＿＿＿＿＿＿＿</span></div></body></html>';
+ win.document.write(h);win.document.close();
+}
+/* ---------- 缺失改善追蹤 ---------- */
+function addFx(){
+ const g=i=>document.getElementById(i).value.trim();
+ if(!g("fxItem")){alert("請填缺失內容");return;}
+ fx.push({id:Date.now(),src:g("fxSrc"),d:g("fxDate"),due:g("fxDue"),who:g("fxWho"),item:g("fxItem"),plan:g("fxPlan"),done:""});
+ saveFx();["fxItem","fxPlan","fxWho"].forEach(i=>document.getElementById(i).value="");
+ document.getElementById("fxMsg").textContent="✅ 已新增";renderFx();
+}
+function delFx(id){if(!confirm("確定刪除此筆缺失？"))return;fx=fx.filter(e=>e.id!==id);saveFx();renderFx();}
+function setFxDone(id,v){const e=fx.find(x=>x.id===id);if(e){e.done=v;saveFx();renderFx();}}
+function fxStat(e){
+ if(e.done)return ["已完成","ok"];
+ if(e.due&&e.due<tdy())return ["逾期","over"];
+ if(e.plan)return ["改善中","due"];
+ return ["未改善","unset"];
+}
+function renderFx(){
+ const tot=fx.length,done=fx.filter(e=>e.done).length,over=fx.filter(e=>!e.done&&e.due&&e.due<tdy()).length;
+ const rate=tot?Math.round(done/tot*100):null;
+ let s='<div class="stats"><span class="chip">缺失總數 <b>'+tot+'</b></span><span class="chip good">已完成 <b>'+done+'</b></span>'+(over?'<span class="chip warn">逾期 <b>'+over+'</b></span>':'')+
+  '<span class="chip">改善完成率 <b>'+(rate===null?"—":rate+"%")+'</b></span>'+
+  '<span class="hint">評鑑指標以改善情形計分：25%以上=D、50%以上=C、75%以上=B、全數改善=A（無缺失或非可歸責未改善者由委員認定）</span></div>';
+ document.getElementById("fxStats").innerHTML=s;
+ let h='<table class="evt"><tr><th>來源</th><th>查核日</th><th>缺失內容</th><th>改善措施</th><th>負責人</th><th class="num">期限</th><th class="num">完成日</th><th class="num">狀態</th><th></th></tr>';
+ fx.slice().sort((a,b)=>(b.d||"").localeCompare(a.d||"")).forEach(e=>{const [t,c]=fxStat(e);
+  h+='<tr><td style="white-space:nowrap">'+esc(e.src)+'</td><td style="white-space:nowrap">'+esc(e.d)+'</td><td>'+esc(e.item)+'</td><td>'+esc(e.plan)+'</td><td>'+esc(e.who)+'</td><td class="num">'+esc(e.due||"—")+'</td>'+
+   '<td class="num"><input type="date" value="'+esc(e.done)+'" onchange="setFxDone('+e.id+',this.value)" style="border:1px solid var(--line);border-radius:6px;padding:3px;font:inherit;font-size:12px"></td>'+
+   '<td class="num"><span class="pstat '+c+'">'+t+'</span></td><td><button class="fbtn del" onclick="delFx('+e.id+')">刪除</button></td></tr>';});
+ if(!tot)h+='<tr><td colspan="9" style="color:#999">尚無缺失紀錄。各主管機關督考、消防、建管、勞檢及前次評鑑之缺失建議統一於此列管。</td></tr>';
+ document.getElementById("fxList").innerHTML=h+'</table>';
+}
+function printFx(){
+ const win=window.open("","_blank");if(!win){alert("瀏覽器阻擋了彈出視窗，請允許彈出視窗後再試一次。");return;}
+ const tot=fx.length,done=fx.filter(e=>e.done).length,rate=tot?Math.round(done/tot*100):null;
+ let h='<html><head><meta charset="utf-8"><title>查核缺失改善對照表</title><style>body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;margin:24px;color:#222;}h1{font-size:20px;color:#1a4d6e;text-align:center;margin:4px 0;}h2{font-size:13px;text-align:center;font-weight:400;color:#555;margin:0 0 12px;}table{width:100%;border-collapse:collapse;font-size:11.5px;}th,td{border:1px solid #999;padding:4px 6px;text-align:left;}th{background:#dce7ef;color:#1a4d6e;white-space:nowrap;}.sig{display:flex;justify-content:space-around;margin-top:40px;font-size:14px;}@media print{.noprint{display:none}}@page{size:landscape;}</style></head><body>'+
+ '<button class="noprint" onclick="window.print()" style="padding:8px 20px;font-size:14px">🖨️ 列印（橫向）</button>'+
+ '<h1>主管機關查核暨前次評鑑缺失改善對照表</h1><h2>'+esc(org())+'（'+SYS+'）｜缺失 '+tot+' 項、已完成 '+done+' 項、改善完成率 '+(rate===null?"—":rate+"%")+'｜製表日期：'+tdy()+'</h2>'+
+ '<table><tr><th>項次</th><th>查核來源</th><th>查核日期</th><th>缺失內容</th><th>改善措施</th><th>負責人</th><th>改善期限</th><th>完成日期</th><th>狀態</th></tr>';
+ fx.slice().sort((a,b)=>(a.d||"").localeCompare(b.d||"")).forEach((e,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+esc(e.src)+'</td><td>'+esc(e.d)+'</td><td>'+esc(e.item)+'</td><td>'+esc(e.plan)+'</td><td>'+esc(e.who)+'</td><td>'+esc(e.due||"")+'</td><td>'+esc(e.done||"")+'</td><td>'+fxStat(e)[0]+'</td></tr>';});
+ if(!tot)h+='<tr><td colspan="9">本期無查核缺失</td></tr>';
+ h+='</table><div class="sig"><span>製表人：＿＿＿＿＿＿＿＿</span><span>業務負責人：＿＿＿＿＿＿＿＿</span><span>機構主任：＿＿＿＿＿＿＿＿</span></div></body></html>';
+ win.document.write(h);win.document.close();
+}
+/* ---------- 委員訪談模擬題庫 ---------- */
+const IV_COMMON=["請簡述您在機構的職務與主要工作內容。","發生緊急或意外事件（跌倒、噎食、走失）時，您的處理流程是什麼？","發現疑似感染個案時如何處理與通報？","滅火器、緊急呼叫鈴在哪裡？如何使用？","服務對象或家屬向您反映不滿時，申訴管道與處理流程為何？","您今年參加過哪些教育訓練？印象最深的是什麼？","請說明一位您熟悉服務對象的狀況與照顧重點（禁止透露可辨識個資給外部人員）。"];
+function printInterview(){
+ const win=window.open("","_blank");if(!win){alert("瀏覽器阻擋了彈出視窗，請允許彈出視窗後再試一次。");return;}
+ let h='<html><head><meta charset="utf-8"><title>評鑑委員訪談模擬題庫</title><style>body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;margin:24px;color:#222;line-height:1.7;}h1{font-size:20px;color:#1a4d6e;text-align:center;margin:4px 0;}h2{font-size:13px;text-align:center;font-weight:400;color:#555;margin:0 0 14px;}h3{font-size:15px;color:#1a4d6e;border-left:5px solid #1a4d6e;padding-left:8px;margin:18px 0 6px;break-after:avoid;}.it{border:1px solid #ccc;border-radius:8px;padding:8px 12px;margin-bottom:8px;break-inside:avoid;font-size:12.5px;}.it b{color:#1a4d6e;}.it .q{margin:2px 0 0 0;padding-left:18px;}.hint{color:#777;font-size:11.5px;}ol{margin:4px 0;padding-left:22px;}@media print{.noprint{display:none}}</style></head><body>'+
+ '<button class="noprint" onclick="window.print()" style="padding:8px 20px;font-size:14px">🖨️ 列印</button>'+
+ '<h1>評鑑委員訪談模擬題庫（工作人員演練用）</h1><h2>'+esc(org())+'（'+SYS+'）｜依各評鑑指標之「評核方式」自動整理｜製表日期：'+tdy()+'</h2>'+
+ '<div class="hint">評鑑委員報導中提到：「長輩的反應最直接，一定會跟長輩互動」「掛牌人力對機構不熟、講不出來，一問就知道」。請所有人員（含兼職、廚工、司機）熟悉自身業務與下列問題，用自己的話回答，切勿背稿。</div>'+
+ '<h3>通用題（全體人員）</h3><div class="it"><ol>'+IV_COMMON.map(q=>'<li>'+q+'</li>').join("")+'</ol></div>';
+ let lastSec="";
+ DATA.forEach(it=>{
+  if(!/現場訪談|訪談|請教|詢問|抽問|會談/.test(it.method))return;
+  const qs=it.method.split("\n").map(l=>l.trim()).filter(l=>/訪談|請教|詢問|抽問|會談|訪視|抽驗|考核|實際操作/.test(l)&&l.length>6).map(l=>l.replace(/^\d+、/,""));
+  if(!qs.length)return;
+  if(it.sec!==lastSec){lastSec=it.sec;h+='<h3>'+esc(it.sec)+'</h3>';}
+  h+='<div class="it"><b>'+esc(it.code)+' '+esc(it.name)+'</b>'+(it.core?'　<span style="color:#a11627;font-weight:700">⭐核心指標</span>':'')+
+   '<div class="q"><ol>'+qs.map(q=>'<li>'+esc(q)+'</li>').join("")+'</ol></div>'+
+   '<div class="hint" style="color:#1b5e20">'+esc((it.why||"").split("\n")[0])+'</div>'+
+   '<div class="hint">須熟悉文件：'+esc(it.docs)+'</div></div>';
+ });
+ h+='</body></html>';win.document.write(h);win.document.close();
+}
+/* ---------- 交接手冊 ---------- */
+function printHandover(){
+ const win=window.open("","_blank");if(!win){alert("瀏覽器阻擋了彈出視窗，請允許彈出視窗後再試一次。");return;}
+ const r=calcScore();
+ let h='<html><head><meta charset="utf-8"><title>評鑑業務交接手冊</title><style>body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;margin:24px;color:#222;}h1{font-size:20px;color:#1a4d6e;text-align:center;margin:4px 0;}h2{font-size:13px;text-align:center;font-weight:400;color:#555;margin:0 0 12px;}h3{font-size:15px;color:#1a4d6e;border-left:5px solid #1a4d6e;padding-left:8px;margin:16px 0 6px;}table{width:100%;border-collapse:collapse;font-size:9.5px;}th,td{border:1px solid #999;padding:2px 4px;text-align:left;vertical-align:top;word-break:break-all;}th{background:#dce7ef;color:#1a4d6e;white-space:nowrap;}.sig{display:flex;justify-content:space-around;margin-top:40px;font-size:14px;}@media print{.noprint{display:none}}@page{size:A4 portrait;margin:12mm;}</style></head><body>'+
+ '<button class="noprint" onclick="window.print()" style="padding:8px 20px;font-size:14px">🖨️ 列印（A4直式）</button>'+
+ '<h1>評鑑業務交接手冊</h1><h2>'+esc(org())+'（'+SYS+'）｜自評進度 '+r.rated+'/'+r.ratable+' 項｜製表日期：'+tdy()+'（評鑑前後人員異動頻繁，請以本表完成點交，避免業務斷層）</h2>';
+ const todo=DATA.filter(it=>{const st=store[it.code];return st.s!=="已完成"&&st.s!=="不適用"&&!it.sec.startsWith("五");});
+ h+='<h3>一、未完成事項總覽（'+todo.length+' 項）</h3><table><tr><th>項次</th><th>指標</th><th>狀態</th><th>負責人</th><th>備註／待辦</th></tr>';
+ todo.forEach(it=>{const st=store[it.code];h+='<tr><td>'+esc(it.code)+'</td><td>'+esc(it.name)+'</td><td>'+esc(st.s)+'</td><td>'+esc(st.who)+'</td><td>'+esc(st.note)+'</td></tr>';});
+ if(!todo.length)h+='<tr><td colspan="5">全數完成</td></tr>';
+ h+='</table><h3>二、逐項交接明細</h3><table><tr><th>項次</th><th>指標</th><th>狀態</th><th>自評</th><th>負責人</th><th>應備資料勾稽</th><th>自評說明／現況</th><th>最近紀錄</th></tr>';
+ DATA.forEach(it=>{const st=store[it.code];const items=splitDocs(it.docs);const dkD=Object.keys(st.dk).length;
+  const logs=(st.log||[]).slice(0,3).map(l=>l.t.slice(0,10)+" "+l.x).join("；");
+  h+='<tr><td>'+esc(it.code)+'</td><td>'+esc(it.name)+'</td><td>'+esc(st.s)+'</td><td>'+esc(st.g||"")+'</td><td>'+esc(st.who)+'</td><td>'+dkD+'/'+items.length+'</td><td>'+esc(st.gnote)+'</td><td>'+esc(logs)+'</td></tr>';});
+ h+='</table><div class="sig"><span>移交人：＿＿＿＿＿＿＿＿</span><span>接任人：＿＿＿＿＿＿＿＿</span><span>監交主管：＿＿＿＿＿＿＿＿</span></div></body></html>';
+ win.document.write(h);win.document.close();
+}
+
+async function downloadTemplates(){
+ if(location.protocol==="file:"){alert("您是直接開啟電腦上的檔案，範本資料夾應已在同一層；此功能是給「網站版」的使用者，把範本自動下載到自己電腦用的。");return;}
+ if(!rootHandle){alert("請先點「🔗 連結資料夾」選擇（或新建）電腦上的一個資料夾，再執行本功能。");return;}
+ if(!confirm("將自動建立全部條文資料夾，並把範本檔下載到「"+rootHandle.name+"」對應位置（已存在的檔案會略過），繼續？"))return;
+ const jobs=[];
+ DATA.forEach(it=>it.folders.forEach(f=>(f.files||[]).forEach(fl=>jobs.push([f.path,fl]))));
+ ADMIN.forEach(a=>jobs.push(["00_評鑑行政與當日準備",{n:a.n,rel:a.rel}]));
+ const ls=document.getElementById("livestate");
+ let ok=0,skip=0,fail=0;
+ for(const [path,fl] of jobs){
+  try{
+   const dh=await getDir(path,true);
+   let exists=false;try{await dh.getFileHandle(fl.n);exists=true;}catch(e){}
+   if(exists){skip++;}
+   else{
+    const r=await fetch(encodeURI(fl.rel));if(!r.ok)throw 0;
+    const b=await r.blob();
+    const fh=await dh.getFileHandle(fl.n,{create:true});const w=await fh.createWritable();await w.write(b);await w.close();ok++;
+   }
+  }catch(e){fail++;}
+  const done=ok+skip+fail;
+  if(done%5===0||done===jobs.length){ls.textContent="📥 下載範本中… "+done+"/"+jobs.length;}
+ }
+ await scanLive();
+ alert("✅ 範本部署完成：新增 "+ok+" 個檔案、略過已存在 "+skip+" 個"+(fail?"、失敗 "+fail+" 個（請檢查網路後再按一次，會自動續傳）":"")+"。\n之後即可在各指標卡片直接開啟、修改、上傳檔案。");
+}
+function ddToggle(b){const dd=b.parentElement;document.querySelectorAll(".dd.open").forEach(x=>{if(x!==dd)x.classList.remove("open")});dd.classList.toggle("open");event.stopPropagation();}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd")||e.target.closest(".ddm"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));});
+async function createAllFolders(){
+ if(!rootHandle){alert("請先點「🔗 連結資料夾」選擇機構的評鑑資料夾，再執行本功能。\n（本功能會在該資料夾內，依評鑑條文自動建立全部指標的分類資料夾）");return;}
+ if(!confirm("將在「"+rootHandle.name+"」內依評鑑條文建立/確認全部指標資料夾（已存在者不影響），繼續？"))return;
+ let n=0;
+ for(const it of DATA)for(const f of it.folders){try{await getDir(f.path,true);n++;}catch(e){}}
+ await scanLive();
+ alert("✅ 完成！已建立/確認 "+n+" 個條文分類資料夾。\n之後將佐證檔案放入對應資料夾（或直接在各指標卡片上傳），即完成登檔。");
+}
+renderDeadline();renderAdmin();buildSecFilters();render();restore();initEv();initRt();
+</script></body></html>
